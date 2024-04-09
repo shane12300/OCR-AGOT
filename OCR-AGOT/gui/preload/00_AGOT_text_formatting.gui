@@ -1,0 +1,12 @@
+textformatting = {
+  # AGOT Added
+  format = {
+    name = WF
+    format = "color_white"
+  }
+
+  format = {
+    name = WF2
+    format = "color_white"
+  }
+}

@@ -1,4 +1,4 @@
-﻿###### Needed informaton (surely incomplete)
+###### Needed informaton (surely incomplete)
 # for every cycle:
 #
 # for crown only:
@@ -1107,7 +1107,7 @@ story_agot_mw_rebel = {
 							limit = {
 								has_variable_list = mw_traitors_list
 							}
-							
+
 							if = {
 								limit = {
 									has_dlc_feature = royal_court

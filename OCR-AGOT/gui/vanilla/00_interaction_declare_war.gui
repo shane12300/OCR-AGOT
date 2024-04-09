@@ -268,6 +268,7 @@ types OCR {
 								item = {
 									button_standard = {
 										layoutpolicy_horizontal = expanding
+										name = "tutorial_highlight_cb_button"
 										size = { 0 40 }
 										down = "[CasusBelliItem.IsSelected]"
 										onclick = "[CasusBelliItem.OnClick]"
@@ -929,7 +930,7 @@ types OCR {
 					margin_bottom = 5
 
 					hbox = {
-						name = "declare_war_send_button"
+						name = "tutorial_highlight_declare_war_send_button"
 
 						###AGOT ADDED - RV
 						button_standard_big = {

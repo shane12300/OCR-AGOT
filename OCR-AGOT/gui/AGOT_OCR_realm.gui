@@ -173,3 +173,20 @@ types OCR {
     }
   }
 }
+
+
+types RealmOCR {
+	type vassal_stance_text = text_single
+	{
+		datacontext = "[Character.GetVassalStance]"
+		visible = "[And(And( Character.IsVassalOf( GetPlayer ), Not( Character.IsPlayer ) ), Character.IsAlive)]"
+		raw_text = "[VassalStance.GetName]."
+		tooltipwidget = {
+			using = vassal_stance_tooltip
+		}
+	}
+}
+
+template agot_show_law {
+	visible = "[And( Not( GuiLawGroup.GetLawGroup.HasFlag( 'all_realm_law' ) ),  GuiLawGroup.IsAvailable )]"
+}

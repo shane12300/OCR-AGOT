@@ -4,15 +4,14 @@
 
 types OCR {
 	type character_old = window {
-		name = "character_window"
 		datacontext = "[GetVariableSystem]"
 		datacontext = "[CharacterWindow.GetCharacter]"
 		movable = no
 		layer = middle
-		using = vanilla
 		allow_outside = yes
 		#AGOT Added
 		size = { 650 100% }
+		using = vanilla
 
 		using = Window_Size_Sidebar
 		using = Window_Background_Sidebar
@@ -157,11 +156,11 @@ types OCR {
 					layoutpolicy_horizontal = expanding
 					expand = {}
 
-				### Jailor / Imprisoner / Imprisoned by
+					### Jailor / Imprisoner / Imprisoned by
 					vbox = {
-					name = "imprisoned_by"
-					datacontext = "[CharacterWindow.GetCharacter.GetImprisonedBy]"
-					visible = "[Character.IsValid]"
+						name = "imprisoned_by"
+						datacontext = "[CharacterWindow.GetCharacter.GetImprisonedBy]"
+						visible = "[Character.IsValid]"
 
 						margin_right = 20
 						layoutpolicy_vertical = expanding
@@ -203,108 +202,109 @@ types OCR {
 							text = "[home_court|E]"
 						}
 						expand = {}
-				}
+					}
 
-				### Liege
-				vbox = {
-					name = "liege"
-					datacontext = "[CharacterWindow.GetCharacter.GetLiegeEvenWhenDead]"
-					visible = "[CharacterWindow.HasLiegeEvenWhenDead]"
-					allow_outside = yes
+					### Liege
+					vbox = {
+						name = "liege"
+						datacontext = "[CharacterWindow.GetCharacter.GetLiegeEvenWhenDead]"
+						visible = "[CharacterWindow.HasLiegeEvenWhenDead]"
+						allow_outside = yes
 
-					margin_right = 20
-					layoutpolicy_vertical = expanding
-					using = Animation_Character_Window_Refresh
+						margin_right = 20
+						layoutpolicy_vertical = expanding
+						using = Animation_Character_Window_Refresh
 
-					portrait_head_small = {
-						blockoverride "portrait_transformation"
-						{
-							portrait_scale = { -1 1 }
-							portrait_offset = { 1 0 }
-						}
-
-						blockoverride "coa" {
-							coa_realm_tiny = {
-								visible = "[And(CharacterWindow.GetCharacter.IsAlive, CharacterWindow.HasLiegeTitleEvenWhenDead)]"
-								parentanchor = bottom|left
-								position = { 3 -2 }
-								scale = 0.85
+						portrait_head_small = {
+							blockoverride "portrait_transformation"
+							{
+								portrait_scale = { -1 1 }
+								portrait_offset = { 1 0 }
 							}
 
-							coa_title_tiny = {
-								visible = "[And(Not(CharacterWindow.GetCharacter.IsAlive), CharacterWindow.HasLiegeTitleEvenWhenDead)]"
-								datacontext = "[CharacterWindow.GetCharacter.GetLiegeTitleEvenWhenDead]"
-								parentanchor = bottom|left
-								position = { 3 -2 }
-								scale = 0.85
+							blockoverride "coa" {
+								coa_realm_tiny = {
+									visible = "[And(CharacterWindow.GetCharacter.IsAlive, CharacterWindow.HasLiegeTitleEvenWhenDead)]"
+									parentanchor = bottom|left
+									position = { 3 -2 }
+									scale = 0.85
+								}
+
+								coa_title_tiny = {
+									visible = "[And(Not(CharacterWindow.GetCharacter.IsAlive), CharacterWindow.HasLiegeTitleEvenWhenDead)]"
+									datacontext = "[CharacterWindow.GetCharacter.GetLiegeTitleEvenWhenDead]"
+									parentanchor = bottom|left
+									position = { 3 -2 }
+									scale = 0.85
+								}
 							}
 						}
-					}
 
-					hbox = {
-						spacing = 3
+						hbox = {
+							spacing = 3
 
-						text_label_center = {
+							text_label_center = {
+								datacontext = "[CharacterWindow.GetCharacter]"
+								visible = "[Character.IsHostage]"
+								text = "WARDEN_OF"
+							}
+
+							text_label_center = {
+								datacontext = "[CharacterWindow.GetCharacter]"
+								visible = "[Not( Character.IsHostage )]"
+								text = "[liege|E]"
+							}
+
+							icon = {
+								datacontext = "[CharacterWindow.GetCharacter]"
+								name = "non_dejure_liege"
+								visible = "[Not( Character.GetVassalContract.IsRightfulLiege )]"
+								size = { 30 30 }
+								texture = "gfx/interface/icons/levy_tax_reduction.dds"
+
+								using = tooltip_ws
+								tooltip = "MRW_TT_NOT_RIGHTFUL_LIEGE"
+							}
+						}
+
+
+						portrait_opinion = {
+							name = "liege_opinion"
+
 							datacontext = "[CharacterWindow.GetCharacter]"
-							visible = "[Character.IsHostage]"
-							text = "WARDEN_OF"
-						}
+							visible = "[And( Character.GetLiege.IsValid, And( Character.IsAlive, Not(Character.IsLocalPlayer ) ) )]"
 
-						text_label_center = {
-							datacontext = "[CharacterWindow.GetCharacter]"
-							visible = "[Not( Character.IsHostage )]"
-							text = "[liege|E]"
-						}
+							blockoverride "dread_logic" {
+								visible = "[Character.ShouldShowDreadEffectIconFor( Character.GetLiege )]"
+								frame = "[Character.GetDreadEffectIconFrameFor( Character.GetLiege )]"
+								tooltip = "[Character.GetDreadEffectTooltipFor( Character.GetLiege )]"
+							}
 
-						icon = {
-							datacontext = "[CharacterWindow.GetCharacter]"
-							name = "non_dejure_liege"
-							visible = "[Not( Character.GetVassalContract.IsRightfulLiege )]"
-							size = { 30 30 }
-							texture = "gfx/interface/icons/levy_tax_reduction.dds"
+							blockoverride "opinion_text"
+							{
+								text = "[Character.GetOpinionOf( Character.GetLiege )|=]"
+								fonttintcolor = "[Character.GetOpinionOfTint( CharacterWindow.GetCharacter.GetLiege )]"
+							}
 
-							using = tooltip_ws
-							tooltip = "MRW_TT_NOT_RIGHTFUL_LIEGE"
+							blockoverride "ott_heading_text"
+							{
+								text = "[Character.GetOpinionHeadingText( CharacterWindow.GetCharacter.GetLiege )]"
+							}
+
+							blockoverride "ott_opinion_value_text"
+							{
+								text = "[Character.GetOpinionOf( Character.GetLiege )|=]"
+								fonttintcolor = "[Character.GetOpinionOfTint( CharacterWindow.GetCharacter.GetLiege )]"
+							}
+
+							blockoverride "ott_opinion_breakdown_text"
+							{
+								text = "[Character.GetOpinionBreakdownText( CharacterWindow.GetCharacter.GetLiege )]"
+							}
 						}
+						expand = {}
 					}
-
-					portrait_opinion = {
-						name = "liege_opinion"
-
-						datacontext = "[CharacterWindow.GetCharacter]"
-						visible = "[And( Character.GetLiege.IsValid, And( Character.IsAlive, Not(Character.IsLocalPlayer ) ) )]"
-
-						blockoverride "dread_logic" {
-							visible = "[Character.ShouldShowDreadEffectIconFor( Character.GetLiege )]"
-							frame = "[Character.GetDreadEffectIconFrameFor( Character.GetLiege )]"
-							tooltip = "[Character.GetDreadEffectTooltipFor( Character.GetLiege )]"
-						}
-
-						blockoverride "opinion_text"
-						{
-							text = "[Character.GetOpinionOf( Character.GetLiege )|=]"
-							fonttintcolor = "[Character.GetOpinionOfTint( CharacterWindow.GetCharacter.GetLiege )]"
-						}
-
-						blockoverride "ott_heading_text"
-						{
-							text = "[Character.GetOpinionHeadingText( CharacterWindow.GetCharacter.GetLiege )]"
-						}
-
-						blockoverride "ott_opinion_value_text"
-						{
-							text = "[Character.GetOpinionOf( Character.GetLiege )|=]"
-							fonttintcolor = "[Character.GetOpinionOfTint( CharacterWindow.GetCharacter.GetLiege )]"
-						}
-
-						blockoverride "ott_opinion_breakdown_text"
-						{
-							text = "[Character.GetOpinionBreakdownText( CharacterWindow.GetCharacter.GetLiege )]"
-						}
-					}
-					expand = {}
 				}
-			}
 
 				### Host
 				container = {
@@ -1020,26 +1020,28 @@ types OCR {
 								size = { 10 0 }
 							}
 
-							vbox = {
-								tooltip = "[CharacterWindow.GetCharacter.GetProwessBreakdown]"
-								using = tooltip_ne
-								spacing = -3
+							hbox = {
+								spacing = -5
+								vbox = {
+									tooltip = "[CharacterWindow.GetCharacter.GetProwessBreakdown]"
+									using = tooltip_ne
+									spacing = -3
 
-								using = Animation_Character_Window_Refresh
+									using = Animation_Character_Window_Refresh
 
-								icon = {
-									name = "prowess_icon"
-									size = { 32 32 }
-									texture = "gfx/interface/icons/icon_prowess.dds"
-								}
+									icon = {
+										name = "prowess_icon"
+										size = { 32 32 }
+										texture = "gfx/interface/icons/icon_prowess.dds"
+									}
 
-								text_single = {
-									name = "prowess_value"
-									text = "[CharacterWindow.GetCharacter.GetProwess|0]"
-									align = nobaseline
+									text_single = {
+										name = "prowess_value"
+										text = "[CharacterWindow.GetCharacter.GetProwess|0]"
+										align = nobaseline
+									}
 								}
 							}
-
 							divider_light = {
 								layoutpolicy_vertical = expanding
 							}
@@ -1102,7 +1104,6 @@ types OCR {
 
 							button_group = {
 								onclick = "[CharacterWindow.ToggleExpandedModifiers]"
-								visible = "[DataModelHasItems( CharacterWindow.GetTimedModifiers )]"
 								tooltip = "CHARACTER_WINDOW_MODIFIERS"
 
 								# Button here purely to give mouse hover visual effect
@@ -1111,30 +1112,32 @@ types OCR {
 								}
 
 								hbox = {
-									margin_top = 2
-									margin_bottom = 1
-									margin_left = 2
 									set_parent_size_to_minimum = yes
 
 									fixedgridbox = {
 										name = "modifiers_grid"
 										datamodel = "[CharacterWindow.GetTimedModifiers]"
 										addcolumn = 25
-										addrow = 23
+										addrow = 25
 										datamodel_wrap = 2
 										maxhorizontalslots = 4
-										maxverticalslots =2
+										maxverticalslots = 2
 
 										layoutpolicy_vertical = expanding
 
 										using = Animation_Character_Window_Refresh
 
 										item = {
-											modifier_item_icon = {
-												size = { 22 22 }
+											widget = {
+												size = { 25 25 }
 
-												blockoverride "input_info_text" {
-													text = "CHARACTER_WINDOW_MODIFIERS"
+												modifier_item_icon = {
+													size = { 22 22 }
+													position = { 1 1 }
+
+													blockoverride "input_info_text" {
+														text = "CHARACTER_WINDOW_MODIFIERS"
+													}
 												}
 											}
 										}
@@ -1206,6 +1209,7 @@ types OCR {
 								}
 							}
 						}
+
 						text_multi = {
 							autoresize = yes
 							maximumsize = { 118 50 }
@@ -1287,6 +1291,7 @@ types OCR {
 						using = Mask_Rough_Edges
 					}
 				}
+
 				hbox = {
 					name = "realm_info"
 
@@ -1449,6 +1454,36 @@ types OCR {
 										align = center|nobaseline
 										fontsize_min = 12
 										max_width = 50
+									}
+								}
+
+								vbox = {
+									layoutpolicy_vertical = expanding
+									spacing = -3
+
+									datacontext = "[Character.GetLegitimacyType]"
+									datacontext = "[Character.GetLegitimacyLevel]"
+
+									visible =  "[And( Character.IsAlive, And( Character.HasLandedTitles, And(Character.IsCountOrAbove, Character.GetGovernment.HasRule( 'legitimacy' ) ) ) )]"
+									using = tooltip_ne
+
+									tooltipwidget = {
+										legitimacy_hud_tooltip = {
+											datacontext = "[CharacterWindow.GetLegitimacyBar]"
+										}
+									}
+
+									icon = {
+										size = { 32 32 }
+
+										texture = "gfx/interface/icons/legitimacy_level_icon.dds"
+										framesize = { 70 70 }
+										frame = "[IntToFrameIndex( LegitimacyLevel.GetIndex )]"
+									}
+
+									text_single = {
+										text = CHARACTER_WINDOW_LEGITIMACY_LEVEL
+										align = nobaseline
 									}
 								}
 
@@ -2456,6 +2491,8 @@ types OCR {
 									visible = "[CharacterWindow.GetCharacter.HasActiveDiarchy]"
 									layoutpolicy_vertical = expanding
 
+									blockoverride "minimum_width" {}
+
 									blockoverride "gridbox" {
 										portrait_head_small_relationship = {
 
@@ -2474,11 +2511,14 @@ types OCR {
 									{
 										text = "[CharacterWindow.GetCharacter.GetDiarchTitle]"
 									}
+
+									blockoverride "expand_button" {}
 								}
 
+								### LOVERS 5 PORTRAITS
 								vbox_character_row_relationship_item = {
-									name = "lovers"
-									visible = "[CharacterWindow.GetCharacter.IsAdult]"
+									name = "lovers_no_diarchy"
+									visible = "[And( CharacterWindow.GetCharacter.IsAdult, Not( CharacterWindow.GetCharacter.HasActiveDiarchy ) )]"
 									layoutpolicy_vertical = expanding
 									layoutpolicy_horizontal = expanding
 
@@ -2494,14 +2534,50 @@ types OCR {
 									blockoverride "remaining_items"
 									{
 										visible = "[GreaterThan_int32( GetDataModelSize( CharacterWindow.GetRelationsOfType( GetRelation( 'lover' ) ) ), '(int32)5' )]"
-										margin = { 167 }
 										text = "[GetNumberAbove_int32( GetDataModelSize( CharacterWindow.GetRelationsOfType( GetRelation( 'lover' ) ) ), '(int32)5' )|=]"
-
 									}
 
 									blockoverride "expand_button_inside" {
 										visible = "[GreaterThan_int32( GetDataModelSize( CharacterWindow.GetRelationsOfType( GetRelation( 'lover' ) ) ), '(int32)5' )]"
 										onclick = "[CharacterWindow.ToggleExpandedRelation( 'lovers' )]"
+									}
+
+									blockoverride "gridbox_slots"
+									{
+										maxhorizontalslots = 5
+									}
+								}
+
+								### LOVERS 4 PORTRAITS (FOR WHEN REGENT PORTRAIT IS VISIBLE)
+								vbox_character_row_relationship_item = {
+									name = "lovers_diarchy"
+									visible = "[And( CharacterWindow.GetCharacter.IsAdult, CharacterWindow.GetCharacter.HasActiveDiarchy )]"
+									layoutpolicy_vertical = expanding
+									layoutpolicy_horizontal = expanding
+
+									blockoverride "portrait_datamodel" {
+										datamodel = "[CharacterWindow.GetRelationsOfType( GetRelation( 'lover' ) )]"
+									}
+
+									blockoverride "header_text"
+									{
+										text = "LOVERS_LABEL"
+									}
+
+									blockoverride "remaining_items"
+									{
+										visible = "[GreaterThan_int32( GetDataModelSize( CharacterWindow.GetRelationsOfType( GetRelation( 'lover' ) ) ), '(int32)5' )]"
+										text = "[GetNumberAbove_int32( GetDataModelSize( CharacterWindow.GetRelationsOfType( GetRelation( 'lover' ) ) ), '(int32)5' )|=]"
+									}
+
+									blockoverride "expand_button_inside" {
+										visible = "[GreaterThan_int32( GetDataModelSize( CharacterWindow.GetRelationsOfType( GetRelation( 'lover' ) ) ), '(int32)5' )]"
+										onclick = "[CharacterWindow.ToggleExpandedRelation( 'lovers' )]"
+									}
+
+									blockoverride "gridbox_slots"
+									{
+										maxhorizontalslots = 4
 									}
 								}
 
@@ -2635,7 +2711,6 @@ types OCR {
 									{
 										text = "GUARDIAN_LABEL"
 									}
-
 
 									blockoverride "expand_button" {}
 
@@ -3408,7 +3483,7 @@ types OCR {
 												position = { 0 -30 }
 												framesize = { 120 120 }
 												size = { 50 50 }
-												tooltip_enabled = no
+												tooltip_visible = no
 												scale = 1.3
 											}
 
@@ -3630,164 +3705,6 @@ types OCR {
 									visible = "[Not( EqualTo_int32( PdxGuiWidget.GetIndexInDataModel, Subtract_int32( GetDataModelSize( CharacterWindow.GetTimedModifiers ), '(int32)1' ) ) )]"
 								}
 							}
-						}
-					}
-				}
-			}
-		}
-
-		window_character_filter = {
-			name = "court_character_filter_window"
-			datacontext = "[CharacterWindow.GetCourt]"
-			size = { 510 860 }
-			position = { 525 140 }
-
-			blockoverride "editbox_properties"
-			{
-				name = "court_text_filter"
-				ontextedited = "[CharacterSelectionList.SetPattern]"
-				oneditingfinished = "[CharacterSelectionList.FinishEdit]"
-			}
-
-			blockoverride "addition_filter" {
-				vbox_filter_group = {
-					layoutpolicy_horizontal = expanding
-					datacontext = "[CharacterSelectionList.GetCategory('age_filter_category')]"
-					blockoverride "filters" {
-						filter_item = {
-							layoutpolicy_horizontal = expanding
-							datacontext = "[CharacterSelectionList.GetFilter('adult_filter')]"
-						}
-					}
-				}
-
-				vbox_filter_group = {
-					layoutpolicy_horizontal = expanding
-					datacontext = "[CharacterSelectionList.GetCategory('personal_filter_category')]"
-					blockoverride "filters" {
-						filter_item = {
-							layoutpolicy_horizontal = expanding
-							datacontext = "[CharacterSelectionList.GetFilter('religion_filter')]"
-						}
-						filter_item = {
-							layoutpolicy_horizontal = expanding
-							datacontext = "[CharacterSelectionList.GetFilter('culture_filter')]"
-						}
-						filter_item = {
-							layoutpolicy_horizontal = expanding
-							datacontext = "[CharacterSelectionList.GetFilter('hook_filter')]"
-						}
-						filter_item = {
-							layoutpolicy_horizontal = expanding
-							datacontext = "[CharacterSelectionList.GetFilter('married_filter')]"
-						}
-						filter_item = {
-							layoutpolicy_horizontal = expanding
-							datacontext = "[CharacterSelectionList.GetFilter('gender_filter')]"
-						}
-						filter_item = {
-							layoutpolicy_horizontal = expanding
-							datacontext = "[CharacterSelectionList.GetFilter('health_filter')]"
-						}
-						filter_item = {
-							layoutpolicy_horizontal = expanding
-							datacontext = "[CharacterSelectionList.GetFilter('inspiration_filter')]"
-						}
-						filter_item = {
-							layoutpolicy_horizontal = expanding
-							datacontext = "[CharacterSelectionList.GetFilter('sexuality_filter')]"
-						}
-					}
-				}
-
-				vbox_filter_group = {
-					layoutpolicy_horizontal = expanding
-					datacontext = "[CharacterSelectionList.GetCategory('politics_filter_category')]"
-					blockoverride "filters" {
-						filter_item = {
-							layoutpolicy_horizontal = expanding
-							datacontext = "[CharacterSelectionList.GetFilter('dynasty_filter')]"
-						}
-						filter_item = {
-							layoutpolicy_horizontal = expanding
-							datacontext = "[CharacterSelectionList.GetFilter('hostage_filter')]"
-						}
-					}
-				}
-			}
-		}
-
-		window_character_filter = {
-			name = "vassal_filter_window"
-			datacontext = "[CharacterWindow.GetVassals]"
-			size = { 510 820 }
-			position = { 525 200 }
-
-			blockoverride "editbox_properties"
-			{
-				name = "vassal_text_filter"
-				ontextedited = "[CharacterSelectionList.SetPattern]"
-				oneditingfinished = "[CharacterSelectionList.FinishEdit]"
-			}
-
-			blockoverride "addition_filter" {
-				vbox_filter_group = {
-					layoutpolicy_horizontal = expanding
-					datacontext = "[CharacterSelectionList.GetCategory('age_filter_category')]"
-					blockoverride "filters" {
-						filter_item = {
-							layoutpolicy_horizontal = expanding
-							datacontext = "[CharacterSelectionList.GetFilter('adult_filter')]"
-						}
-					}
-				}
-
-				vbox_filter_group = {
-					layoutpolicy_horizontal = expanding
-					datacontext = "[CharacterSelectionList.GetCategory('personal_filter_category')]"
-					blockoverride "filters" {
-						filter_item = {
-							layoutpolicy_horizontal = expanding
-							datacontext = "[CharacterSelectionList.GetFilter('vassal_stance_filter')]"
-						}
-						filter_item = {
-							layoutpolicy_horizontal = expanding
-							datacontext = "[CharacterSelectionList.GetFilter('religion_filter')]"
-						}
-						filter_item = {
-							layoutpolicy_horizontal = expanding
-							datacontext = "[CharacterSelectionList.GetFilter('culture_filter')]"
-						}
-						filter_item = {
-							layoutpolicy_horizontal = expanding
-							datacontext = "[CharacterSelectionList.GetFilter('hook_filter')]"
-						}
-						filter_item = {
-							layoutpolicy_horizontal = expanding
-							datacontext = "[CharacterSelectionList.GetFilter('married_filter')]"
-						}
-						filter_item = {
-							layoutpolicy_horizontal = expanding
-							datacontext = "[CharacterSelectionList.GetFilter('gender_filter')]"
-						}
-						filter_item = {
-							layoutpolicy_horizontal = expanding
-							datacontext = "[CharacterSelectionList.GetFilter('health_filter')]"
-						}
-					}
-				}
-
-				vbox_filter_group = {
-					layoutpolicy_horizontal = expanding
-					datacontext = "[CharacterSelectionList.GetCategory('politics_filter_category')]"
-					blockoverride "filters" {
-						filter_item = {
-							layoutpolicy_horizontal = expanding
-							datacontext = "[CharacterSelectionList.GetFilter('dynasty_filter')]"
-						}
-						filter_item = {
-							layoutpolicy_horizontal = expanding
-							datacontext = "[CharacterSelectionList.GetFilter('hostage_filter')]"
 						}
 					}
 				}

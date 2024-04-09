@@ -133,6 +133,7 @@ types OCR {
 								## My Schemes
 								vbox = {
 									name = "my_own_schemes"
+									widgetid = "my_own_schemes"
 									layoutpolicy_horizontal = expanding
 									spacing = 10
 

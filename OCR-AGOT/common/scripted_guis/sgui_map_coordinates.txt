@@ -6746,8 +6746,8 @@
 				set_variable = { name = pos_y value = 3402 }
 			}
 			province:1686 = {
-				set_variable = { name = pos_x value = 1242 }
-				set_variable = { name = pos_y value = 3527 }
+				set_variable = { name = pos_x value = 1252 }
+				set_variable = { name = pos_y value = 3528 }
 			}
 			province:1687 = {
 				set_variable = { name = pos_x value = 1266 }
@@ -6966,8 +6966,8 @@
 				set_variable = { name = pos_y value = 3617 }
 			}
 			province:1741 = {
-				set_variable = { name = pos_x value = 1254 }
-				set_variable = { name = pos_y value = 3596 }
+				set_variable = { name = pos_x value = 1237 }
+				set_variable = { name = pos_y value = 3593 }
 			}
 			province:1742 = {
 				set_variable = { name = pos_x value = 1293 }
@@ -8914,8 +8914,8 @@
 				set_variable = { name = pos_y value = 3561 }
 			}
 			province:2255 = {
-				set_variable = { name = pos_x value = 1803 }
-				set_variable = { name = pos_y value = 3544 }
+				set_variable = { name = pos_x value = 1797 }
+				set_variable = { name = pos_y value = 3552 }
 			}
 			province:2256 = {
 				set_variable = { name = pos_x value = 1832 }
@@ -9666,8 +9666,8 @@
 				set_variable = { name = pos_y value = 3492 }
 			}
 			province:2443 = {
-				set_variable = { name = pos_x value = 2150 }
-				set_variable = { name = pos_y value = 3528 }
+				set_variable = { name = pos_x value = 2147 }
+				set_variable = { name = pos_y value = 3534 }
 			}
 			province:2444 = {
 				set_variable = { name = pos_x value = 2173 }
@@ -9694,8 +9694,8 @@
 				set_variable = { name = pos_y value = 3509 }
 			}
 			province:2450 = {
-				set_variable = { name = pos_x value = 2016 }
-				set_variable = { name = pos_y value = 3498 }
+				set_variable = { name = pos_x value = 2011 }
+				set_variable = { name = pos_y value = 3505 }
 			}
 			province:2451 = {
 				set_variable = { name = pos_x value = 1992 }
@@ -13970,8 +13970,8 @@
 				set_variable = { name = pos_y value = 2321 }
 			}
 			province:3522 = {
-				set_variable = { name = pos_x value = 771 }
-				set_variable = { name = pos_y value = 2305 }
+				set_variable = { name = pos_x value = 767 }
+				set_variable = { name = pos_y value = 2307 }
 			}
 			province:3523 = {
 				set_variable = { name = pos_x value = 774 }
@@ -14026,8 +14026,8 @@
 				set_variable = { name = pos_y value = 2160 }
 			}
 			province:3536 = {
-				set_variable = { name = pos_x value = 650 }
-				set_variable = { name = pos_y value = 2198 }
+				set_variable = { name = pos_x value = 658 }
+				set_variable = { name = pos_y value = 2201 }
 			}
 			province:3537 = {
 				set_variable = { name = pos_x value = 623 }
@@ -18510,8 +18510,8 @@
 				set_variable = { name = pos_y value = 2467 }
 			}
 			province:4657 = {
-				set_variable = { name = pos_x value = 1668 }
-				set_variable = { name = pos_y value = 2446 }
+				set_variable = { name = pos_x value = 1669 }
+				set_variable = { name = pos_y value = 2451 }
 			}
 			province:4658 = {
 				set_variable = { name = pos_x value = 1690 }
@@ -20910,8 +20910,8 @@
 				set_variable = { name = pos_y value = 1970 }
 			}
 			province:5257 = {
-				set_variable = { name = pos_x value = 1055 }
-				set_variable = { name = pos_y value = 2088 }
+				set_variable = { name = pos_x value = 1053 }
+				set_variable = { name = pos_y value = 2089 }
 			}
 			province:5258 = {
 				set_variable = { name = pos_x value = 1048 }
@@ -26562,12 +26562,12 @@
 				set_variable = { name = pos_y value = 2437 }
 			}
 			province:7382 = {
-				set_variable = { name = pos_x value = 2508 }
-				set_variable = { name = pos_y value = 2269 }
+				set_variable = { name = pos_x value = 2505 }
+				set_variable = { name = pos_y value = 2256 }
 			}
 			province:7383 = {
-				set_variable = { name = pos_x value = 2529 }
-				set_variable = { name = pos_y value = 2255 }
+				set_variable = { name = pos_x value = 2530 }
+				set_variable = { name = pos_y value = 2265 }
 			}
 			province:7384 = {
 				set_variable = { name = pos_x value = 2521 }
@@ -26578,8 +26578,8 @@
 				set_variable = { name = pos_y value = 2281 }
 			}
 			province:7386 = {
-				set_variable = { name = pos_x value = 2469 }
-				set_variable = { name = pos_y value = 2256 }
+				set_variable = { name = pos_x value = 2478 }
+				set_variable = { name = pos_y value = 2262 }
 			}
 			province:7387 = {
 				set_variable = { name = pos_x value = 2444 }
@@ -26678,8 +26678,8 @@
 				set_variable = { name = pos_y value = 2171 }
 			}
 			province:7411 = {
-				set_variable = { name = pos_x value = 2688 }
-				set_variable = { name = pos_y value = 2148 }
+				set_variable = { name = pos_x value = 2699 }
+				set_variable = { name = pos_y value = 2144 }
 			}
 			province:7412 = {
 				set_variable = { name = pos_x value = 2670 }
@@ -26714,8 +26714,8 @@
 				set_variable = { name = pos_y value = 2104 }
 			}
 			province:7420 = {
-				set_variable = { name = pos_x value = 2777 }
-				set_variable = { name = pos_y value = 2125 }
+				set_variable = { name = pos_x value = 2779 }
+				set_variable = { name = pos_y value = 2116 }
 			}
 			province:7421 = {
 				set_variable = { name = pos_x value = 2805 }
@@ -26746,8 +26746,8 @@
 				set_variable = { name = pos_y value = 2137 }
 			}
 			province:7428 = {
-				set_variable = { name = pos_x value = 2696 }
-				set_variable = { name = pos_y value = 2370 }
+				set_variable = { name = pos_x value = 2689 }
+				set_variable = { name = pos_y value = 2371 }
 			}
 			province:7429 = {
 				set_variable = { name = pos_x value = 2700 }
@@ -26822,15 +26822,15 @@
 				set_variable = { name = pos_y value = 2259 }
 			}
 			province:7447 = {
-				set_variable = { name = pos_x value = 2580 }
-				set_variable = { name = pos_y value = 2283 }
+				set_variable = { name = pos_x value = 2575 }
+				set_variable = { name = pos_y value = 2290 }
 			}
 			province:7448 = {
 				set_variable = { name = pos_x value = 2613 }
 				set_variable = { name = pos_y value = 2298 }
 			}
 			province:7449 = {
-				set_variable = { name = pos_x value = 2642 }
+				set_variable = { name = pos_x value = 2628 }
 				set_variable = { name = pos_y value = 2312 }
 			}
 			province:7450 = {
@@ -26886,8 +26886,8 @@
 				set_variable = { name = pos_y value = 2211 }
 			}
 			province:7463 = {
-				set_variable = { name = pos_x value = 2719 }
-				set_variable = { name = pos_y value = 2210 }
+				set_variable = { name = pos_x value = 2720 }
+				set_variable = { name = pos_y value = 2223 }
 			}
 			province:7464 = {
 				set_variable = { name = pos_x value = 2743 }
@@ -26906,12 +26906,12 @@
 				set_variable = { name = pos_y value = 2183 }
 			}
 			province:7468 = {
-				set_variable = { name = pos_x value = 2823 }
-				set_variable = { name = pos_y value = 2194 }
+				set_variable = { name = pos_x value = 2812 }
+				set_variable = { name = pos_y value = 2199 }
 			}
 			province:7469 = {
-				set_variable = { name = pos_x value = 2796 }
-				set_variable = { name = pos_y value = 2176 }
+				set_variable = { name = pos_x value = 2792 }
+				set_variable = { name = pos_y value = 2165 }
 			}
 			province:7470 = {
 				set_variable = { name = pos_x value = 2766 }
@@ -26922,16 +26922,16 @@
 				set_variable = { name = pos_y value = 2160 }
 			}
 			province:7472 = {
-				set_variable = { name = pos_x value = 2886 }
-				set_variable = { name = pos_y value = 2292 }
+				set_variable = { name = pos_x value = 2885 }
+				set_variable = { name = pos_y value = 2285 }
 			}
 			province:7473 = {
 				set_variable = { name = pos_x value = 2892 }
 				set_variable = { name = pos_y value = 2317 }
 			}
 			province:7474 = {
-				set_variable = { name = pos_x value = 2856 }
-				set_variable = { name = pos_y value = 2297 }
+				set_variable = { name = pos_x value = 2851 }
+				set_variable = { name = pos_y value = 2304 }
 			}
 			province:7475 = {
 				set_variable = { name = pos_x value = 2889 }
@@ -26946,20 +26946,20 @@
 				set_variable = { name = pos_y value = 2242 }
 			}
 			province:7478 = {
-				set_variable = { name = pos_x value = 2831 }
-				set_variable = { name = pos_y value = 2221 }
+				set_variable = { name = pos_x value = 2825 }
+				set_variable = { name = pos_y value = 2228 }
 			}
 			province:7479 = {
-				set_variable = { name = pos_x value = 2801 }
-				set_variable = { name = pos_y value = 2216 }
+				set_variable = { name = pos_x value = 2800 }
+				set_variable = { name = pos_y value = 2220 }
 			}
 			province:7480 = {
 				set_variable = { name = pos_x value = 2789 }
 				set_variable = { name = pos_y value = 2244 }
 			}
 			province:7481 = {
-				set_variable = { name = pos_x value = 2882 }
-				set_variable = { name = pos_y value = 2207 }
+				set_variable = { name = pos_x value = 2879 }
+				set_variable = { name = pos_y value = 2212 }
 			}
 			province:7482 = {
 				set_variable = { name = pos_x value = 2893 }
@@ -26978,8 +26978,8 @@
 				set_variable = { name = pos_y value = 2170 }
 			}
 			province:7486 = {
-				set_variable = { name = pos_x value = 2794 }
-				set_variable = { name = pos_y value = 2279 }
+				set_variable = { name = pos_x value = 2792 }
+				set_variable = { name = pos_y value = 2269 }
 			}
 			province:7487 = {
 				set_variable = { name = pos_x value = 2827 }
@@ -26994,8 +26994,8 @@
 				set_variable = { name = pos_y value = 2289 }
 			}
 			province:7490 = {
-				set_variable = { name = pos_x value = 2805 }
-				set_variable = { name = pos_y value = 2335 }
+				set_variable = { name = pos_x value = 2796 }
+				set_variable = { name = pos_y value = 2339 }
 			}
 			province:7491 = {
 				set_variable = { name = pos_x value = 2808 }
@@ -27014,8 +27014,8 @@
 				set_variable = { name = pos_y value = 2367 }
 			}
 			province:7495 = {
-				set_variable = { name = pos_x value = 2749 }
-				set_variable = { name = pos_y value = 2326 }
+				set_variable = { name = pos_x value = 2757 }
+				set_variable = { name = pos_y value = 2332 }
 			}
 			province:7496 = {
 				set_variable = { name = pos_x value = 2728 }
@@ -27046,8 +27046,8 @@
 				set_variable = { name = pos_y value = 2369 }
 			}
 			province:7503 = {
-				set_variable = { name = pos_x value = 2861 }
-				set_variable = { name = pos_y value = 2356 }
+				set_variable = { name = pos_x value = 2860 }
+				set_variable = { name = pos_y value = 2348 }
 			}
 			province:7504 = {
 				set_variable = { name = pos_x value = 2890 }
@@ -27114,8 +27114,8 @@
 				set_variable = { name = pos_y value = 2120 }
 			}
 			province:7520 = {
-				set_variable = { name = pos_x value = 2863 }
-				set_variable = { name = pos_y value = 2149 }
+				set_variable = { name = pos_x value = 2862 }
+				set_variable = { name = pos_y value = 2154 }
 			}
 			province:7521 = {
 				set_variable = { name = pos_x value = 2890 }
@@ -27159,7 +27159,7 @@
 			}
 			province:7531 = {
 				set_variable = { name = pos_x value = 2932 }
-				set_variable = { name = pos_y value = 2050 }
+				set_variable = { name = pos_y value = 2042 }
 			}
 			province:7532 = {
 				set_variable = { name = pos_x value = 2958 }
@@ -27182,8 +27182,8 @@
 				set_variable = { name = pos_y value = 2040 }
 			}
 			province:7537 = {
-				set_variable = { name = pos_x value = 2988 }
-				set_variable = { name = pos_y value = 2074 }
+				set_variable = { name = pos_x value = 2985 }
+				set_variable = { name = pos_y value = 2062 }
 			}
 			province:7538 = {
 				set_variable = { name = pos_x value = 3014 }
@@ -27326,8 +27326,8 @@
 				set_variable = { name = pos_y value = 2425 }
 			}
 			province:7573 = {
-				set_variable = { name = pos_x value = 2911 }
-				set_variable = { name = pos_y value = 2474 }
+				set_variable = { name = pos_x value = 2906 }
+				set_variable = { name = pos_y value = 2460 }
 			}
 			province:7574 = {
 				set_variable = { name = pos_x value = 2879 }
@@ -27358,8 +27358,8 @@
 				set_variable = { name = pos_y value = 2372 }
 			}
 			province:7581 = {
-				set_variable = { name = pos_x value = 2898 }
-				set_variable = { name = pos_y value = 2404 }
+				set_variable = { name = pos_x value = 2911 }
+				set_variable = { name = pos_y value = 2410 }
 			}
 			province:7582 = {
 				set_variable = { name = pos_x value = 2952 }
@@ -27582,16 +27582,16 @@
 				set_variable = { name = pos_y value = 2575 }
 			}
 			province:7637 = {
-				set_variable = { name = pos_x value = 2962 }
-				set_variable = { name = pos_y value = 2590 }
+				set_variable = { name = pos_x value = 2964 }
+				set_variable = { name = pos_y value = 2594 }
 			}
 			province:7638 = {
 				set_variable = { name = pos_x value = 2983 }
 				set_variable = { name = pos_y value = 2578 }
 			}
 			province:7639 = {
-				set_variable = { name = pos_x value = 2954 }
-				set_variable = { name = pos_y value = 2559 }
+				set_variable = { name = pos_x value = 2959 }
+				set_variable = { name = pos_y value = 2561 }
 			}
 			province:7640 = {
 				set_variable = { name = pos_x value = 2948 }
@@ -27626,8 +27626,8 @@
 				set_variable = { name = pos_y value = 2501 }
 			}
 			province:7648 = {
-				set_variable = { name = pos_x value = 2963 }
-				set_variable = { name = pos_y value = 2503 }
+				set_variable = { name = pos_x value = 2967 }
+				set_variable = { name = pos_y value = 2507 }
 			}
 			province:7649 = {
 				set_variable = { name = pos_x value = 2968 }
@@ -27654,8 +27654,8 @@
 				set_variable = { name = pos_y value = 2492 }
 			}
 			province:7655 = {
-				set_variable = { name = pos_x value = 2943 }
-				set_variable = { name = pos_y value = 2536 }
+				set_variable = { name = pos_x value = 2947 }
+				set_variable = { name = pos_y value = 2525 }
 			}
 			province:7656 = {
 				set_variable = { name = pos_x value = 2914 }
@@ -27826,8 +27826,8 @@
 				set_variable = { name = pos_y value = 2755 }
 			}
 			province:7698 = {
-				set_variable = { name = pos_x value = 2977 }
-				set_variable = { name = pos_y value = 2766 }
+				set_variable = { name = pos_x value = 2984 }
+				set_variable = { name = pos_y value = 2760 }
 			}
 			province:7699 = {
 				set_variable = { name = pos_x value = 2990 }
@@ -27903,7 +27903,7 @@
 			}
 			province:7717 = {
 				set_variable = { name = pos_x value = 2651 }
-				set_variable = { name = pos_y value = 3015 }
+				set_variable = { name = pos_y value = 3020 }
 			}
 			province:7718 = {
 				set_variable = { name = pos_x value = 2661 }
@@ -27918,8 +27918,8 @@
 				set_variable = { name = pos_y value = 3015 }
 			}
 			province:7721 = {
-				set_variable = { name = pos_x value = 2711 }
-				set_variable = { name = pos_y value = 3043 }
+				set_variable = { name = pos_x value = 2706 }
+				set_variable = { name = pos_y value = 3047 }
 			}
 			province:7722 = {
 				set_variable = { name = pos_x value = 2745 }
@@ -27998,12 +27998,12 @@
 				set_variable = { name = pos_y value = 2918 }
 			}
 			province:7741 = {
-				set_variable = { name = pos_x value = 2552 }
-				set_variable = { name = pos_y value = 2902 }
+				set_variable = { name = pos_x value = 2547 }
+				set_variable = { name = pos_y value = 2909 }
 			}
 			province:7742 = {
-				set_variable = { name = pos_x value = 2527 }
-				set_variable = { name = pos_y value = 2899 }
+				set_variable = { name = pos_x value = 2536 }
+				set_variable = { name = pos_y value = 2898 }
 			}
 			province:7743 = {
 				set_variable = { name = pos_x value = 2511 }
@@ -28022,16 +28022,16 @@
 				set_variable = { name = pos_y value = 2881 }
 			}
 			province:7747 = {
-				set_variable = { name = pos_x value = 2541 }
-				set_variable = { name = pos_y value = 2931 }
+				set_variable = { name = pos_x value = 2542 }
+				set_variable = { name = pos_y value = 2933 }
 			}
 			province:7748 = {
 				set_variable = { name = pos_x value = 2510 }
 				set_variable = { name = pos_y value = 3003 }
 			}
 			province:7749 = {
-				set_variable = { name = pos_x value = 2481 }
-				set_variable = { name = pos_y value = 3013 }
+				set_variable = { name = pos_x value = 2482 }
+				set_variable = { name = pos_y value = 3001 }
 			}
 			province:7750 = {
 				set_variable = { name = pos_x value = 2491 }
@@ -28114,8 +28114,8 @@
 				set_variable = { name = pos_y value = 3122 }
 			}
 			province:7770 = {
-				set_variable = { name = pos_x value = 2419 }
-				set_variable = { name = pos_y value = 3162 }
+				set_variable = { name = pos_x value = 2422 }
+				set_variable = { name = pos_y value = 3157 }
 			}
 			province:7771 = {
 				set_variable = { name = pos_x value = 2440 }
@@ -28134,8 +28134,8 @@
 				set_variable = { name = pos_y value = 3140 }
 			}
 			province:7775 = {
-				set_variable = { name = pos_x value = 2765 }
-				set_variable = { name = pos_y value = 3097 }
+				set_variable = { name = pos_x value = 2756 }
+				set_variable = { name = pos_y value = 3092 }
 			}
 			province:7776 = {
 				set_variable = { name = pos_x value = 2765 }
@@ -28178,8 +28178,8 @@
 				set_variable = { name = pos_y value = 3079 }
 			}
 			province:7786 = {
-				set_variable = { name = pos_x value = 2645 }
-				set_variable = { name = pos_y value = 3110 }
+				set_variable = { name = pos_x value = 2640 }
+				set_variable = { name = pos_y value = 3109 }
 			}
 			province:7787 = {
 				set_variable = { name = pos_x value = 2660 }
@@ -28190,8 +28190,8 @@
 				set_variable = { name = pos_y value = 3103 }
 			}
 			province:7789 = {
-				set_variable = { name = pos_x value = 2645 }
-				set_variable = { name = pos_y value = 3068 }
+				set_variable = { name = pos_x value = 2644 }
+				set_variable = { name = pos_y value = 3059 }
 			}
 			province:7790 = {
 				set_variable = { name = pos_x value = 2626 }
@@ -28218,8 +28218,8 @@
 				set_variable = { name = pos_y value = 3164 }
 			}
 			province:7796 = {
-				set_variable = { name = pos_x value = 2733 }
-				set_variable = { name = pos_y value = 3168 }
+				set_variable = { name = pos_x value = 2735 }
+				set_variable = { name = pos_y value = 3173 }
 			}
 			province:7797 = {
 				set_variable = { name = pos_x value = 2766 }
@@ -28238,12 +28238,12 @@
 				set_variable = { name = pos_y value = 2870 }
 			}
 			province:7801 = {
-				set_variable = { name = pos_x value = 2861 }
+				set_variable = { name = pos_x value = 2866 }
 				set_variable = { name = pos_y value = 2895 }
 			}
 			province:7802 = {
-				set_variable = { name = pos_x value = 2828 }
-				set_variable = { name = pos_y value = 2882 }
+				set_variable = { name = pos_x value = 2818 }
+				set_variable = { name = pos_y value = 2881 }
 			}
 			province:7803 = {
 				set_variable = { name = pos_x value = 2840 }
@@ -28278,16 +28278,16 @@
 				set_variable = { name = pos_y value = 2922 }
 			}
 			province:7811 = {
-				set_variable = { name = pos_x value = 2792 }
-				set_variable = { name = pos_y value = 2875 }
+				set_variable = { name = pos_x value = 2796 }
+				set_variable = { name = pos_y value = 2864 }
 			}
 			province:7812 = {
 				set_variable = { name = pos_x value = 2751 }
 				set_variable = { name = pos_y value = 2873 }
 			}
 			province:7813 = {
-				set_variable = { name = pos_x value = 2763 }
-				set_variable = { name = pos_y value = 2894 }
+				set_variable = { name = pos_x value = 2760 }
+				set_variable = { name = pos_y value = 2897 }
 			}
 			province:7814 = {
 				set_variable = { name = pos_x value = 2804 }
@@ -28298,8 +28298,8 @@
 				set_variable = { name = pos_y value = 2917 }
 			}
 			province:7816 = {
-				set_variable = { name = pos_x value = 2734 }
-				set_variable = { name = pos_y value = 2899 }
+				set_variable = { name = pos_x value = 2743 }
+				set_variable = { name = pos_y value = 2901 }
 			}
 			province:7817 = {
 				set_variable = { name = pos_x value = 2742 }
@@ -28350,7 +28350,7 @@
 				set_variable = { name = pos_y value = 3014 }
 			}
 			province:7829 = {
-				set_variable = { name = pos_x value = 2800 }
+				set_variable = { name = pos_x value = 2794 }
 				set_variable = { name = pos_y value = 2992 }
 			}
 			province:7830 = {
@@ -28430,8 +28430,8 @@
 				set_variable = { name = pos_y value = 2798 }
 			}
 			province:7849 = {
-				set_variable = { name = pos_x value = 2852 }
-				set_variable = { name = pos_y value = 2793 }
+				set_variable = { name = pos_x value = 2851 }
+				set_variable = { name = pos_y value = 2798 }
 			}
 			province:7850 = {
 				set_variable = { name = pos_x value = 2862 }
@@ -28450,11 +28450,11 @@
 				set_variable = { name = pos_y value = 2813 }
 			}
 			province:7854 = {
-				set_variable = { name = pos_x value = 2619 }
-				set_variable = { name = pos_y value = 2746 }
+				set_variable = { name = pos_x value = 2610 }
+				set_variable = { name = pos_y value = 2742 }
 			}
 			province:7855 = {
-				set_variable = { name = pos_x value = 2646 }
+				set_variable = { name = pos_x value = 2652 }
 				set_variable = { name = pos_y value = 2764 }
 			}
 			province:7856 = {
@@ -28482,8 +28482,8 @@
 				set_variable = { name = pos_y value = 2795 }
 			}
 			province:7862 = {
-				set_variable = { name = pos_x value = 2658 }
-				set_variable = { name = pos_y value = 2824 }
+				set_variable = { name = pos_x value = 2664 }
+				set_variable = { name = pos_y value = 2832 }
 			}
 			province:7863 = {
 				set_variable = { name = pos_x value = 2683 }
@@ -28662,8 +28662,8 @@
 				set_variable = { name = pos_y value = 2706 }
 			}
 			province:7907 = {
-				set_variable = { name = pos_x value = 2656 }
-				set_variable = { name = pos_y value = 2679 }
+				set_variable = { name = pos_x value = 2658 }
+				set_variable = { name = pos_y value = 2677 }
 			}
 			province:7908 = {
 				set_variable = { name = pos_x value = 2663 }
@@ -28706,8 +28706,8 @@
 				set_variable = { name = pos_y value = 2679 }
 			}
 			province:7918 = {
-				set_variable = { name = pos_x value = 2745 }
-				set_variable = { name = pos_y value = 3292 }
+				set_variable = { name = pos_x value = 2735 }
+				set_variable = { name = pos_y value = 3289 }
 			}
 			province:7919 = {
 				set_variable = { name = pos_x value = 2778 }
@@ -28723,7 +28723,7 @@
 			}
 			province:7922 = {
 				set_variable = { name = pos_x value = 2675 }
-				set_variable = { name = pos_y value = 3272 }
+				set_variable = { name = pos_y value = 3276 }
 			}
 			province:7923 = {
 				set_variable = { name = pos_x value = 2679 }
@@ -28758,8 +28758,8 @@
 				set_variable = { name = pos_y value = 3173 }
 			}
 			province:7931 = {
-				set_variable = { name = pos_x value = 2802 }
-				set_variable = { name = pos_y value = 3129 }
+				set_variable = { name = pos_x value = 2797 }
+				set_variable = { name = pos_y value = 3127 }
 			}
 			province:7932 = {
 				set_variable = { name = pos_x value = 2799 }
@@ -28826,8 +28826,8 @@
 				set_variable = { name = pos_y value = 3260 }
 			}
 			province:7948 = {
-				set_variable = { name = pos_x value = 2634 }
-				set_variable = { name = pos_y value = 3340 }
+				set_variable = { name = pos_x value = 2645 }
+				set_variable = { name = pos_y value = 3346 }
 			}
 			province:7949 = {
 				set_variable = { name = pos_x value = 2655 }
@@ -28914,8 +28914,8 @@
 				set_variable = { name = pos_y value = 3212 }
 			}
 			province:7970 = {
-				set_variable = { name = pos_x value = 2546 }
-				set_variable = { name = pos_y value = 3195 }
+				set_variable = { name = pos_x value = 2555 }
+				set_variable = { name = pos_y value = 3189 }
 			}
 			province:7971 = {
 				set_variable = { name = pos_x value = 2579 }
@@ -28923,7 +28923,7 @@
 			}
 			province:7972 = {
 				set_variable = { name = pos_x value = 2570 }
-				set_variable = { name = pos_y value = 3159 }
+				set_variable = { name = pos_y value = 3157 }
 			}
 			province:7973 = {
 				set_variable = { name = pos_x value = 2549 }
@@ -28994,8 +28994,8 @@
 				set_variable = { name = pos_y value = 3415 }
 			}
 			province:7990 = {
-				set_variable = { name = pos_x value = 2685 }
-				set_variable = { name = pos_y value = 3376 }
+				set_variable = { name = pos_x value = 2683 }
+				set_variable = { name = pos_y value = 3384 }
 			}
 			province:7991 = {
 				set_variable = { name = pos_x value = 2714 }
@@ -29014,8 +29014,8 @@
 				set_variable = { name = pos_y value = 3386 }
 			}
 			province:7995 = {
-				set_variable = { name = pos_x value = 2672 }
-				set_variable = { name = pos_y value = 3343 }
+				set_variable = { name = pos_x value = 2664 }
+				set_variable = { name = pos_y value = 3335 }
 			}
 			province:7996 = {
 				set_variable = { name = pos_x value = 2652 }
@@ -29030,8 +29030,8 @@
 				set_variable = { name = pos_y value = 3323 }
 			}
 			province:7999 = {
-				set_variable = { name = pos_x value = 2609 }
-				set_variable = { name = pos_y value = 3429 }
+				set_variable = { name = pos_x value = 2603 }
+				set_variable = { name = pos_y value = 3427 }
 			}
 			province:8000 = {
 				set_variable = { name = pos_x value = 2586 }
@@ -29054,8 +29054,8 @@
 				set_variable = { name = pos_y value = 3453 }
 			}
 			province:8005 = {
-				set_variable = { name = pos_x value = 2534 }
-				set_variable = { name = pos_y value = 3367 }
+				set_variable = { name = pos_x value = 2529 }
+				set_variable = { name = pos_y value = 3372 }
 			}
 			province:8006 = {
 				set_variable = { name = pos_x value = 2522 }
@@ -29154,8 +29154,8 @@
 				set_variable = { name = pos_y value = 3314 }
 			}
 			province:8030 = {
-				set_variable = { name = pos_x value = 2898 }
-				set_variable = { name = pos_y value = 3308 }
+				set_variable = { name = pos_x value = 2885 }
+				set_variable = { name = pos_y value = 3312 }
 			}
 			province:8031 = {
 				set_variable = { name = pos_x value = 2926 }
@@ -29198,8 +29198,8 @@
 				set_variable = { name = pos_y value = 3221 }
 			}
 			province:8041 = {
-				set_variable = { name = pos_x value = 2847 }
-				set_variable = { name = pos_y value = 3267 }
+				set_variable = { name = pos_x value = 2843 }
+				set_variable = { name = pos_y value = 3273 }
 			}
 			province:8042 = {
 				set_variable = { name = pos_x value = 2853 }

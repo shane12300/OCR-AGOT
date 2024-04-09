@@ -1,0 +1,51 @@
+vbox = {
+	allow_outside = yes
+	name = "event_window_valyrian_steel_selection"
+	using = force_ocr
+	layoutpolicy_horizontal = expanding
+	datacontext = "[GetPlayer.MakeScope]"
+
+	vbox = {
+		layoutpolicy_horizontal = expanding
+		datamodel = "[Scope.GetList('possible_valyrian_steel')]"
+
+		item = {
+			button_text = {
+				layoutpolicy_horizontal = expanding
+				datacontext = "[Scope.Artifact]"
+				blockoverride "selected" {
+					visible = "[GetScriptedGui( 'agot_artifact_selecting' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'selected_artifact', Artifact.MakeScope ).End )]"
+				}
+
+				down = "[GetScriptedGui( 'agot_artifact_selecting' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'selected_artifact', Artifact.MakeScope ).End )]"
+				onclick = "[GetScriptedGui( 'agot_artifact_selecting' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'selected_artifact', Artifact.MakeScope ).End )]"
+
+				blockoverride "extra" {
+					text_single = {
+						text = "[Artifact.GetNameNoTooltip]"
+						max_width = 350
+					}
+
+					comma = {}
+
+					text_single = {
+						text = "[Artifact.GetRarityAndSlotType]"
+					}
+
+					comma = {}
+
+					char_name = {
+						datacontext = "[Artifact.GetOwner]"
+						blockoverride "pre" {
+							text_single = {
+								raw_text = "owned by"
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	expand = {}
+}

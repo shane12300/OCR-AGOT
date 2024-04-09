@@ -11,11 +11,77 @@ special_buildings_switch = {
 
 			# there is a saved regex in regex.txt
 
+			### special essos
+
+			agot_tree_of_crowns_01 = {
+				set_variable = { name = special_building value = flag:agot_tree_of_crowns_01 }
+				if = { limit = { var:special_building = flag:agot_tree_of_crowns_01 } }
+			}
+			agot_lys_01 = {
+				set_variable = { name = special_building value = flag:agot_lys_01 }
+				if = { limit = { var:special_building = flag:agot_lys_01 } }
+			}
+			agot_lys_02 = {
+				set_variable = { name = special_building value = flag:agot_lys_02 }
+				if = { limit = { var:special_building = flag:agot_lys_02 } }
+			}
+			agot_bleeding_tower_01 = {
+				set_variable = { name = special_building value = flag:agot_bleeding_tower_01 }
+				if = { limit = { var:special_building = flag:agot_bleeding_tower_01 } }
+			}
+			agot_tyrosh_01 = {
+				set_variable = { name = special_building value = flag:agot_tyrosh_01 }
+				if = { limit = { var:special_building = flag:agot_tyrosh_01 } }
+			}
+			agot_grand_temple_of_trios_01 = {
+				set_variable = { name = special_building value = flag:agot_grand_temple_of_trios_01 }
+				if = { limit = { var:special_building = flag:agot_grand_temple_of_trios_01 } }
+			}
+			agot_great_wheel_01 = {
+				set_variable = { name = special_building value = flag:agot_great_wheel_01 }
+				if = { limit = { var:special_building = flag:agot_great_wheel_01 } }
+			}
+			agot_grand_temple_of_gelenei_01 = {
+				set_variable = { name = special_building value = flag:agot_grand_temple_of_gelenei_01 }
+				if = { limit = { var:special_building = flag:agot_grand_temple_of_gelenei_01 } }
+			}
+			agot_red_temple_myr_01 = {
+				set_variable = { name = special_building value = flag:agot_red_temple_myr_01 }
+				if = { limit = { var:special_building = flag:agot_red_temple_myr_01 } }
+			}
+			agot_myr_01 = {
+				set_variable = { name = special_building value = flag:agot_myr_01 }
+				if = { limit = { var:special_building = flag:agot_myr_01 } }
+			}
+			agot_statue_of_trios_01 = {
+				set_variable = { name = special_building value = flag:agot_statue_of_trios_01 }
+				if = { limit = { var:special_building = flag:agot_statue_of_trios_01 } }
+			}
+			agot_pentos_01 = {
+				set_variable = { name = special_building value = flag:agot_pentos_01 }
+				if = { limit = { var:special_building = flag:agot_pentos_01 } }
+			}
+			agot_red_temple_pentos_01 = {
+				set_variable = { name = special_building value = flag:agot_red_temple_pentos_01 }
+				if = { limit = { var:special_building = flag:agot_red_temple_pentos_01 } }
+			}
+			agot_magister_harbor_01 = {
+				set_variable = { name = special_building value = flag:agot_magister_harbor_01 }
+				if = { limit = { var:special_building = flag:agot_magister_harbor_01 } }
+			}
+			agot_pentos_harbor_01 = {
+				set_variable = { name = special_building value = flag:agot_pentos_harbor_01 }
+				if = { limit = { var:special_building = flag:agot_pentos_harbor_01 } }
+			}
+			agot_hugor_hill_01 = {
+				set_variable = { name = special_building value = flag:agot_hugor_hill_01 }
+				if = { limit = { var:special_building = flag:agot_hugor_hill_01 } }
+			}
+
 			### special westeros
 			agot_tower_of_joy_01 = {
 				set_variable = { name = special_building value = flag:agot_tower_of_joy_01 }
 				if = { limit = { var:special_building = flag:agot_tower_of_joy_01 } }
-				# these ifs are for error suppression
 			}
 			agot_the_water_gardens_01 = {
 				set_variable = { name = special_building value = flag:agot_the_water_gardens_01 }
@@ -85,13 +151,21 @@ special_buildings_switch = {
 				set_variable = { name = special_building value = flag:agot_castamere_01 }
 				if = { limit = { var:special_building = flag:agot_castamere_01 } }
 			}
-			agot_castamere_02 = {
-				set_variable = { name = special_building value = flag:agot_castamere_02 }
-				if = { limit = { var:special_building = flag:agot_castamere_02 } }
+			agot_castamere_ruins_01 = {
+				set_variable = { name = special_building value = flag:agot_castamere_ruins_01 }
+				if = { limit = { var:special_building = flag:agot_castamere_ruins_01 } }
 			}
-			agot_castamere_03 = {
-				set_variable = { name = special_building value = flag:agot_castamere_03 }
-				if = { limit = { var:special_building = flag:agot_castamere_03 } }
+			agot_castamere_ruins_02 = {
+				set_variable = { name = special_building value = flag:agot_castamere_ruins_02 }
+				if = { limit = { var:special_building = flag:agot_castamere_ruins_02 } }
+			}
+			agot_lann_sept_01 = {
+				set_variable = { name = special_building value = flag:agot_lann_sept_01 }
+				if = { limit = { var:special_building = flag:agot_lann_sept_01 } }
+			}
+			agot_lions_dock_01 = {
+				set_variable = { name = special_building value = flag:agot_lions_dock_01 }
+				if = { limit = { var:special_building = flag:agot_lions_dock_01 } }
 			}
 			agot_griffins_roost_01 = {
 				set_variable = { name = special_building value = flag:agot_griffins_roost_01 }
@@ -129,13 +203,13 @@ special_buildings_switch = {
 				set_variable = { name = special_building value = flag:agot_summerhall_01 }
 				if = { limit = { var:special_building = flag:agot_summerhall_01 } }
 			}
-			agot_summerhall_02 = {
-				set_variable = { name = special_building value = flag:agot_summerhall_02 }
-				if = { limit = { var:special_building = flag:agot_summerhall_02 } }
+			agot_summerhall_ruins_01 = {
+				set_variable = { name = special_building value = flag:agot_summerhall_ruins_01 }
+				if = { limit = { var:special_building = flag:agot_summerhall_ruins_01 } }
 			}
-			agot_summerhall_03 = {
-				set_variable = { name = special_building value = flag:agot_summerhall_03 }
-				if = { limit = { var:special_building = flag:agot_summerhall_03 } }
+			agot_summerhall_ruins_02 = {
+				set_variable = { name = special_building value = flag:agot_summerhall_ruins_02 }
+				if = { limit = { var:special_building = flag:agot_summerhall_ruins_02 } }
 			}
 			agot_barrow_keep_01 = {
 				set_variable = { name = special_building value = flag:agot_barrow_keep_01 }
@@ -217,6 +291,14 @@ special_buildings_switch = {
 				set_variable = { name = special_building value = flag:agot_runestone_01 }
 				if = { limit = { var:special_building = flag:agot_runestone_01 } }
 			}
+			agot_gates_of_the_moon_01 = {
+				set_variable = { name = special_building value = flag:agot_gates_of_the_moon_01 }
+				if = { limit = { var:special_building = flag:agot_gates_of_the_moon_01 } }
+			}
+			agot_gates_of_the_moon_02 = {
+				set_variable = { name = special_building value = flag:agot_gates_of_the_moon_02 }
+				if = { limit = { var:special_building = flag:agot_gates_of_the_moon_02 } }
+			}
 			agot_sisterton_01 = {
 				set_variable = { name = special_building value = flag:agot_sisterton_01 }
 				if = { limit = { var:special_building = flag:agot_sisterton_01 } }
@@ -224,6 +306,10 @@ special_buildings_switch = {
 			agot_hoare_castle_01 = {
 				set_variable = { name = special_building value = flag:agot_hoare_castle_01 }
 				if = { limit = { var:special_building = flag:agot_hoare_castle_01 } }
+			}
+			agot_lonely_light_01 = {
+				set_variable = { name = special_building value = flag:agot_lonely_light_01 }
+				if = { limit = { var:special_building = flag:agot_lonely_light_01 } }
 			}
 			agot_spicetown_01 = {
 				set_variable = { name = special_building value = flag:agot_spicetown_01 }
@@ -236,6 +322,10 @@ special_buildings_switch = {
 			agot_spicetown_03 = {
 				set_variable = { name = special_building value = flag:agot_spicetown_03 }
 				if = { limit = { var:special_building = flag:agot_spicetown_03 } }
+			}
+			agot_whispers_01 = {
+				set_variable = { name = special_building value = flag:agot_whispers_01 }
+				if = { limit = { var:special_building = flag:agot_whispers_01 } }
 			}
 			agot_hardhome_01 = {
 				set_variable = { name = special_building value = flag:agot_hardhome_01 }
@@ -256,6 +346,14 @@ special_buildings_switch = {
 				set_variable = { name = special_building value = flag:the_red_keep_01 }
 				if = { limit = { var:special_building = flag:the_red_keep_01 } }
 			}
+			the_red_keep_02 = {
+				set_variable = { name = special_building value = flag:the_red_keep_02 }
+				if = { limit = { var:special_building = flag:the_red_keep_02 } }
+			}
+			the_red_keep_03 = {
+				set_variable = { name = special_building value = flag:the_red_keep_03 }
+				if = { limit = { var:special_building = flag:the_red_keep_03 } }
+			}
 			holy_site_great_sept_01 = {
 				set_variable = { name = special_building value = flag:holy_site_great_sept_01 }
 				if = { limit = { var:special_building = flag:holy_site_great_sept_01 } }
@@ -264,9 +362,33 @@ special_buildings_switch = {
 				set_variable = { name = special_building value = flag:dragonpit_01 }
 				if = { limit = { var:special_building = flag:dragonpit_01 } }
 			}
+			dragonpit_02 = {
+				set_variable = { name = special_building value = flag:dragonpit_02 }
+				if = { limit = { var:special_building = flag:dragonpit_02 } }
+			}
+			dragonpit_ruins_01 = {
+				set_variable = { name = special_building value = flag:dragonpit_ruins_01 }
+				if = { limit = { var:special_building = flag:dragonpit_ruins_01 } }
+			}
+			dragonpit_ruins_02 = {
+				set_variable = { name = special_building value = flag:dragonpit_ruins_02 }
+				if = { limit = { var:special_building = flag:dragonpit_ruins_02 } }
+			}
+			dragonpit_ruins_03 = {
+				set_variable = { name = special_building value = flag:dragonpit_ruins_03 }
+				if = { limit = { var:special_building = flag:dragonpit_ruins_03 } }
+			}
 			winterfell_01 = {
 				set_variable = { name = special_building value = flag:winterfell_01 }
 				if = { limit = { var:special_building = flag:winterfell_01 } }
+			}
+			winterfell_02 = {
+				set_variable = { name = special_building value = flag:winterfell_02 }
+				if = { limit = { var:special_building = flag:winterfell_02 } }
+			}
+			winterfell_03 = {
+				set_variable = { name = special_building value = flag:winterfell_03 }
+				if = { limit = { var:special_building = flag:winterfell_03 } }
 			}
 			the_eyrie_01 = {
 				set_variable = { name = special_building value = flag:the_eyrie_01 }
@@ -323,6 +445,10 @@ special_buildings_switch = {
 			the_citadel_01 = {
 				set_variable = { name = special_building value = flag:the_citadel_01 }
 				if = { limit = { var:special_building = flag:the_citadel_01 } }
+			}
+			the_citadel_02 = {
+				set_variable = { name = special_building value = flag:the_citadel_02 }
+				if = { limit = { var:special_building = flag:the_citadel_02 } }
 			}
 			holy_site_naggas_hill_01 = {
 				set_variable = { name = special_building value = flag:holy_site_naggas_hill_01 }
@@ -495,38 +621,6 @@ special_buildings_switch = {
 			hardstone_hills_mines_04 = {
 				set_variable = { name = special_building value = flag:hardstone_hills_mines_04 }
 				if = { limit = { var:special_building = flag:hardstone_hills_mines_04 } }
-			}
-			special_moat_1_walls_1 = {
-				set_variable = { name = special_building value = flag:special_moat_1_walls_1 }
-				if = { limit = { var:special_building = flag:special_moat_1_walls_1 } }
-			}
-			special_moat_1_walls_2 = {
-				set_variable = { name = special_building value = flag:special_moat_1_walls_2 }
-				if = { limit = { var:special_building = flag:special_moat_1_walls_2 } }
-			}
-			special_moat_1_walls_3 = {
-				set_variable = { name = special_building value = flag:special_moat_1_walls_3 }
-				if = { limit = { var:special_building = flag:special_moat_1_walls_3 } }
-			}
-			special_moat_1_walls_4 = {
-				set_variable = { name = special_building value = flag:special_moat_1_walls_4 }
-				if = { limit = { var:special_building = flag:special_moat_1_walls_4 } }
-			}
-			special_moat_2_walls_1 = {
-				set_variable = { name = special_building value = flag:special_moat_2_walls_1 }
-				if = { limit = { var:special_building = flag:special_moat_2_walls_1 } }
-			}
-			special_moat_2_walls_2 = {
-				set_variable = { name = special_building value = flag:special_moat_2_walls_2 }
-				if = { limit = { var:special_building = flag:special_moat_2_walls_2 } }
-			}
-			special_moat_2_walls_3 = {
-				set_variable = { name = special_building value = flag:special_moat_2_walls_3 }
-				if = { limit = { var:special_building = flag:special_moat_2_walls_3 } }
-			}
-			special_moat_2_walls_4 = {
-				set_variable = { name = special_building value = flag:special_moat_2_walls_4 }
-				if = { limit = { var:special_building = flag:special_moat_2_walls_4 } }
 			}
 		}
 	}
