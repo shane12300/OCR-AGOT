@@ -703,7 +703,7 @@ window = {
 					button_text = {
 						visible = "[Not(GetVariableSystem.Exists('trait_select_window_open'))]"
 						layoutpolicy_horizontal = expanding
-						shortcut = map_mode_dejure_counties
+						shortcut = map_mode_6
 						blockoverride "text" {
 							text = "RULER_DESIGNER_CHANGE_PORTRAIT"
 						}
@@ -1122,7 +1122,7 @@ window = {
 
 								button_text = {
 									layoutpolicy_horizontal = expanding
-									shortcut = map_mode_realms
+									shortcut = map_mode_1
 									visible = "[Isnt('filter_traits')]"
 									onclick = "[Toggle('show_all_traits')]"
 									blockoverride "text" {
@@ -1203,13 +1203,13 @@ window = {
 									}
 
 									button = {
-										shortcut = map_mode_cultures
+										shortcut = map_mode_2
 										onclick = "[GetVariableSystem.Set('filter_traits', 'misc')]"
 										onclick = "[GetVariableSystem.Set('filter_traits_label', 'poet')]"
 									}
 
 									button = {
-										shortcut = map_mode_houses
+										shortcut = map_mode_4
 										onclick = "[GetVariableSystem.Set('filter_traits', 'game_concept_childhood_trait')]"
 										onclick = "[GetVariableSystem.Set('filter_traits_label', 'pensive')]"
 									}
@@ -1284,7 +1284,7 @@ window = {
 									blockoverride "text" {
 										raw_text = "[Localize('ocr_gui_2825')]"
 									}
-									shortcut = map_mode_cultures
+									shortcut = map_mode_2
 									onclick = "[GetVariableSystem.Set('filter_traits', 'misc')]"
 									onclick = "[GetVariableSystem.Set('filter_traits_label', 'poet')]"
 								}
@@ -1294,7 +1294,7 @@ window = {
 									blockoverride "text" {
 										raw_text = "[Localize('ocr_gui_2826')]"
 									}
-									shortcut = map_mode_houses
+									shortcut = map_mode_4
 									onclick = "[GetVariableSystem.Set('filter_traits', 'game_concept_childhood_trait')]"
 									onclick = "[GetVariableSystem.Set('filter_traits_label', 'pensive')]"
 								}
@@ -1712,7 +1712,7 @@ window = {
 									visible = "[Not(RulerDesignerWindow.CanOpenSaveRulerWindow)]"
 								}
 
-								shortcut = map_mode_economy_buildings
+								shortcut = map_mode_14
 								onclick = "[RulerDesignerWindow.OpenSaveRulerWindow]"
 							}
 
@@ -1727,7 +1727,7 @@ window = {
 
 								enabled = "[RulerDesignerWindow.CanOpenLoadRulerWindow]"
 								tooltip = "[RulerDesignerWindow.CanOpenLoadRulerWindowTooltip]"
-								shortcut = map_mode_court_languages
+								shortcut = map_mode_7
 
 								onclick = "[RulerDesignerWindow.OpenLoadRulerWindow]"
 							}
@@ -1889,7 +1889,7 @@ window = {
 						button_text = {
 							layoutpolicy_horizontal = expanding
 							onclick = "[Toggle('anatomy_selection')]"
-							shortcut = map_mode_realms
+							shortcut = map_mode_1
 							blockoverride "text" {
 								raw_text = "[Localize('ocr_gui_1602')]"
 							}

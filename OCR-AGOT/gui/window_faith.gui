@@ -231,7 +231,7 @@ window = {
 					}
 
 					button_text = {
-						shortcut = map_mode_county_control
+						shortcut = map_mode_15
 						blockoverride "text" {
 							text = "CREATE_REFORM_FAITH_TEXT"
 						}
@@ -723,7 +723,7 @@ window = {
 						}
 
 						button_text = {
-							shortcut = map_mode_cultures
+							shortcut = map_mode_2
 							blockoverride "text" {
 								raw_text = "[Localize('ocr_gui_1261')] [Title.GetNameNoTooltip|U], T."
 							}
@@ -1124,7 +1124,7 @@ window = {
 						layoutpolicy_horizontal = expanding
 
 						button_text = {
-							shortcut = map_mode_cultures
+							shortcut = map_mode_2
 							onclick = "[Set('faith_followers_sort', 'yes')]"
 							blockoverride "text" {
 								raw_text = "[Localize('ocr_gui_1266')]"
@@ -1147,7 +1147,7 @@ window = {
 
 						button_text = {
 							visible = "[Isnt('faith_followers_sort')]"
-							shortcut = map_mode_landless_rulers
+							shortcut = map_mode_18
 							onclick = "[GetScriptedGui('faith_followers').Execute( GuiScope.SetRoot( Faith.MakeScope ).AddScope('player', GetPlayer.MakeScope ).End )]"
 							blockoverride "extra" {
 								text_single = {
@@ -1289,7 +1289,7 @@ window = {
 
 						button_text = {
 							onclick = "[GetScriptedGui('faith_counties_ocr').Execute( GuiScope.SetRoot( Faith.MakeScope ).AddScope('player', GetPlayer.MakeScope ).End )]"
-							shortcut = map_mode_landless_rulers
+							shortcut = map_mode_18
 							blockoverride "text" {
 								raw_text = "[Localize('ocr_gui_1167')]"
 							}
@@ -1328,7 +1328,7 @@ window = {
 
 					button_text = {
 						layoutpolicy_horizontal = expanding
-						shortcut = map_mode_landless_rulers
+						shortcut = map_mode_18
 
 						blockoverride "text" {
 							raw_text = "[GetDataModelSize(Faith.MakeScope.GetList('wrong_counties'))] [Localize('ocr_gui_1169')]"
@@ -1362,7 +1362,7 @@ window = {
 
 					button_text = {
 						layoutpolicy_horizontal = expanding
-						shortcut = map_mode_landless_rulers
+						shortcut = map_mode_18
 						onclick = "[GetScriptedGui('adjacent_faiths_ocr').Execute( GuiScope.SetRoot( Faith.MakeScope ).AddScope('player', GetPlayer.MakeScope).End )]"
 						blockoverride "text" {
 							raw_text = "[GetDataModelSize(Faith.MakeScope.GetList('adjacent_faiths'))] [Localize('ocr_gui_1268')]"

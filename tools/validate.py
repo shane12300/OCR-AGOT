@@ -70,7 +70,10 @@ class Mod:
         self.gui_text = {}
         for f in walk(root, "gui", ".gui"):
             rel = os.path.relpath(f, root).replace("\\", "/")
-            t = strip(read(f))
+            raw = read(f)
+            if raw.lstrip("\ufeff").startswith("# OCR AGOT shortcut copy"):
+                continue  # OCR Support's own file with 1.19 shortcut names (gen_shortcut_windows.py); checked as fork code
+            t = strip(raw)
             self.gui_text[rel] = t
             for m in re.finditer(r"\btemplate\s+([A-Za-z_0-9]+)", t):
                 self.defs.setdefault(m.group(1), rel)
@@ -105,7 +108,10 @@ def main():
     print("1. Brace balance")
     n = 0
     for f in list(walk(PATCH, "", (".gui", ".txt"))):
-        t = strip(read(f))
+        raw = read(f)
+        if raw.lstrip("\ufeff").startswith("# OCR AGOT shortcut copy"):
+            continue
+        t = strip(raw)
         t = re.sub(r'"[^"\n]*"', '""', t)
         if t.count("{") != t.count("}"):
             n += 1

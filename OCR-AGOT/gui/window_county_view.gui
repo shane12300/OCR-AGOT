@@ -1,6 +1,6 @@
 ﻿# OCR AGOT: copy of OCR Support 4.6.4's window_county_view.gui for CK3 1.19, the version AGOT 0.5.2.1 runs on.
 # Differences from OCR Support's file: the district and construction rework (fork commits 12eca78, c7198aa, b392b79, 20a744a) is undone and
-# building costs use the 1.19 names (GetCost instead of GetGoldCost, GetLootTooltip instead of GetRaidLootTooltip).
+# building costs use the 1.19 names (GetCost instead of GetGoldCost, GetLootTooltip instead of GetLootTooltip).
 # Delete this file from the patch once AGOT supports CK3 1.21, so OCR Support's own version is used again.
 
 ######################################################
@@ -382,7 +382,7 @@ window = {
 
 								button_text = {
 									datacontext = "[GetPlayer.GetDomicile]"
-									shortcut = map_mode_government
+									shortcut = map_mode_5
 									layoutpolicy_horizontal = expanding
 
 									onclick = "[ToggleGameViewData( 'domicile', Domicile.Self )]"
@@ -570,7 +570,7 @@ window = {
 							button_text = {
 								layoutpolicy_horizontal = expanding
 								onclick = "[GetVariableSystem.Set('county_tabs', 'tasks')]"
-								shortcut = map_mode_cultures
+								shortcut = map_mode_2
 								datacontext = "[HoldingView.GetCountyTitle]"
 								datacontext = "[Title.GetHolder]"
 								visible = "[GetScriptedGui('any_task_active').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('target_character', Character.MakeScope).AddScope('county', Title.MakeScope).AddScope('councillor_liege', GetPlayer.MakeScope).End )]"
@@ -857,7 +857,7 @@ window = {
 								visible = "[GreaterThan_CFixedPoint(Province.MakeScope.Var('is_in_regions').GetValue, '(CFixedPoint)0')]"
 
 								button_text = {
-									shortcut = map_mode_landless_rulers
+									shortcut = map_mode_18
 									blockoverride "text" {
 										raw_text = "[Localize('ocr_gui_1023')] [Province.MakeScope.Var('is_in_regions').GetValue] [Localize('ocr_gui_1024')]"
 									}
@@ -878,7 +878,7 @@ window = {
 							button_text = {
 								layoutpolicy_horizontal = expanding
 								onclick = "[GetVariableSystem.Set('county_tabs', 'adjacent counties')]"
-								shortcut = map_mode_dejure_counties
+								shortcut = map_mode_6
 								shortcut = editor_autosave
 								onclick = "[GetScriptedGui('adjacent_counties').Execute( GuiScope.SetRoot( HoldingView.GetCountyTitle.MakeScope ).AddScope( 'player', GetPlayer.MakeScope).AddScope('target', HoldingView.GetProvince.MakeScope).End )]"
 								# visible = "[Or(Or(DataModelHasItems( HoldingView.GetCountyTitle.MakeScope.GetList('adjacent_seas') ), DataModelHasItems( HoldingView.GetCountyTitle.MakeScope.GetList('adjacent_rivers') )), DataModelHasItems( HoldingView.GetCountyTitle.MakeScope.GetList('adjacent_counties') ))]"
@@ -1079,7 +1079,7 @@ window = {
 									}
 								}
 								onclick = "[GetVariableSystem.Set('county_tabs', 'holding')]"
-								shortcut = map_mode_realms
+								shortcut = map_mode_1
 							}
 
 							hbox = {
@@ -1256,7 +1256,7 @@ window = {
 
 							button_text = {
 								onclick = "[GetVariableSystem.Set('county_tabs', 'tasks')]"
-								shortcut = map_mode_cultures
+								shortcut = map_mode_2
 								datacontext = "[HoldingView.GetCountyTitle]"
 								datacontext = "[Title.GetHolder]"
 								visible = "[Not(GetScriptedGui('any_task_active').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('target_character', Character.MakeScope).AddScope('county', Title.MakeScope).AddScope('councillor_liege', GetPlayer.MakeScope).End ))]"
@@ -1907,7 +1907,7 @@ window = {
 										}
 									}
 									onclick = "[GetVariableSystem.Set('holding_tabs', 'buildings')]"
-									shortcut = map_mode_realms
+									shortcut = map_mode_1
 								}
 
 								button = {
@@ -2127,7 +2127,7 @@ window = {
 
 					button_text = {
 						layoutpolicy_horizontal = expanding
-						shortcut = map_mode_realms
+						shortcut = map_mode_1
 						visible = "[GetVariableSystem.HasValue('county_tabs', 'holdings')]"
 						onclick = "[Toggle('holding_buildings')]"
 						blockoverride "extra" {
@@ -2238,7 +2238,7 @@ window = {
 									button = {
 										onclick = "[OpenGameViewData('holding_view', Scope.GetProvince)]"
 										onclick = "[DefaultOnCoatOfArmsRightClick(Scope.GetProvince.GetTitle.GetID)]"
-										shortcut = map_mode_houses
+										shortcut = map_mode_4
 										visible = "[EqualTo_CFixedPoint(Scope.GetProvince.MakeScope.Var('order').GetValue, '(CFixedPoint)6')]"
 										onclick = "[GetVariableSystem.Clear('county_tabs')]"
 									}
@@ -2300,7 +2300,7 @@ window = {
 
 						button_text = {
 							layoutpolicy_horizontal = expanding
-							shortcut = map_mode_dejure_empires
+							shortcut = map_mode_11
 							onclick = "[GetVariableSystem.Set('county_tabs', 'county')]"
 							blockoverride "text" {
 								raw_text = "[Localize('ocr_gui_1056')]"
@@ -2588,7 +2588,7 @@ window = {
 							blockoverride "text" {
 								raw_text = "[Localize('ocr_gui_0112')]"
 							}
-							shortcut = map_mode_dejure_duchies
+							shortcut = map_mode_9
 						}
 
 						expand = { }
@@ -3039,7 +3039,7 @@ window = {
 						button = {
 							onclick = "[DefaultOnCoatOfArmsRightClick(HoldingView.GetProvince.GetCoATitle.GetID)]"
 							onclick = "[PdxGuiTriggerAllAnimations('adjacent_counties')]"
-							shortcut = map_mode_dejure_duchies
+							shortcut = map_mode_9
 						}
 
 						hbox = {
@@ -3137,7 +3137,7 @@ window = {
 									visible = "[Is('county_seas')]"
 									layoutpolicy_horizontal = expanding
 									onclick = "[Toggle('county_seas')]"
-									shortcut = map_mode_realms
+									shortcut = map_mode_1
 									blockoverride "text" {
 										raw_text = "[Localize('ocr_gui_1088')]"
 									}
@@ -3146,7 +3146,7 @@ window = {
 									visible = "[Isnt('county_seas')]"
 									layoutpolicy_horizontal = expanding
 									onclick = "[Toggle('county_seas')]"
-									shortcut = map_mode_realms
+									shortcut = map_mode_1
 									blockoverride "text" {
 										raw_text = "[Localize('ocr_gui_1089')]"
 									}
@@ -3209,7 +3209,7 @@ window = {
 
 							button_text = {
 								visible = "[GetPlayer.MakeScope.Var('county_direction').IsSet]"
-								shortcut = map_mode_dejure_duchies
+								shortcut = map_mode_9
 								onclick = "[GetScriptedGui('adjacent_counties').Execute( GuiScope.SetRoot( HoldingView.GetCountyTitle.MakeScope ).AddScope( 'player', GetPlayer.MakeScope).AddScope('target', HoldingView.GetProvince.MakeScope).AddScope('clear_direction', MakeScopeFlag('yes')).End )]"
 								onclick = "[DefaultOnCoatOfArmsRightClick(HoldingView.GetProvince.GetCoATitle.GetID)]"
 								blockoverride "text" {
@@ -3227,7 +3227,7 @@ window = {
 
 						button = {
 							# shift w
-							shortcut = map_mode_dejure_kingdoms
+							shortcut = map_mode_10
 							onclick = "[GetScriptedGui('adjacent_counties').Execute( GuiScope.SetRoot( HoldingView.GetCountyTitle.MakeScope ).AddScope( 'player', GetPlayer.MakeScope).AddScope('target', HoldingView.GetProvince.MakeScope).AddScope('direction', MakeScopeFlag('north')).End )]"
 						}
 
@@ -3251,7 +3251,7 @@ window = {
 
 						container = {
 							# button = {
-							# 	shortcut = map_mode_dejure_counties
+							# 	shortcut = map_mode_6
 							# 	onclick = "[Clear('county_tabs')]"
 							# }
 
@@ -3279,7 +3279,7 @@ window = {
 							}
 							button = {
 								visible =  "[Not(IsDataModelEmpty(HoldingView.GetCountyTitle.MakeScope.GetList('adjacent_counties_across_water')))]"
-								shortcut = map_mode_dejure_empires
+								shortcut = map_mode_11
 								onclick = "[Set('adjacent_counties_ring', 'across_water')]"
 							}
 						}
@@ -3376,7 +3376,7 @@ window = {
 							button = {
 								size = { 400 22 }
 								layoutpolicy_horizontal = expanding
-								shortcut = map_mode_dejure_empires
+								shortcut = map_mode_11
 								onclick = "[Set('adjacent_counties_ring', 'across_water')]"
 
 								flowcontainer = {
@@ -3525,7 +3525,7 @@ window = {
 										onclick = "[OpenGameViewData('holding_view', Scope.GetProvince)]"
 										onclick = "[DefaultOnCoatOfArmsRightClick(Scope.GetProvince.GetTitle.GetID)]"
 										onclick = "[PdxGuiTriggerAllAnimations('adjacent_counties')]"
-										shortcut = map_mode_houses
+										shortcut = map_mode_4
 										visible = "[EqualTo_CFixedPoint(Scope.GetProvince.MakeScope.Var('order').GetValue, '(CFixedPoint)6')]"
 									}
 									button = {
@@ -3565,7 +3565,7 @@ window = {
 				visible = "[Isnt('province_region')]"
 				layoutpolicy_horizontal = expanding
 				onclick = "[GetScriptedGui('refresh_region_province').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'player', GetPlayer.MakeScope).AddScope('target', Province.MakeScope).End )]"
-				shortcut = map_mode_dejure_empires
+				shortcut = map_mode_11
 				blockoverride "text" {
 					raw_text = "[Province.MakeScope.Var('is_in_regions').GetValue][Localize('ocr_gui_2504')][Province.GetNameNoTooltip] [Localize('ocr_gui_1096')]"
 				}

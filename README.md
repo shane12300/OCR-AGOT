@@ -43,13 +43,14 @@ Then copy OCR-AGOT Git version.mod to the \mod folder. It links to OCR-AGOT/OCR-
 # What works in 2.0.0
 
 - Map coordinates, map modes and special building names, rebuilt for AGOT's current map
-- OCR hotkeys on 1.19, through a combined shortcut list
+- OCR hotkeys on 1.19
 - County view, faith window, ruler designer and fullscreen events, in versions that work on 1.19
 - Ruins, including reconstruction
 - Council: Kingsguard tab, castellan, admiral, Night's Watch positions
 - Patron gods
 - Mega war punishments, shown as a normal event instead of a court event
 - Event choices: artifact, character, strong seed and Valyrian steel selection, artifact naming
+- AGOT's own event windows (dragon events, feasts, duels, White Book, customizer), shown in the standard OCR event layout
 - Squires, knights and paramours in the character window, bastard cadet houses, revenge and rescue wars, spies
 
 # Not adapted yet
@@ -74,11 +75,13 @@ python tools/gen_map_modes.py
 python tools/gen_special_buildings.py
 python tools/gen_mega_wars.py
 python tools/gen_event_widgets.py
+python tools/gen_event_windows.py
+python tools/gen_shortcut_windows.py
 python tools/validate.py
 ```
 
 - validate.py checks brace balance, that every template, widget type, scripted GUI and event the patch uses exists, and that no patch file calls a game function newer than AGOT's game version.
-- gen_shortcuts.py builds gui/shortcuts.shortcuts and must be run with CK3 1.21 or later installed. It only needs rerunning if the game's shortcut list changes.
+- gen_shortcut_windows.py copies every OCR Support interface file that uses a 1.21 map mode shortcut name into the patch with the 1.19 name, because a mod cannot change the game's shortcut list. Rerun it after every OCR Support update.
 - sync-test-copy.ps1 copies the mod into your CK3 mod folder as "OCR AGOT LOCAL TEST".
 
-When AGOT moves to CK3 1.21, delete these from the patch so OCR Support's own files are used again: gui/shortcuts.shortcuts, gui/window_county_view.gui, gui/window_faith.gui, gui/window_ruler_designer.gui, gui/event_windows/fullscreen_event.gui. Then change supported_version in the three .mod files.
+When AGOT moves to CK3 1.21, run `python tools/gen_shortcut_windows.py --remove` and delete these from the patch so OCR Support's own files are used again: gui/window_county_view.gui, gui/window_faith.gui, gui/window_ruler_designer.gui, gui/event_windows/fullscreen_event.gui. Then change supported_version in the three .mod files.
