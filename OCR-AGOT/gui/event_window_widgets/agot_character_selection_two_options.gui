@@ -1,0 +1,53 @@
+﻿# OCR version of AGOT's event widget of the same name; the file and widget name must match AGOT's.
+vbox = {
+	layoutpolicy_horizontal = expanding
+	layoutpolicy_vertical = growing
+	name = "agot_character_selection_two_options"
+	using = force_ocr
+
+	text_single = {
+		layoutpolicy_horizontal = expanding
+		raw_text = "Select target. Right-click to open their view."
+	}
+
+	vbox = {
+		datamodel = "[GetPlayer.MakeScope.GetList('possible_characters')]"
+		margin_left = 5
+		layoutpolicy_horizontal = expanding
+
+		item = {
+			char_name = {
+				layoutpolicy_horizontal = expanding
+				datacontext = "[Scope.GetCharacter]"
+				blockoverride "onclick" {
+					onclick = "[GetScriptedGui('si_set_selected_character').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('selected_char', Character.MakeScope).End)]"
+					using = char_rightclick
+				}
+
+				blockoverride "pre" {
+					spacing = 3
+					text_single = {
+						visible = "[GetScriptedGui('si_set_selected_character').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('selected_char', Character.MakeScope).End)]"
+						raw_text = "Selected,"
+					}
+				}
+				blockoverride "extra" {
+					text_single = {
+						raw_text = "Skills:"
+					}
+
+					hbox = {
+						hbox_skills_grid_character = {
+						}
+						expand = {}
+					}
+
+				}
+			}
+		}
+
+		expand = { }
+	}
+
+	expand = {}
+}

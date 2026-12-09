@@ -1,8 +1,9 @@
-types AGOT_OCR_Types {
+﻿types AGOT_OCR_Types {
   type agot_patron_tab_button = button_text {
     onclick = "[GetVariableSystem.Toggle('patron_window')]"
     layoutpolicy_horizontal = expanding
-    visible = "[EqualTo_string(GetPlayer.GetFaith.GetReligion.GetNameNoTooltip,Localize('faith_of_the_seven_religion'))]"
+    # AGOT decides which faiths have patron gods; the list is always for the player's own faith
+    visible = "[GetScriptedGui('religion_has_patron_gods').IsShown(GuiScope.SetRoot(GetPlayer.GetFaith.MakeScope).End)]"
     blockoverride "text" {
       raw_text = "FAITH_PATRON"
     }
@@ -21,7 +22,7 @@ types AGOT_OCR_Types {
     state = {
       name = _show
       using = Animation_FadeIn_Quick
-      on_start = "[GetScriptedGui('get_patron_god_list').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End)]"
+      on_start = "[GetScriptedGui('get_patron_god_list').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('faith', GetPlayer.GetFaith.MakeScope).End)]"
     }
 
     state = {
@@ -118,10 +119,10 @@ types AGOT_OCR_Types {
       layoutpolicy_horizontal = expanding
       onclick = "[GetVariableSystem.Set('selected_patron', Scope.GetFlagName)]"
       onclick = "[GetVariableSystem.Set('show_patron_select_confirm', 'true')]"
-      enabled = "[Or(EqualTo_string(GetPlayer.MakeScope.Var('patron_god').GetFlagName, Scope.GetFlagName), ScriptedGui.IsValid(GuiScope.SetRoot( GetPlayer.MakeScope ).End))]"
+      enabled = "[Or(EqualTo_string(GetPlayer.MakeScope.Var('patron_god').GetFlagName, Scope.GetFlagName), ScriptedGui.IsValid(GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('faith', GetPlayer.GetFaith.MakeScope).End))]"
 
       blockoverride "disabled" {
-        visible = "[Not(ScriptedGui.IsValid(GuiScope.SetRoot( GetPlayer.MakeScope ).End))]"
+        visible = "[Not(ScriptedGui.IsValid(GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('faith', GetPlayer.GetFaith.MakeScope).End))]"
       }
       tooltip = "[Localize( Concatenate( 'patron_god_desc_', Scope.GetFlagName ))]"
       blockoverride "pre" {
@@ -224,38 +225,6 @@ types AGOT_OCR_Types {
 	}
 
   # we don't need to change special grouping, it's basically the same
-  type vbox_agot_extra_doctrines = vbox {
-    layoutpolicy_horizontal = expanding
-
-
-    # text_single = {
-    #   layoutpolicy_horizontal = expanding
-    #   raw_text = "[GetDataModelSize(FaithWindow.GetGroupingHelper( 'belief' ).GetGrouping)] [Localize('FAITH_DOCTRINES_BELIEF')]."
-    # }
-    #
-    # vbox = {
-    #   datamodel = "[FaithWindow.GetGroupingHelper( 'belief' ).GetGrouping]"
-    #   layoutpolicy_horizontal = expanding
-    #
-    #   item = {
-    #     widget_doctrine_item_ocr = { }
-    #   }
-    # }
-    #
-    # text_single = {
-    #   layoutpolicy_horizontal = expanding
-    #   raw_text = "[GetDataModelSize(FaithWindow.GetGroupingHelper( 'practices' ).GetGrouping)] [Localize('FAITH_DOCTRINES_PRACTICES')]."
-    # }
-    #
-    # vbox = {
-    #   datamodel = "[FaithWindow.GetGroupingHelper( 'practices' ).GetGrouping]"
-    #   layoutpolicy_horizontal = expanding
-    #
-    #   item = {
-    #     widget_doctrine_item_ocr = { }
-    #   }
-    # }
-  }
 
   type vbox_agot_extra_doctrines_create = vbox {
     layoutpolicy_horizontal = expanding

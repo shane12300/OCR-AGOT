@@ -1,14 +1,4 @@
-types AGOT_OCR_Types {
-  type button_agot_abandon_ruin = button_text {
-    layoutpolicy_horizontal = expanding
-    blockoverride "text" {
-      raw_text = "[Localize('ABANDON_RUIN_BUTTON')]."
-    }
-    visible = "[GetScriptedGui('agot_is_reclaimed_ruin').IsShown(GuiScope.SetRoot(HoldingView.GetProvince.MakeScope).End)]"
-    onclick = "[GetScriptedGui('abandon_ruin').Execute(GuiScope.SetRoot(HoldingView.GetProvince.GetTitle.MakeScope).End)]"
-    tooltip = "ABANDON_RUINS_TOOLTIP"
-  }
-
+﻿types AGOT_OCR_Types {
   type button_agot_restore_ruins = button_primary_text {
     name = "restore_ruins"
     datacontext = "[HoldingView.GetTitle]"
@@ -25,7 +15,8 @@ types AGOT_OCR_Types {
   }
 
   #AGOT Added
-  type window_ruins_blocker = window {
+  # Click-away layer behind AGOT's own confirmation window (agot_county_view_ruins_reconstruct_confirm)
+  type agot_county_view_ruins_blocker = window {
 
     parentanchor = center
     size = { 4000 4000 }
@@ -40,63 +31,9 @@ types AGOT_OCR_Types {
     }
   }
 
-  #AGOT Added
-  type window_ruins_confirm = window {
-    allow_outside = yes
-    movable = no
-    visible = "[GetVariableSystem.Exists('window_ruins_confirm')]"
-    alwaystransparent = no
-    layoutpolicy_vertical = expanding
-    layoutpolicy_horizontal = expanding
-
-    vbox = {
-      set_parent_size_to_minimum = yes
-      margin = { 40 20 }
-      spacing = 3
-
-
-      hbox = {
-        margin_bottom = -10
-        layoutpolicy_horizontal = expanding
-        parentanchor = top
-
-        header_pattern = {
-          layoutpolicy_horizontal = expanding
-
-          blockoverride "header_text" {
-            text = "reconstruct_ruin_confirm_title"
-          }
-
-          blockoverride "button_close" {
-            visible = no
-          }
-        }
-      }
-
-      button_primary_text = {
-        layoutpolicy_horizontal = expanding
-        blockoverride "text" {
-          text = "reconstruct_ruin_confirm_button"
-        }
-        clicksound = "event:/SFX/UI/Unique/Construction/Holding/sfx_ui_unique_construction_holding_generic"
-        onclick = "[GetScriptedGui('reconstruct_ruin').Execute( GuiScope.SetRoot( HoldingView.GetProvince.MakeScope ).AddScope('actor', GetPlayer.MakeScope ).End)]"
-        onclick = "[GetVariableSystem.Toggle('window_ruins_confirm')]"
-      }
-
-      hbox = {
-        layoutpolicy_horizontal = expanding
-
-        text_multi_wide = {
-          max_width = 500
-          text = "[HoldingView.GetProvince.Custom('RuinsReconstructDesc')]"
-        }
-
-        expand = {}
-      }
-    }
-  }
 }
 
-template county_holding_click {
-  enabled = "[And(HoldingView.GetTitle.HasHolder, Not(HoldingView.GetTitle.GetHolder.HasTrait(GetTrait('ruin').Self)))]" #ruin
+# Hides garrison, capital and holder controls in a ruined province, as AGOT's own county view does
+template agot_county_view_is_not_ruin {
+  visible = "[ProvinceIsNotRuin]"
 }

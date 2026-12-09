@@ -1,4 +1,4 @@
-types AGOT_OCR_Types {
+﻿types AGOT_OCR_Types {
 	type character_name_text = flowcontainer {
 		ignoreinvisible = yes
 		spacing = 3
@@ -214,4 +214,12 @@ types AGOT_OCR_Types {
 
 		expand = { }
 	}
+}
+
+# Ruins are held by placeholder characters; show the ruin panel for them and the normal view for everyone else
+template agot_character_is_ruin {
+	visible = "[IsCharacterRuin]"
+}
+template agot_character_standard {
+	visible = "[Not(IsCharacterRuin)]"
 }

@@ -271,7 +271,7 @@ types OCR {
       }
       blockoverride "extra" {
         text_single = {
-          raw_text = " on [Character.GetFirstNameNicknamedPossessiveOrMyNoTooltip] side."
+          raw_text = " on [Character.GetFirstNamePossessiveOrMyNoTooltip] side."
         }
       }
       datacontext = "[WarOverviewWindow.GetLeftSideLeaderItem]"
@@ -290,7 +290,7 @@ types OCR {
       }
       blockoverride "extra" {
         text_single = {
-          raw_text = " on [Character.GetFirstNameNicknamedPossessiveOrMyNoTooltip] side."
+          raw_text = " on [Character.GetFirstNamePossessiveOrMyNoTooltip] side."
         }
       }
       datacontext = "[WarOverviewWindow.GetRightSideLeaderItem]"

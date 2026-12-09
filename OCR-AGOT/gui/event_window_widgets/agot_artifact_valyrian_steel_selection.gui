@@ -1,6 +1,6 @@
 vbox = {
 	allow_outside = yes
-	name = "event_window_valyrian_steel_selection"
+	name = "agot_artifact_valyrian_steel_selection"
 	using = force_ocr
 	layoutpolicy_horizontal = expanding
 	datacontext = "[GetPlayer.MakeScope]"

@@ -1,6 +1,6 @@
 vbox = {
 	allow_outside = yes
-	name = "event_window_artifact_selection"
+	name = "agot_artifact_selection"
 	layoutpolicy_horizontal = expanding
 	datacontext = "[GetPlayer.MakeScope]"
 	using = force_ocr

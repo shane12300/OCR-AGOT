@@ -1,8 +1,7 @@
-version="1.1.1"
+version="2.0.0"
 tags={
 	"Graphics"
 	"Utilities"
 }
 name="OCR AGOT"
-supported_version="1.*.*"
-remote_file_id="2971458178"
+supported_version="1.19.*"

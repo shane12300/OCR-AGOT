@@ -6,5 +6,5 @@ types AGOT_OCR_types {
 }
 
 template zoom_out_title {
-  datacontext = "[GetTitleByKey('e_the_iron_throne')]"
+  datacontext = "[GetTitleByKey('h_the_iron_throne')]"
 }

@@ -1,4 +1,4 @@
-# Testing command:
+﻿# Testing command:
 # gui.createwidget gui/custom_gui/megawars_gui.gui testwindow
 
 types OCR {
@@ -496,17 +496,6 @@ types OCR {
 							visible = "[GetPlayer.MakeScope.Var( 'sent_to_wall' ).IsSet]"
 						}
 					}
-					MegaWarsTraitorsButton_ocr = { # Send selected traitor to the Wall
-						blockoverride "text" { text = MW_GUI_SEND_TO_ESSOS }
-						blockoverride "shortcut" {
-							shortcut = increase_speed_2
-							text_single = { resizeparent = yes raw_text = "X,"	}
-						}
-						datacontext = "[GetScriptedGui( 'agot_mw_gui_traitors_essos' )]"
-						blockoverride "selected" {
-							visible = "[GetPlayer.MakeScope.Var( 'sent_to_essos' ).IsSet]"
-						}
-					}
 					# Expel selected traitor
 					MegaWarsTraitorsButton_ocr = {
 						blockoverride "shortcut" {
@@ -516,7 +505,7 @@ types OCR {
 						blockoverride "text" { text = MW_GUI_EXPEL_TRAITOR }
 						datacontext = "[GetScriptedGui( 'agot_mw_gui_traitors_expel' )]"
 						blockoverride "selected" {
-							visible = "[GetPlayer.MakeScope.Var( 'expel' ).IsSet]"
+							visible = "[GetPlayer.MakeScope.Var( 'expel_traitor' ).IsSet]"
 						}
 					}
 					# Expel selected traitor's close family members

@@ -1,12 +1,14 @@
+﻿# OCR version of AGOT's event widget of the same name; the file and widget name must match AGOT's.
+# Same content as agot_character_selection_two_options.gui; AGOT's variants differ only in size.
 vbox = {
 	layoutpolicy_horizontal = expanding
 	layoutpolicy_vertical = growing
-	name = "event_window_character_selection"
+	name = "agot_multi_character_selection"
 	using = force_ocr
 
 	text_single = {
 		layoutpolicy_horizontal = expanding
-		raw_text = "Select target. Right-click to open their view."
+		raw_text = "Select one or more targets, click again to unselect. Right-click to open their view."
 	}
 
 	vbox = {
@@ -19,14 +21,14 @@ vbox = {
 				layoutpolicy_horizontal = expanding
 				datacontext = "[Scope.GetCharacter]"
 				blockoverride "onclick" {
-					onclick = "[GetScriptedGui('si_set_selected_character').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('selected_char', Character.MakeScope).End)]"
+					onclick = "[GetScriptedGui('multi_character_selection').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('selected_char', Character.MakeScope).End)]"
 					using = char_rightclick
 				}
 
 				blockoverride "pre" {
 					spacing = 3
 					text_single = {
-						visible = "[Scope.Var('si_selecting_character').IsSet]"
+						visible = "[GetScriptedGui('multi_character_selection').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('selected_char', Character.MakeScope).End)]"
 						raw_text = "Selected,"
 					}
 				}

@@ -1,7 +1,4 @@
-﻿
-
-
-special_buildings_switch = {
+﻿special_buildings_switch = {
 	if = {
 		limit = {
 			NOT = { has_variable = special_building }
@@ -9,21 +6,518 @@ special_buildings_switch = {
 		switch = {
 			trigger = has_building
 
-			# there is a saved regex in regex.txt
+			### 00_agot_special_buildings.txt
+			the_red_keep_01 = {
+				set_variable = { name = special_building value = flag:the_red_keep_01 }
+				if = { limit = { var:special_building = flag:the_red_keep_01 } }
+			}
+			the_red_keep_02 = {
+				set_variable = { name = special_building value = flag:the_red_keep_02 }
+				if = { limit = { var:special_building = flag:the_red_keep_02 } }
+			}
+			the_red_keep_03 = {
+				set_variable = { name = special_building value = flag:the_red_keep_03 }
+				if = { limit = { var:special_building = flag:the_red_keep_03 } }
+			}
+			cobblers_square_01 = {
+				set_variable = { name = special_building value = flag:cobblers_square_01 }
+				if = { limit = { var:special_building = flag:cobblers_square_01 } }
+			}
+			holy_site_great_sept_01 = {
+				set_variable = { name = special_building value = flag:holy_site_great_sept_01 }
+				if = { limit = { var:special_building = flag:holy_site_great_sept_01 } }
+			}
+			generic_great_sept_01 = {
+				set_variable = { name = special_building value = flag:generic_great_sept_01 }
+				if = { limit = { var:special_building = flag:generic_great_sept_01 } }
+			}
+			agot_sept_of_remembrance_01 = {
+				set_variable = { name = special_building value = flag:agot_sept_of_remembrance_01 }
+				if = { limit = { var:special_building = flag:agot_sept_of_remembrance_01 } }
+			}
+			dragonpit_01 = {
+				set_variable = { name = special_building value = flag:dragonpit_01 }
+				if = { limit = { var:special_building = flag:dragonpit_01 } }
+			}
+			dragonpit_02 = {
+				set_variable = { name = special_building value = flag:dragonpit_02 }
+				if = { limit = { var:special_building = flag:dragonpit_02 } }
+			}
+			dragonpit_03 = {
+				set_variable = { name = special_building value = flag:dragonpit_03 }
+				if = { limit = { var:special_building = flag:dragonpit_03 } }
+			}
+			dragonpit_ruins_01 = {
+				set_variable = { name = special_building value = flag:dragonpit_ruins_01 }
+				if = { limit = { var:special_building = flag:dragonpit_ruins_01 } }
+			}
+			dragonpit_ruins_02 = {
+				set_variable = { name = special_building value = flag:dragonpit_ruins_02 }
+				if = { limit = { var:special_building = flag:dragonpit_ruins_02 } }
+			}
+			dragonpit_ruins_03 = {
+				set_variable = { name = special_building value = flag:dragonpit_ruins_03 }
+				if = { limit = { var:special_building = flag:dragonpit_ruins_03 } }
+			}
+			winterfell_01 = {
+				set_variable = { name = special_building value = flag:winterfell_01 }
+				if = { limit = { var:special_building = flag:winterfell_01 } }
+			}
+			winterfell_02 = {
+				set_variable = { name = special_building value = flag:winterfell_02 }
+				if = { limit = { var:special_building = flag:winterfell_02 } }
+			}
+			winterfell_03 = {
+				set_variable = { name = special_building value = flag:winterfell_03 }
+				if = { limit = { var:special_building = flag:winterfell_03 } }
+			}
+			the_eyrie_01 = {
+				set_variable = { name = special_building value = flag:the_eyrie_01 }
+				if = { limit = { var:special_building = flag:the_eyrie_01 } }
+			}
+			casterly_rock_01 = {
+				set_variable = { name = special_building value = flag:casterly_rock_01 }
+				if = { limit = { var:special_building = flag:casterly_rock_01 } }
+			}
+			casterly_rock_02 = {
+				set_variable = { name = special_building value = flag:casterly_rock_02 }
+				if = { limit = { var:special_building = flag:casterly_rock_02 } }
+			}
+			casterly_rock_03 = {
+				set_variable = { name = special_building value = flag:casterly_rock_03 }
+				if = { limit = { var:special_building = flag:casterly_rock_03 } }
+			}
+			casterly_rock_04 = {
+				set_variable = { name = special_building value = flag:casterly_rock_04 }
+				if = { limit = { var:special_building = flag:casterly_rock_04 } }
+			}
+			highgarden_01 = {
+				set_variable = { name = special_building value = flag:highgarden_01 }
+				if = { limit = { var:special_building = flag:highgarden_01 } }
+			}
+			highgarden_02 = {
+				set_variable = { name = special_building value = flag:highgarden_02 }
+				if = { limit = { var:special_building = flag:highgarden_02 } }
+			}
+			highgarden_03 = {
+				set_variable = { name = special_building value = flag:highgarden_03 }
+				if = { limit = { var:special_building = flag:highgarden_03 } }
+			}
+			highgarden_04 = {
+				set_variable = { name = special_building value = flag:highgarden_04 }
+				if = { limit = { var:special_building = flag:highgarden_04 } }
+			}
+			highgarden_05 = {
+				set_variable = { name = special_building value = flag:highgarden_05 }
+				if = { limit = { var:special_building = flag:highgarden_05 } }
+			}
+			pyke_01 = {
+				set_variable = { name = special_building value = flag:pyke_01 }
+				if = { limit = { var:special_building = flag:pyke_01 } }
+			}
+			pyke_02 = {
+				set_variable = { name = special_building value = flag:pyke_02 }
+				if = { limit = { var:special_building = flag:pyke_02 } }
+			}
+			pyke_03 = {
+				set_variable = { name = special_building value = flag:pyke_03 }
+				if = { limit = { var:special_building = flag:pyke_03 } }
+			}
+			pyke_04 = {
+				set_variable = { name = special_building value = flag:pyke_04 }
+				if = { limit = { var:special_building = flag:pyke_04 } }
+			}
+			sunspear_01 = {
+				set_variable = { name = special_building value = flag:sunspear_01 }
+				if = { limit = { var:special_building = flag:sunspear_01 } }
+			}
+			storms_end_01 = {
+				set_variable = { name = special_building value = flag:storms_end_01 }
+				if = { limit = { var:special_building = flag:storms_end_01 } }
+			}
+			storms_end_02 = {
+				set_variable = { name = special_building value = flag:storms_end_02 }
+				if = { limit = { var:special_building = flag:storms_end_02 } }
+			}
+			storms_end_03 = {
+				set_variable = { name = special_building value = flag:storms_end_03 }
+				if = { limit = { var:special_building = flag:storms_end_03 } }
+			}
+			storms_end_04 = {
+				set_variable = { name = special_building value = flag:storms_end_04 }
+				if = { limit = { var:special_building = flag:storms_end_04 } }
+			}
+			storms_end_05 = {
+				set_variable = { name = special_building value = flag:storms_end_05 }
+				if = { limit = { var:special_building = flag:storms_end_05 } }
+			}
+			storms_end_06 = {
+				set_variable = { name = special_building value = flag:storms_end_06 }
+				if = { limit = { var:special_building = flag:storms_end_06 } }
+			}
+			storms_end_07 = {
+				set_variable = { name = special_building value = flag:storms_end_07 }
+				if = { limit = { var:special_building = flag:storms_end_07 } }
+			}
+			riverrun_01 = {
+				set_variable = { name = special_building value = flag:riverrun_01 }
+				if = { limit = { var:special_building = flag:riverrun_01 } }
+			}
+			moat_cailin_01 = {
+				set_variable = { name = special_building value = flag:moat_cailin_01 }
+				if = { limit = { var:special_building = flag:moat_cailin_01 } }
+			}
+			moat_cailin_02 = {
+				set_variable = { name = special_building value = flag:moat_cailin_02 }
+				if = { limit = { var:special_building = flag:moat_cailin_02 } }
+			}
+			moat_cailin_03 = {
+				set_variable = { name = special_building value = flag:moat_cailin_03 }
+				if = { limit = { var:special_building = flag:moat_cailin_03 } }
+			}
+			the_bloody_gate_01 = {
+				set_variable = { name = special_building value = flag:the_bloody_gate_01 }
+				if = { limit = { var:special_building = flag:the_bloody_gate_01 } }
+			}
+			dragonstone_01 = {
+				set_variable = { name = special_building value = flag:dragonstone_01 }
+				if = { limit = { var:special_building = flag:dragonstone_01 } }
+			}
+			the_hightower_01 = {
+				set_variable = { name = special_building value = flag:the_hightower_01 }
+				if = { limit = { var:special_building = flag:the_hightower_01 } }
+			}
+			holy_site_starry_sept_01 = {
+				set_variable = { name = special_building value = flag:holy_site_starry_sept_01 }
+				if = { limit = { var:special_building = flag:holy_site_starry_sept_01 } }
+			}
+			the_citadel_01 = {
+				set_variable = { name = special_building value = flag:the_citadel_01 }
+				if = { limit = { var:special_building = flag:the_citadel_01 } }
+			}
+			the_citadel_02 = {
+				set_variable = { name = special_building value = flag:the_citadel_02 }
+				if = { limit = { var:special_building = flag:the_citadel_02 } }
+			}
+			holy_site_naggas_hill_01 = {
+				set_variable = { name = special_building value = flag:holy_site_naggas_hill_01 }
+				if = { limit = { var:special_building = flag:holy_site_naggas_hill_01 } }
+			}
+			the_twins_01 = {
+				set_variable = { name = special_building value = flag:the_twins_01 }
+				if = { limit = { var:special_building = flag:the_twins_01 } }
+			}
+			generic_harrenhal_01 = {
+				set_variable = { name = special_building value = flag:generic_harrenhal_01 }
+				if = { limit = { var:special_building = flag:generic_harrenhal_01 } }
+			}
+			harrenhal_01 = {
+				set_variable = { name = special_building value = flag:harrenhal_01 }
+				if = { limit = { var:special_building = flag:harrenhal_01 } }
+			}
+			ruins_harrenhal_01 = {
+				set_variable = { name = special_building value = flag:ruins_harrenhal_01 }
+				if = { limit = { var:special_building = flag:ruins_harrenhal_01 } }
+			}
+			ruins_harrenhal_02 = {
+				set_variable = { name = special_building value = flag:ruins_harrenhal_02 }
+				if = { limit = { var:special_building = flag:ruins_harrenhal_02 } }
+			}
+			ruins_harrenhal_03 = {
+				set_variable = { name = special_building value = flag:ruins_harrenhal_03 }
+				if = { limit = { var:special_building = flag:ruins_harrenhal_03 } }
+			}
+			ruins_harrenhal_04 = {
+				set_variable = { name = special_building value = flag:ruins_harrenhal_04 }
+				if = { limit = { var:special_building = flag:ruins_harrenhal_04 } }
+			}
+			ruins_harrenhal_05 = {
+				set_variable = { name = special_building value = flag:ruins_harrenhal_05 }
+				if = { limit = { var:special_building = flag:ruins_harrenhal_05 } }
+			}
+			ruins_harrenhal_06 = {
+				set_variable = { name = special_building value = flag:ruins_harrenhal_06 }
+				if = { limit = { var:special_building = flag:ruins_harrenhal_06 } }
+			}
+			ruins_harrenhal_07 = {
+				set_variable = { name = special_building value = flag:ruins_harrenhal_07 }
+				if = { limit = { var:special_building = flag:ruins_harrenhal_07 } }
+			}
 
-			### special essos
+			### 00_agot_special_buildings_beyond_the_wall.txt
+			agot_gorms_port_01 = {
+				set_variable = { name = special_building value = flag:agot_gorms_port_01 }
+				if = { limit = { var:special_building = flag:agot_gorms_port_01 } }
+			}
+			agot_gorms_port_02 = {
+				set_variable = { name = special_building value = flag:agot_gorms_port_02 }
+				if = { limit = { var:special_building = flag:agot_gorms_port_02 } }
+			}
+			agot_ruins_gorms_port_01 = {
+				set_variable = { name = special_building value = flag:agot_ruins_gorms_port_01 }
+				if = { limit = { var:special_building = flag:agot_ruins_gorms_port_01 } }
+			}
+			agot_ruins_gorms_port_02 = {
+				set_variable = { name = special_building value = flag:agot_ruins_gorms_port_02 }
+				if = { limit = { var:special_building = flag:agot_ruins_gorms_port_02 } }
+			}
+			agot_ruins_gorms_port_03 = {
+				set_variable = { name = special_building value = flag:agot_ruins_gorms_port_03 }
+				if = { limit = { var:special_building = flag:agot_ruins_gorms_port_03 } }
+			}
+			agot_ruins_gorms_port_04 = {
+				set_variable = { name = special_building value = flag:agot_ruins_gorms_port_04 }
+				if = { limit = { var:special_building = flag:agot_ruins_gorms_port_04 } }
+			}
+			agot_raymons_hall_01 = {
+				set_variable = { name = special_building value = flag:agot_raymons_hall_01 }
+				if = { limit = { var:special_building = flag:agot_raymons_hall_01 } }
+			}
+			agot_raymons_hall_02 = {
+				set_variable = { name = special_building value = flag:agot_raymons_hall_02 }
+				if = { limit = { var:special_building = flag:agot_raymons_hall_02 } }
+			}
+			agot_ruins_raymons_hall_01 = {
+				set_variable = { name = special_building value = flag:agot_ruins_raymons_hall_01 }
+				if = { limit = { var:special_building = flag:agot_ruins_raymons_hall_01 } }
+			}
+			agot_ruins_raymons_hall_02 = {
+				set_variable = { name = special_building value = flag:agot_ruins_raymons_hall_02 }
+				if = { limit = { var:special_building = flag:agot_ruins_raymons_hall_02 } }
+			}
+			agot_ruins_raymons_hall_03 = {
+				set_variable = { name = special_building value = flag:agot_ruins_raymons_hall_03 }
+				if = { limit = { var:special_building = flag:agot_ruins_raymons_hall_03 } }
+			}
+			agot_ruins_raymons_hall_04 = {
+				set_variable = { name = special_building value = flag:agot_ruins_raymons_hall_04 }
+				if = { limit = { var:special_building = flag:agot_ruins_raymons_hall_04 } }
+			}
+			agot_halgars_keep_01 = {
+				set_variable = { name = special_building value = flag:agot_halgars_keep_01 }
+				if = { limit = { var:special_building = flag:agot_halgars_keep_01 } }
+			}
+			agot_halgars_keep_02 = {
+				set_variable = { name = special_building value = flag:agot_halgars_keep_02 }
+				if = { limit = { var:special_building = flag:agot_halgars_keep_02 } }
+			}
+			agot_ruins_halgars_keep_01 = {
+				set_variable = { name = special_building value = flag:agot_ruins_halgars_keep_01 }
+				if = { limit = { var:special_building = flag:agot_ruins_halgars_keep_01 } }
+			}
+			agot_ruins_halgars_keep_02 = {
+				set_variable = { name = special_building value = flag:agot_ruins_halgars_keep_02 }
+				if = { limit = { var:special_building = flag:agot_ruins_halgars_keep_02 } }
+			}
+			agot_ruins_halgars_keep_03 = {
+				set_variable = { name = special_building value = flag:agot_ruins_halgars_keep_03 }
+				if = { limit = { var:special_building = flag:agot_ruins_halgars_keep_03 } }
+			}
+			agot_ruins_halgars_keep_04 = {
+				set_variable = { name = special_building value = flag:agot_ruins_halgars_keep_04 }
+				if = { limit = { var:special_building = flag:agot_ruins_halgars_keep_04 } }
+			}
+			agot_drekis_tunnels_01 = {
+				set_variable = { name = special_building value = flag:agot_drekis_tunnels_01 }
+				if = { limit = { var:special_building = flag:agot_drekis_tunnels_01 } }
+			}
+			agot_drekis_tunnels_02 = {
+				set_variable = { name = special_building value = flag:agot_drekis_tunnels_02 }
+				if = { limit = { var:special_building = flag:agot_drekis_tunnels_02 } }
+			}
+			agot_ruins_drekis_tunnels_01 = {
+				set_variable = { name = special_building value = flag:agot_ruins_drekis_tunnels_01 }
+				if = { limit = { var:special_building = flag:agot_ruins_drekis_tunnels_01 } }
+			}
+			agot_ruins_drekis_tunnels_02 = {
+				set_variable = { name = special_building value = flag:agot_ruins_drekis_tunnels_02 }
+				if = { limit = { var:special_building = flag:agot_ruins_drekis_tunnels_02 } }
+			}
+			agot_ruins_drekis_tunnels_03 = {
+				set_variable = { name = special_building value = flag:agot_ruins_drekis_tunnels_03 }
+				if = { limit = { var:special_building = flag:agot_ruins_drekis_tunnels_03 } }
+			}
+			agot_ruins_drekis_tunnels_04 = {
+				set_variable = { name = special_building value = flag:agot_ruins_drekis_tunnels_04 }
+				if = { limit = { var:special_building = flag:agot_ruins_drekis_tunnels_04 } }
+			}
+			agot_ruins_fist_of_the_first_men_01 = {
+				set_variable = { name = special_building value = flag:agot_ruins_fist_of_the_first_men_01 }
+				if = { limit = { var:special_building = flag:agot_ruins_fist_of_the_first_men_01 } }
+			}
+			agot_ruins_fist_of_the_first_men_02 = {
+				set_variable = { name = special_building value = flag:agot_ruins_fist_of_the_first_men_02 }
+				if = { limit = { var:special_building = flag:agot_ruins_fist_of_the_first_men_02 } }
+			}
+			agot_ruins_fist_of_the_first_men_03 = {
+				set_variable = { name = special_building value = flag:agot_ruins_fist_of_the_first_men_03 }
+				if = { limit = { var:special_building = flag:agot_ruins_fist_of_the_first_men_03 } }
+			}
+			agot_ruins_fist_of_the_first_men_04 = {
+				set_variable = { name = special_building value = flag:agot_ruins_fist_of_the_first_men_04 }
+				if = { limit = { var:special_building = flag:agot_ruins_fist_of_the_first_men_04 } }
+			}
+			agot_btw_milkwater_cairns_01 = {
+				set_variable = { name = special_building value = flag:agot_btw_milkwater_cairns_01 }
+				if = { limit = { var:special_building = flag:agot_btw_milkwater_cairns_01 } }
+			}
+			agot_btw_frostfang_crypts_01 = {
+				set_variable = { name = special_building value = flag:agot_btw_frostfang_crypts_01 }
+				if = { limit = { var:special_building = flag:agot_btw_frostfang_crypts_01 } }
+			}
+			agot_haggons_tower_01 = {
+				set_variable = { name = special_building value = flag:agot_haggons_tower_01 }
+				if = { limit = { var:special_building = flag:agot_haggons_tower_01 } }
+			}
+			agot_ruddy_hall_01 = {
+				set_variable = { name = special_building value = flag:agot_ruddy_hall_01 }
+				if = { limit = { var:special_building = flag:agot_ruddy_hall_01 } }
+			}
+			agot_the_heated_pools_01 = {
+				set_variable = { name = special_building value = flag:agot_the_heated_pools_01 }
+				if = { limit = { var:special_building = flag:agot_the_heated_pools_01 } }
+			}
+			agot_cold_cradle_01 = {
+				set_variable = { name = special_building value = flag:agot_cold_cradle_01 }
+				if = { limit = { var:special_building = flag:agot_cold_cradle_01 } }
+			}
+			agot_others_arrival_01 = {
+				set_variable = { name = special_building value = flag:agot_others_arrival_01 }
+				if = { limit = { var:special_building = flag:agot_others_arrival_01 } }
+			}
+			agot_whitetree_01 = {
+				set_variable = { name = special_building value = flag:agot_whitetree_01 }
+				if = { limit = { var:special_building = flag:agot_whitetree_01 } }
+			}
+			agot_selkie_sund_01 = {
+				set_variable = { name = special_building value = flag:agot_selkie_sund_01 }
+				if = { limit = { var:special_building = flag:agot_selkie_sund_01 } }
+			}
+			agot_last_green_01 = {
+				set_variable = { name = special_building value = flag:agot_last_green_01 }
+				if = { limit = { var:special_building = flag:agot_last_green_01 } }
+			}
+			agot_charred_weald_01 = {
+				set_variable = { name = special_building value = flag:agot_charred_weald_01 }
+				if = { limit = { var:special_building = flag:agot_charred_weald_01 } }
+			}
+			agot_great_ice_dome_01 = {
+				set_variable = { name = special_building value = flag:agot_great_ice_dome_01 }
+				if = { limit = { var:special_building = flag:agot_great_ice_dome_01 } }
+			}
+			agot_thenn_great_kilns_01 = {
+				set_variable = { name = special_building value = flag:agot_thenn_great_kilns_01 }
+				if = { limit = { var:special_building = flag:agot_thenn_great_kilns_01 } }
+			}
+			agot_thenn_great_circle_01 = {
+				set_variable = { name = special_building value = flag:agot_thenn_great_circle_01 }
+				if = { limit = { var:special_building = flag:agot_thenn_great_circle_01 } }
+			}
+			agot_thenn_small_circle_01 = {
+				set_variable = { name = special_building value = flag:agot_thenn_small_circle_01 }
+				if = { limit = { var:special_building = flag:agot_thenn_small_circle_01 } }
+			}
+			agot_srunmued_copper_mines_01 = {
+				set_variable = { name = special_building value = flag:agot_srunmued_copper_mines_01 }
+				if = { limit = { var:special_building = flag:agot_srunmued_copper_mines_01 } }
+			}
+			agot_srunmued_copper_mines_02 = {
+				set_variable = { name = special_building value = flag:agot_srunmued_copper_mines_02 }
+				if = { limit = { var:special_building = flag:agot_srunmued_copper_mines_02 } }
+			}
+			agot_srunmued_copper_mines_03 = {
+				set_variable = { name = special_building value = flag:agot_srunmued_copper_mines_03 }
+				if = { limit = { var:special_building = flag:agot_srunmued_copper_mines_03 } }
+			}
+			agot_srunmued_copper_mines_04 = {
+				set_variable = { name = special_building value = flag:agot_srunmued_copper_mines_04 }
+				if = { limit = { var:special_building = flag:agot_srunmued_copper_mines_04 } }
+			}
+			agot_krih_tin_mines_01 = {
+				set_variable = { name = special_building value = flag:agot_krih_tin_mines_01 }
+				if = { limit = { var:special_building = flag:agot_krih_tin_mines_01 } }
+			}
+			agot_krih_tin_mines_02 = {
+				set_variable = { name = special_building value = flag:agot_krih_tin_mines_02 }
+				if = { limit = { var:special_building = flag:agot_krih_tin_mines_02 } }
+			}
+			agot_krih_tin_mines_03 = {
+				set_variable = { name = special_building value = flag:agot_krih_tin_mines_03 }
+				if = { limit = { var:special_building = flag:agot_krih_tin_mines_03 } }
+			}
+			agot_krih_tin_mines_04 = {
+				set_variable = { name = special_building value = flag:agot_krih_tin_mines_04 }
+				if = { limit = { var:special_building = flag:agot_krih_tin_mines_04 } }
+			}
 
+			### 00_agot_special_buildings_essos.txt
 			agot_tree_of_crowns_01 = {
 				set_variable = { name = special_building value = flag:agot_tree_of_crowns_01 }
 				if = { limit = { var:special_building = flag:agot_tree_of_crowns_01 } }
 			}
-			agot_lys_01 = {
-				set_variable = { name = special_building value = flag:agot_lys_01 }
-				if = { limit = { var:special_building = flag:agot_lys_01 } }
+			agot_triarchy_council_01 = {
+				set_variable = { name = special_building value = flag:agot_triarchy_council_01 }
+				if = { limit = { var:special_building = flag:agot_triarchy_council_01 } }
 			}
-			agot_lys_02 = {
-				set_variable = { name = special_building value = flag:agot_lys_02 }
-				if = { limit = { var:special_building = flag:agot_lys_02 } }
+			agot_ruins_triarchy_council_01 = {
+				set_variable = { name = special_building value = flag:agot_ruins_triarchy_council_01 }
+				if = { limit = { var:special_building = flag:agot_ruins_triarchy_council_01 } }
+			}
+			agot_ruins_triarchy_council_02 = {
+				set_variable = { name = special_building value = flag:agot_ruins_triarchy_council_02 }
+				if = { limit = { var:special_building = flag:agot_ruins_triarchy_council_02 } }
+			}
+			agot_monument_of_borderland_01 = {
+				set_variable = { name = special_building value = flag:agot_monument_of_borderland_01 }
+				if = { limit = { var:special_building = flag:agot_monument_of_borderland_01 } }
+			}
+			agot_miviyaan_slave_market_01 = {
+				set_variable = { name = special_building value = flag:agot_miviyaan_slave_market_01 }
+				if = { limit = { var:special_building = flag:agot_miviyaan_slave_market_01 } }
+			}
+			agot_ormyan_palace_01 = {
+				set_variable = { name = special_building value = flag:agot_ormyan_palace_01 }
+				if = { limit = { var:special_building = flag:agot_ormyan_palace_01 } }
+			}
+			agot_racallios_fort_01 = {
+				set_variable = { name = special_building value = flag:agot_racallios_fort_01 }
+				if = { limit = { var:special_building = flag:agot_racallios_fort_01 } }
+			}
+			agot_crab_fields_01 = {
+				set_variable = { name = special_building value = flag:agot_crab_fields_01 }
+				if = { limit = { var:special_building = flag:agot_crab_fields_01 } }
+			}
+			agot_temple_of_trade_01 = {
+				set_variable = { name = special_building value = flag:agot_temple_of_trade_01 }
+				if = { limit = { var:special_building = flag:agot_temple_of_trade_01 } }
+			}
+			agot_temple_of_yndros_01 = {
+				set_variable = { name = special_building value = flag:agot_temple_of_yndros_01 }
+				if = { limit = { var:special_building = flag:agot_temple_of_yndros_01 } }
+			}
+			agot_red_temple_lys_01 = {
+				set_variable = { name = special_building value = flag:agot_red_temple_lys_01 }
+				if = { limit = { var:special_building = flag:agot_red_temple_lys_01 } }
+			}
+			agot_port_of_lys_01 = {
+				set_variable = { name = special_building value = flag:agot_port_of_lys_01 }
+				if = { limit = { var:special_building = flag:agot_port_of_lys_01 } }
+			}
+			agot_prison_of_lys_01 = {
+				set_variable = { name = special_building value = flag:agot_prison_of_lys_01 }
+				if = { limit = { var:special_building = flag:agot_prison_of_lys_01 } }
+			}
+			agot_perfumed_garden_01 = {
+				set_variable = { name = special_building value = flag:agot_perfumed_garden_01 }
+				if = { limit = { var:special_building = flag:agot_perfumed_garden_01 } }
+			}
+			agot_qeldlen_fort_01 = {
+				set_variable = { name = special_building value = flag:agot_qeldlen_fort_01 }
+				if = { limit = { var:special_building = flag:agot_qeldlen_fort_01 } }
+			}
+			agot_hartalari_makseon_01 = {
+				set_variable = { name = special_building value = flag:agot_hartalari_makseon_01 }
+				if = { limit = { var:special_building = flag:agot_hartalari_makseon_01 } }
 			}
 			agot_bleeding_tower_01 = {
 				set_variable = { name = special_building value = flag:agot_bleeding_tower_01 }
@@ -36,6 +530,10 @@ special_buildings_switch = {
 			agot_grand_temple_of_trios_01 = {
 				set_variable = { name = special_building value = flag:agot_grand_temple_of_trios_01 }
 				if = { limit = { var:special_building = flag:agot_grand_temple_of_trios_01 } }
+			}
+			agot_red_temple_tyrosh_01 = {
+				set_variable = { name = special_building value = flag:agot_red_temple_tyrosh_01 }
+				if = { limit = { var:special_building = flag:agot_red_temple_tyrosh_01 } }
 			}
 			agot_great_wheel_01 = {
 				set_variable = { name = special_building value = flag:agot_great_wheel_01 }
@@ -57,6 +555,22 @@ special_buildings_switch = {
 				set_variable = { name = special_building value = flag:agot_statue_of_trios_01 }
 				if = { limit = { var:special_building = flag:agot_statue_of_trios_01 } }
 			}
+			agot_myr_cliffs_01 = {
+				set_variable = { name = special_building value = flag:agot_myr_cliffs_01 }
+				if = { limit = { var:special_building = flag:agot_myr_cliffs_01 } }
+			}
+			agot_taelas_gap_01 = {
+				set_variable = { name = special_building value = flag:agot_taelas_gap_01 }
+				if = { limit = { var:special_building = flag:agot_taelas_gap_01 } }
+			}
+			agot_naeros_irrigation_01 = {
+				set_variable = { name = special_building value = flag:agot_naeros_irrigation_01 }
+				if = { limit = { var:special_building = flag:agot_naeros_irrigation_01 } }
+			}
+			agot_helanah_fort_01 = {
+				set_variable = { name = special_building value = flag:agot_helanah_fort_01 }
+				if = { limit = { var:special_building = flag:agot_helanah_fort_01 } }
+			}
 			agot_pentos_01 = {
 				set_variable = { name = special_building value = flag:agot_pentos_01 }
 				if = { limit = { var:special_building = flag:agot_pentos_01 } }
@@ -73,15 +587,525 @@ special_buildings_switch = {
 				set_variable = { name = special_building value = flag:agot_pentos_harbor_01 }
 				if = { limit = { var:special_building = flag:agot_pentos_harbor_01 } }
 			}
+			agot_khals_manse_01 = {
+				set_variable = { name = special_building value = flag:agot_khals_manse_01 }
+				if = { limit = { var:special_building = flag:agot_khals_manse_01 } }
+			}
+			agot_valdrizes_01 = {
+				set_variable = { name = special_building value = flag:agot_valdrizes_01 }
+				if = { limit = { var:special_building = flag:agot_valdrizes_01 } }
+			}
+			agot_nontelos_bazaar_01 = {
+				set_variable = { name = special_building value = flag:agot_nontelos_bazaar_01 }
+				if = { limit = { var:special_building = flag:agot_nontelos_bazaar_01 } }
+			}
+			agot_ar_kon_barracks_01 = {
+				set_variable = { name = special_building value = flag:agot_ar_kon_barracks_01 }
+				if = { limit = { var:special_building = flag:agot_ar_kon_barracks_01 } }
+			}
+			agot_griapos_castle_01 = {
+				set_variable = { name = special_building value = flag:agot_griapos_castle_01 }
+				if = { limit = { var:special_building = flag:agot_griapos_castle_01 } }
+			}
+			agot_crossroads_market_01 = {
+				set_variable = { name = special_building value = flag:agot_crossroads_market_01 }
+				if = { limit = { var:special_building = flag:agot_crossroads_market_01 } }
+			}
 			agot_hugor_hill_01 = {
 				set_variable = { name = special_building value = flag:agot_hugor_hill_01 }
 				if = { limit = { var:special_building = flag:agot_hugor_hill_01 } }
 			}
+			agot_godworf_01 = {
+				set_variable = { name = special_building value = flag:agot_godworf_01 }
+				if = { limit = { var:special_building = flag:agot_godworf_01 } }
+			}
+			agot_warriors_ledge_01 = {
+				set_variable = { name = special_building value = flag:agot_warriors_ledge_01 }
+				if = { limit = { var:special_building = flag:agot_warriors_ledge_01 } }
+			}
+			agot_strangers_heights_01 = {
+				set_variable = { name = special_building value = flag:agot_strangers_heights_01 }
+				if = { limit = { var:special_building = flag:agot_strangers_heights_01 } }
+			}
+			agot_crones_steps_01 = {
+				set_variable = { name = special_building value = flag:agot_crones_steps_01 }
+				if = { limit = { var:special_building = flag:agot_crones_steps_01 } }
+			}
+			agot_maidens_vale_01 = {
+				set_variable = { name = special_building value = flag:agot_maidens_vale_01 }
+				if = { limit = { var:special_building = flag:agot_maidens_vale_01 } }
+			}
+			agot_sealords_palace_01 = {
+				set_variable = { name = special_building value = flag:agot_sealords_palace_01 }
+				if = { limit = { var:special_building = flag:agot_sealords_palace_01 } }
+			}
+			agot_iron_bank_01 = {
+				set_variable = { name = special_building value = flag:agot_iron_bank_01 }
+				if = { limit = { var:special_building = flag:agot_iron_bank_01 } }
+			}
+			agot_isle_of_the_gods_01 = {
+				set_variable = { name = special_building value = flag:agot_isle_of_the_gods_01 }
+				if = { limit = { var:special_building = flag:agot_isle_of_the_gods_01 } }
+			}
+			agot_arsenal_01 = {
+				set_variable = { name = special_building value = flag:agot_arsenal_01 }
+				if = { limit = { var:special_building = flag:agot_arsenal_01 } }
+			}
+			agot_titan_01 = {
+				set_variable = { name = special_building value = flag:agot_titan_01 }
+				if = { limit = { var:special_building = flag:agot_titan_01 } }
+			}
+			agot_palace_of_truth_01 = {
+				set_variable = { name = special_building value = flag:agot_palace_of_truth_01 }
+				if = { limit = { var:special_building = flag:agot_palace_of_truth_01 } }
+			}
+			agot_drowned_town_01 = {
+				set_variable = { name = special_building value = flag:agot_drowned_town_01 }
+				if = { limit = { var:special_building = flag:agot_drowned_town_01 } }
+			}
+			agot_sweetwater_font_01 = {
+				set_variable = { name = special_building value = flag:agot_sweetwater_font_01 }
+				if = { limit = { var:special_building = flag:agot_sweetwater_font_01 } }
+			}
+			agot_mothermont_01 = {
+				set_variable = { name = special_building value = flag:agot_mothermont_01 }
+				if = { limit = { var:special_building = flag:agot_mothermont_01 } }
+			}
+			agot_nevios_retreat_01 = {
+				set_variable = { name = special_building value = flag:agot_nevios_retreat_01 }
+				if = { limit = { var:special_building = flag:agot_nevios_retreat_01 } }
+			}
+			agot_revosghar_01 = {
+				set_variable = { name = special_building value = flag:agot_revosghar_01 }
+				if = { limit = { var:special_building = flag:agot_revosghar_01 } }
+			}
+			agot_barbate_fortress_01 = {
+				set_variable = { name = special_building value = flag:agot_barbate_fortress_01 }
+				if = { limit = { var:special_building = flag:agot_barbate_fortress_01 } }
+			}
+			agot_carillon_walls_01 = {
+				set_variable = { name = special_building value = flag:agot_carillon_walls_01 }
+				if = { limit = { var:special_building = flag:agot_carillon_walls_01 } }
+			}
+			agot_sinners_steps_01 = {
+				set_variable = { name = special_building value = flag:agot_sinners_steps_01 }
+				if = { limit = { var:special_building = flag:agot_sinners_steps_01 } }
+			}
+			agot_rivermans_haunt_01 = {
+				set_variable = { name = special_building value = flag:agot_rivermans_haunt_01 }
+				if = { limit = { var:special_building = flag:agot_rivermans_haunt_01 } }
+			}
+			agot_brewery_grove_01 = {
+				set_variable = { name = special_building value = flag:agot_brewery_grove_01 }
+				if = { limit = { var:special_building = flag:agot_brewery_grove_01 } }
+			}
+			agot_high_port_01 = {
+				set_variable = { name = special_building value = flag:agot_high_port_01 }
+				if = { limit = { var:special_building = flag:agot_high_port_01 } }
+			}
+			agot_low_port_01 = {
+				set_variable = { name = special_building value = flag:agot_low_port_01 }
+				if = { limit = { var:special_building = flag:agot_low_port_01 } }
+			}
+			agot_smith_spire_01 = {
+				set_variable = { name = special_building value = flag:agot_smith_spire_01 }
+				if = { limit = { var:special_building = flag:agot_smith_spire_01 } }
+			}
+			agot_norvos_caves_01 = {
+				set_variable = { name = special_building value = flag:agot_norvos_caves_01 }
+				if = { limit = { var:special_building = flag:agot_norvos_caves_01 } }
+			}
+			agot_green_marble_quarries_01 = {
+				set_variable = { name = special_building value = flag:agot_green_marble_quarries_01 }
+				if = { limit = { var:special_building = flag:agot_green_marble_quarries_01 } }
+			}
+			agot_bloody_axe_pass_01 = {
+				set_variable = { name = special_building value = flag:agot_bloody_axe_pass_01 }
+				if = { limit = { var:special_building = flag:agot_bloody_axe_pass_01 } }
+			}
+			agot_goat_fort_01 = {
+				set_variable = { name = special_building value = flag:agot_goat_fort_01 }
+				if = { limit = { var:special_building = flag:agot_goat_fort_01 } }
+			}
+			agot_meletista_01 = {
+				set_variable = { name = special_building value = flag:agot_meletista_01 }
+				if = { limit = { var:special_building = flag:agot_meletista_01 } }
+			}
+			agot_dorenrashi_01 = {
+				set_variable = { name = special_building value = flag:agot_dorenrashi_01 }
+				if = { limit = { var:special_building = flag:agot_dorenrashi_01 } }
+			}
+			agot_jorreblenon_01 = {
+				set_variable = { name = special_building value = flag:agot_jorreblenon_01 }
+				if = { limit = { var:special_building = flag:agot_jorreblenon_01 } }
+			}
+			agot_vostmont_01 = {
+				set_variable = { name = special_building value = flag:agot_vostmont_01 }
+				if = { limit = { var:special_building = flag:agot_vostmont_01 } }
+			}
+			agot_darkwash_watch_01 = {
+				set_variable = { name = special_building value = flag:agot_darkwash_watch_01 }
+				if = { limit = { var:special_building = flag:agot_darkwash_watch_01 } }
+			}
+			agot_third_eye_refuge_01 = {
+				set_variable = { name = special_building value = flag:agot_third_eye_refuge_01 }
+				if = { limit = { var:special_building = flag:agot_third_eye_refuge_01 } }
+			}
+			agot_hall_of_the_streets_01 = {
+				set_variable = { name = special_building value = flag:agot_hall_of_the_streets_01 }
+				if = { limit = { var:special_building = flag:agot_hall_of_the_streets_01 } }
+			}
+			agot_fisher_hall_01 = {
+				set_variable = { name = special_building value = flag:agot_fisher_hall_01 }
+				if = { limit = { var:special_building = flag:agot_fisher_hall_01 } }
+			}
+			agot_harvest_hall_01 = {
+				set_variable = { name = special_building value = flag:agot_harvest_hall_01 }
+				if = { limit = { var:special_building = flag:agot_harvest_hall_01 } }
+			}
+			agot_qarlons_fort_01 = {
+				set_variable = { name = special_building value = flag:agot_qarlons_fort_01 }
+				if = { limit = { var:special_building = flag:agot_qarlons_fort_01 } }
+			}
+			agot_ruins_qarlons_fort_01 = {
+				set_variable = { name = special_building value = flag:agot_ruins_qarlons_fort_01 }
+				if = { limit = { var:special_building = flag:agot_ruins_qarlons_fort_01 } }
+			}
+			agot_ruins_qarlons_fort_02 = {
+				set_variable = { name = special_building value = flag:agot_ruins_qarlons_fort_02 }
+				if = { limit = { var:special_building = flag:agot_ruins_qarlons_fort_02 } }
+			}
+			agot_ruins_qarlons_fort_03 = {
+				set_variable = { name = special_building value = flag:agot_ruins_qarlons_fort_03 }
+				if = { limit = { var:special_building = flag:agot_ruins_qarlons_fort_03 } }
+			}
+			agot_ruins_qarlons_fort_04 = {
+				set_variable = { name = special_building value = flag:agot_ruins_qarlons_fort_04 }
+				if = { limit = { var:special_building = flag:agot_ruins_qarlons_fort_04 } }
+			}
+			agot_red_temple_lorath_01 = {
+				set_variable = { name = special_building value = flag:agot_red_temple_lorath_01 }
+				if = { limit = { var:special_building = flag:agot_red_temple_lorath_01 } }
+			}
+			agot_leviathan_beach_01 = {
+				set_variable = { name = special_building value = flag:agot_leviathan_beach_01 }
+				if = { limit = { var:special_building = flag:agot_leviathan_beach_01 } }
+			}
+			agot_port_ampnavath_01 = {
+				set_variable = { name = special_building value = flag:agot_port_ampnavath_01 }
+				if = { limit = { var:special_building = flag:agot_port_ampnavath_01 } }
+			}
+			agot_hairy_port_01 = {
+				set_variable = { name = special_building value = flag:agot_hairy_port_01 }
+				if = { limit = { var:special_building = flag:agot_hairy_port_01 } }
+			}
+			agot_smiths_walls_01 = {
+				set_variable = { name = special_building value = flag:agot_smiths_walls_01 }
+				if = { limit = { var:special_building = flag:agot_smiths_walls_01 } }
+			}
+			agot_bear_trap_01 = {
+				set_variable = { name = special_building value = flag:agot_bear_trap_01 }
+				if = { limit = { var:special_building = flag:agot_bear_trap_01 } }
+			}
+			agot_the_silver_mountain_01 = {
+				set_variable = { name = special_building value = flag:agot_the_silver_mountain_01 }
+				if = { limit = { var:special_building = flag:agot_the_silver_mountain_01 } }
+			}
+			agot_onyx_palace_01 = {
+				set_variable = { name = special_building value = flag:agot_onyx_palace_01 }
+				if = { limit = { var:special_building = flag:agot_onyx_palace_01 } }
+			}
+			agot_sanguine_pyramid_01 = {
+				set_variable = { name = special_building value = flag:agot_sanguine_pyramid_01 }
+				if = { limit = { var:special_building = flag:agot_sanguine_pyramid_01 } }
+			}
+			agot_braided_barracks_01 = {
+				set_variable = { name = special_building value = flag:agot_braided_barracks_01 }
+				if = { limit = { var:special_building = flag:agot_braided_barracks_01 } }
+			}
+			agot_qohor_docks_01 = {
+				set_variable = { name = special_building value = flag:agot_qohor_docks_01 }
+				if = { limit = { var:special_building = flag:agot_qohor_docks_01 } }
+			}
+			agot_temple_of_the_piercing_light_01 = {
+				set_variable = { name = special_building value = flag:agot_temple_of_the_piercing_light_01 }
+				if = { limit = { var:special_building = flag:agot_temple_of_the_piercing_light_01 } }
+			}
+			agot_forest_of_steel_01 = {
+				set_variable = { name = special_building value = flag:agot_forest_of_steel_01 }
+				if = { limit = { var:special_building = flag:agot_forest_of_steel_01 } }
+			}
+			agot_grand_slave_markets_of_qohor_01 = {
+				set_variable = { name = special_building value = flag:agot_grand_slave_markets_of_qohor_01 }
+				if = { limit = { var:special_building = flag:agot_grand_slave_markets_of_qohor_01 } }
+			}
+			agot_jewel_of_the_qhoyne_01 = {
+				set_variable = { name = special_building value = flag:agot_jewel_of_the_qhoyne_01 }
+				if = { limit = { var:special_building = flag:agot_jewel_of_the_qhoyne_01 } }
+			}
+			agot_yaghorsosten_harbor_01 = {
+				set_variable = { name = special_building value = flag:agot_yaghorsosten_harbor_01 }
+				if = { limit = { var:special_building = flag:agot_yaghorsosten_harbor_01 } }
+			}
+			agot_the_maw_01 = {
+				set_variable = { name = special_building value = flag:agot_the_maw_01 }
+				if = { limit = { var:special_building = flag:agot_the_maw_01 } }
+			}
+			agot_qohor_digores_01 = {
+				set_variable = { name = special_building value = flag:agot_qohor_digores_01 }
+				if = { limit = { var:special_building = flag:agot_qohor_digores_01 } }
+			}
+			agot_the_perch_01 = {
+				set_variable = { name = special_building value = flag:agot_the_perch_01 }
+				if = { limit = { var:special_building = flag:agot_the_perch_01 } }
+			}
+			agot_the_obsidian_gatehouse_01 = {
+				set_variable = { name = special_building value = flag:agot_the_obsidian_gatehouse_01 }
+				if = { limit = { var:special_building = flag:agot_the_obsidian_gatehouse_01 } }
+			}
+			agot_ebon_ridge_01 = {
+				set_variable = { name = special_building value = flag:agot_ebon_ridge_01 }
+				if = { limit = { var:special_building = flag:agot_ebon_ridge_01 } }
+			}
+			agot_ruins_palace_of_sorrows_01 = {
+				set_variable = { name = special_building value = flag:agot_ruins_palace_of_sorrows_01 }
+				if = { limit = { var:special_building = flag:agot_ruins_palace_of_sorrows_01 } }
+			}
+			agot_ruins_palace_of_sorrows_02 = {
+				set_variable = { name = special_building value = flag:agot_ruins_palace_of_sorrows_02 }
+				if = { limit = { var:special_building = flag:agot_ruins_palace_of_sorrows_02 } }
+			}
+			agot_ruins_palace_of_sorrows_03 = {
+				set_variable = { name = special_building value = flag:agot_ruins_palace_of_sorrows_03 }
+				if = { limit = { var:special_building = flag:agot_ruins_palace_of_sorrows_03 } }
+			}
+			agot_ruins_palace_of_sorrows_04 = {
+				set_variable = { name = special_building value = flag:agot_ruins_palace_of_sorrows_04 }
+				if = { limit = { var:special_building = flag:agot_ruins_palace_of_sorrows_04 } }
+			}
+			agot_ruins_palace_of_sorrows_05 = {
+				set_variable = { name = special_building value = flag:agot_ruins_palace_of_sorrows_05 }
+				if = { limit = { var:special_building = flag:agot_ruins_palace_of_sorrows_05 } }
+			}
+			agot_ruins_bridge_of_dreams_01 = {
+				set_variable = { name = special_building value = flag:agot_ruins_bridge_of_dreams_01 }
+				if = { limit = { var:special_building = flag:agot_ruins_bridge_of_dreams_01 } }
+			}
+			agot_ruins_bridge_of_dreams_02 = {
+				set_variable = { name = special_building value = flag:agot_ruins_bridge_of_dreams_02 }
+				if = { limit = { var:special_building = flag:agot_ruins_bridge_of_dreams_02 } }
+			}
+			agot_ruins_bridge_of_dreams_03 = {
+				set_variable = { name = special_building value = flag:agot_ruins_bridge_of_dreams_03 }
+				if = { limit = { var:special_building = flag:agot_ruins_bridge_of_dreams_03 } }
+			}
+			agot_ruins_temple_of_the_womb_01 = {
+				set_variable = { name = special_building value = flag:agot_ruins_temple_of_the_womb_01 }
+				if = { limit = { var:special_building = flag:agot_ruins_temple_of_the_womb_01 } }
+			}
+			agot_ruins_temple_of_the_womb_02 = {
+				set_variable = { name = special_building value = flag:agot_ruins_temple_of_the_womb_02 }
+				if = { limit = { var:special_building = flag:agot_ruins_temple_of_the_womb_02 } }
+			}
+			agot_ruins_temple_of_the_womb_03 = {
+				set_variable = { name = special_building value = flag:agot_ruins_temple_of_the_womb_03 }
+				if = { limit = { var:special_building = flag:agot_ruins_temple_of_the_womb_03 } }
+			}
+			agot_ruins_home_port_01 = {
+				set_variable = { name = special_building value = flag:agot_ruins_home_port_01 }
+				if = { limit = { var:special_building = flag:agot_ruins_home_port_01 } }
+			}
+			agot_ruins_home_port_02 = {
+				set_variable = { name = special_building value = flag:agot_ruins_home_port_02 }
+				if = { limit = { var:special_building = flag:agot_ruins_home_port_02 } }
+			}
+			agot_ruins_home_port_03 = {
+				set_variable = { name = special_building value = flag:agot_ruins_home_port_03 }
+				if = { limit = { var:special_building = flag:agot_ruins_home_port_03 } }
+			}
+			agot_ruins_festival_calle_01 = {
+				set_variable = { name = special_building value = flag:agot_ruins_festival_calle_01 }
+				if = { limit = { var:special_building = flag:agot_ruins_festival_calle_01 } }
+			}
+			agot_ruins_festival_calle_02 = {
+				set_variable = { name = special_building value = flag:agot_ruins_festival_calle_02 }
+				if = { limit = { var:special_building = flag:agot_ruins_festival_calle_02 } }
+			}
+			agot_ruins_festival_calle_03 = {
+				set_variable = { name = special_building value = flag:agot_ruins_festival_calle_03 }
+				if = { limit = { var:special_building = flag:agot_ruins_festival_calle_03 } }
+			}
+			agot_ruins_foreign_port_01 = {
+				set_variable = { name = special_building value = flag:agot_ruins_foreign_port_01 }
+				if = { limit = { var:special_building = flag:agot_ruins_foreign_port_01 } }
+			}
+			agot_ruins_foreign_port_02 = {
+				set_variable = { name = special_building value = flag:agot_ruins_foreign_port_02 }
+				if = { limit = { var:special_building = flag:agot_ruins_foreign_port_02 } }
+			}
+			agot_ruins_foreign_port_03 = {
+				set_variable = { name = special_building value = flag:agot_ruins_foreign_port_03 }
+				if = { limit = { var:special_building = flag:agot_ruins_foreign_port_03 } }
+			}
+			agot_ruins_fogs_touch_quarter_01 = {
+				set_variable = { name = special_building value = flag:agot_ruins_fogs_touch_quarter_01 }
+				if = { limit = { var:special_building = flag:agot_ruins_fogs_touch_quarter_01 } }
+			}
+			agot_ruins_fogs_touch_quarter_02 = {
+				set_variable = { name = special_building value = flag:agot_ruins_fogs_touch_quarter_02 }
+				if = { limit = { var:special_building = flag:agot_ruins_fogs_touch_quarter_02 } }
+			}
+			agot_ruins_fogs_touch_quarter_03 = {
+				set_variable = { name = special_building value = flag:agot_ruins_fogs_touch_quarter_03 }
+				if = { limit = { var:special_building = flag:agot_ruins_fogs_touch_quarter_03 } }
+			}
+			agot_chroyane_new_quarter_01 = {
+				set_variable = { name = special_building value = flag:agot_chroyane_new_quarter_01 }
+				if = { limit = { var:special_building = flag:agot_chroyane_new_quarter_01 } }
+			}
+			agot_chroyane_new_quarter_02 = {
+				set_variable = { name = special_building value = flag:agot_chroyane_new_quarter_02 }
+				if = { limit = { var:special_building = flag:agot_chroyane_new_quarter_02 } }
+			}
+			agot_chroyane_new_quarter_03 = {
+				set_variable = { name = special_building value = flag:agot_chroyane_new_quarter_03 }
+				if = { limit = { var:special_building = flag:agot_chroyane_new_quarter_03 } }
+			}
+			agot_chroyane_new_quarter_04 = {
+				set_variable = { name = special_building value = flag:agot_chroyane_new_quarter_04 }
+				if = { limit = { var:special_building = flag:agot_chroyane_new_quarter_04 } }
+			}
+			agot_ruins_ar_noy_01 = {
+				set_variable = { name = special_building value = flag:agot_ruins_ar_noy_01 }
+				if = { limit = { var:special_building = flag:agot_ruins_ar_noy_01 } }
+			}
+			agot_ruins_ar_noy_02 = {
+				set_variable = { name = special_building value = flag:agot_ruins_ar_noy_02 }
+				if = { limit = { var:special_building = flag:agot_ruins_ar_noy_02 } }
+			}
+			agot_ruins_ar_noy_03 = {
+				set_variable = { name = special_building value = flag:agot_ruins_ar_noy_03 }
+				if = { limit = { var:special_building = flag:agot_ruins_ar_noy_03 } }
+			}
+			agot_ruins_ny_sar_01 = {
+				set_variable = { name = special_building value = flag:agot_ruins_ny_sar_01 }
+				if = { limit = { var:special_building = flag:agot_ruins_ny_sar_01 } }
+			}
+			agot_ruins_ny_sar_02 = {
+				set_variable = { name = special_building value = flag:agot_ruins_ny_sar_02 }
+				if = { limit = { var:special_building = flag:agot_ruins_ny_sar_02 } }
+			}
+			agot_ruins_ny_sar_03 = {
+				set_variable = { name = special_building value = flag:agot_ruins_ny_sar_03 }
+				if = { limit = { var:special_building = flag:agot_ruins_ny_sar_03 } }
+			}
+			agot_ruins_ghoyan_drohe_01 = {
+				set_variable = { name = special_building value = flag:agot_ruins_ghoyan_drohe_01 }
+				if = { limit = { var:special_building = flag:agot_ruins_ghoyan_drohe_01 } }
+			}
+			agot_ruins_ghoyan_drohe_02 = {
+				set_variable = { name = special_building value = flag:agot_ruins_ghoyan_drohe_02 }
+				if = { limit = { var:special_building = flag:agot_ruins_ghoyan_drohe_02 } }
+			}
+			agot_ruins_ghoyan_drohe_03 = {
+				set_variable = { name = special_building value = flag:agot_ruins_ghoyan_drohe_03 }
+				if = { limit = { var:special_building = flag:agot_ruins_ghoyan_drohe_03 } }
+			}
+			agot_wrecks_of_dagger_lake_01 = {
+				set_variable = { name = special_building value = flag:agot_wrecks_of_dagger_lake_01 }
+				if = { limit = { var:special_building = flag:agot_wrecks_of_dagger_lake_01 } }
+			}
+			agot_ruins_gate_of_the_mother_01 = {
+				set_variable = { name = special_building value = flag:agot_ruins_gate_of_the_mother_01 }
+				if = { limit = { var:special_building = flag:agot_ruins_gate_of_the_mother_01 } }
+			}
+			agot_ruins_gate_of_the_mother_02 = {
+				set_variable = { name = special_building value = flag:agot_ruins_gate_of_the_mother_02 }
+				if = { limit = { var:special_building = flag:agot_ruins_gate_of_the_mother_02 } }
+			}
+			agot_ruins_gate_of_the_mother_03 = {
+				set_variable = { name = special_building value = flag:agot_ruins_gate_of_the_mother_03 }
+				if = { limit = { var:special_building = flag:agot_ruins_gate_of_the_mother_03 } }
+			}
+			agot_golden_granary_01 = {
+				set_variable = { name = special_building value = flag:agot_golden_granary_01 }
+				if = { limit = { var:special_building = flag:agot_golden_granary_01 } }
+			}
+			agot_noyne_watch_01 = {
+				set_variable = { name = special_building value = flag:agot_noyne_watch_01 }
+				if = { limit = { var:special_building = flag:agot_noyne_watch_01 } }
+			}
+			agot_khals_run_01 = {
+				set_variable = { name = special_building value = flag:agot_khals_run_01 }
+				if = { limit = { var:special_building = flag:agot_khals_run_01 } }
+			}
+			agot_turtle_lake_01 = {
+				set_variable = { name = special_building value = flag:agot_turtle_lake_01 }
+				if = { limit = { var:special_building = flag:agot_turtle_lake_01 } }
+			}
+			agot_tianos_bastion_01 = {
+				set_variable = { name = special_building value = flag:agot_tianos_bastion_01 }
+				if = { limit = { var:special_building = flag:agot_tianos_bastion_01 } }
+			}
+			agot_tianos_bastion_02 = {
+				set_variable = { name = special_building value = flag:agot_tianos_bastion_02 }
+				if = { limit = { var:special_building = flag:agot_tianos_bastion_02 } }
+			}
+			agot_tianos_bastion_03 = {
+				set_variable = { name = special_building value = flag:agot_tianos_bastion_03 }
+				if = { limit = { var:special_building = flag:agot_tianos_bastion_03 } }
+			}
+			agot_ruins_tianos_bastion_01 = {
+				set_variable = { name = special_building value = flag:agot_ruins_tianos_bastion_01 }
+				if = { limit = { var:special_building = flag:agot_ruins_tianos_bastion_01 } }
+			}
+			agot_ruins_tianos_bastion_02 = {
+				set_variable = { name = special_building value = flag:agot_ruins_tianos_bastion_02 }
+				if = { limit = { var:special_building = flag:agot_ruins_tianos_bastion_02 } }
+			}
+			agot_ruins_tianos_bastion_03 = {
+				set_variable = { name = special_building value = flag:agot_ruins_tianos_bastion_03 }
+				if = { limit = { var:special_building = flag:agot_ruins_tianos_bastion_03 } }
+			}
+			agot_ruins_tianos_bastion_04 = {
+				set_variable = { name = special_building value = flag:agot_ruins_tianos_bastion_04 }
+				if = { limit = { var:special_building = flag:agot_ruins_tianos_bastion_04 } }
+			}
+			agot_ruins_tianos_bastion_05 = {
+				set_variable = { name = special_building value = flag:agot_ruins_tianos_bastion_05 }
+				if = { limit = { var:special_building = flag:agot_ruins_tianos_bastion_05 } }
+			}
 
-			### special westeros
+			### 00_agot_special_buildings_the_wall.txt
+			agot_castle_black_01 = {
+				set_variable = { name = special_building value = flag:agot_castle_black_01 }
+				if = { limit = { var:special_building = flag:agot_castle_black_01 } }
+			}
+			agot_eastwatch_01 = {
+				set_variable = { name = special_building value = flag:agot_eastwatch_01 }
+				if = { limit = { var:special_building = flag:agot_eastwatch_01 } }
+			}
+			agot_shadow_tower_01 = {
+				set_variable = { name = special_building value = flag:agot_shadow_tower_01 }
+				if = { limit = { var:special_building = flag:agot_shadow_tower_01 } }
+			}
+			agot_nightfort_01 = {
+				set_variable = { name = special_building value = flag:agot_nightfort_01 }
+				if = { limit = { var:special_building = flag:agot_nightfort_01 } }
+			}
+			agot_bridge_of_skulls_01 = {
+				set_variable = { name = special_building value = flag:agot_bridge_of_skulls_01 }
+				if = { limit = { var:special_building = flag:agot_bridge_of_skulls_01 } }
+			}
+
+			### 00_agot_special_buildings_westeros.txt
 			agot_tower_of_joy_01 = {
 				set_variable = { name = special_building value = flag:agot_tower_of_joy_01 }
 				if = { limit = { var:special_building = flag:agot_tower_of_joy_01 } }
+			}
+			agot_ruin_tower_of_joy_01 = {
+				set_variable = { name = special_building value = flag:agot_ruin_tower_of_joy_01 }
+				if = { limit = { var:special_building = flag:agot_ruin_tower_of_joy_01 } }
 			}
 			agot_the_water_gardens_01 = {
 				set_variable = { name = special_building value = flag:agot_the_water_gardens_01 }
@@ -107,6 +1131,58 @@ special_buildings_switch = {
 				set_variable = { name = special_building value = flag:agot_skyreach_01 }
 				if = { limit = { var:special_building = flag:agot_skyreach_01 } }
 			}
+			agot_hellgate_hall_01 = {
+				set_variable = { name = special_building value = flag:agot_hellgate_hall_01 }
+				if = { limit = { var:special_building = flag:agot_hellgate_hall_01 } }
+			}
+			agot_ruins_hellgate_hall_01 = {
+				set_variable = { name = special_building value = flag:agot_ruins_hellgate_hall_01 }
+				if = { limit = { var:special_building = flag:agot_ruins_hellgate_hall_01 } }
+			}
+			agot_ruins_hellgate_hall_02 = {
+				set_variable = { name = special_building value = flag:agot_ruins_hellgate_hall_02 }
+				if = { limit = { var:special_building = flag:agot_ruins_hellgate_hall_02 } }
+			}
+			agot_godsgrace_01 = {
+				set_variable = { name = special_building value = flag:agot_godsgrace_01 }
+				if = { limit = { var:special_building = flag:agot_godsgrace_01 } }
+			}
+			agot_nymeros_tower_01 = {
+				set_variable = { name = special_building value = flag:agot_nymeros_tower_01 }
+				if = { limit = { var:special_building = flag:agot_nymeros_tower_01 } }
+			}
+			agot_plankytown_01 = {
+				set_variable = { name = special_building value = flag:agot_plankytown_01 }
+				if = { limit = { var:special_building = flag:agot_plankytown_01 } }
+			}
+			agot_hellholt_01 = {
+				set_variable = { name = special_building value = flag:agot_hellholt_01 }
+				if = { limit = { var:special_building = flag:agot_hellholt_01 } }
+			}
+			agot_broken_tower_01 = {
+				set_variable = { name = special_building value = flag:agot_broken_tower_01 }
+				if = { limit = { var:special_building = flag:agot_broken_tower_01 } }
+			}
+			agot_merling_port_01 = {
+				set_variable = { name = special_building value = flag:agot_merling_port_01 }
+				if = { limit = { var:special_building = flag:agot_merling_port_01 } }
+			}
+			agot_pit_of_snakes_01 = {
+				set_variable = { name = special_building value = flag:agot_pit_of_snakes_01 }
+				if = { limit = { var:special_building = flag:agot_pit_of_snakes_01 } }
+			}
+			agot_pit_of_snakes_02 = {
+				set_variable = { name = special_building value = flag:agot_pit_of_snakes_02 }
+				if = { limit = { var:special_building = flag:agot_pit_of_snakes_02 } }
+			}
+			agot_sandstone_01 = {
+				set_variable = { name = special_building value = flag:agot_sandstone_01 }
+				if = { limit = { var:special_building = flag:agot_sandstone_01 } }
+			}
+			agot_yronwood_01 = {
+				set_variable = { name = special_building value = flag:agot_yronwood_01 }
+				if = { limit = { var:special_building = flag:agot_yronwood_01 } }
+			}
 			agot_raventree_hall_01 = {
 				set_variable = { name = special_building value = flag:agot_raventree_hall_01 }
 				if = { limit = { var:special_building = flag:agot_raventree_hall_01 } }
@@ -119,13 +1195,21 @@ special_buildings_switch = {
 				set_variable = { name = special_building value = flag:agot_high_heart_01 }
 				if = { limit = { var:special_building = flag:agot_high_heart_01 } }
 			}
-			agot_high_heart_02 = {
-				set_variable = { name = special_building value = flag:agot_high_heart_02 }
-				if = { limit = { var:special_building = flag:agot_high_heart_02 } }
+			agot_ruin_high_heart_01 = {
+				set_variable = { name = special_building value = flag:agot_ruin_high_heart_01 }
+				if = { limit = { var:special_building = flag:agot_ruin_high_heart_01 } }
+			}
+			agot_ruin_high_heart_02 = {
+				set_variable = { name = special_building value = flag:agot_ruin_high_heart_02 }
+				if = { limit = { var:special_building = flag:agot_ruin_high_heart_02 } }
 			}
 			agot_seagard_01 = {
 				set_variable = { name = special_building value = flag:agot_seagard_01 }
 				if = { limit = { var:special_building = flag:agot_seagard_01 } }
+			}
+			agot_walls_of_seagard_01 = {
+				set_variable = { name = special_building value = flag:agot_walls_of_seagard_01 }
+				if = { limit = { var:special_building = flag:agot_walls_of_seagard_01 } }
 			}
 			agot_maidenpool_01 = {
 				set_variable = { name = special_building value = flag:agot_maidenpool_01 }
@@ -142,6 +1226,62 @@ special_buildings_switch = {
 			agot_inn_of_the_kneeling_man_01 = {
 				set_variable = { name = special_building value = flag:agot_inn_of_the_kneeling_man_01 }
 				if = { limit = { var:special_building = flag:agot_inn_of_the_kneeling_man_01 } }
+			}
+			agot_stoney_sept_01 = {
+				set_variable = { name = special_building value = flag:agot_stoney_sept_01 }
+				if = { limit = { var:special_building = flag:agot_stoney_sept_01 } }
+			}
+			agot_wayfarers_rest_01 = {
+				set_variable = { name = special_building value = flag:agot_wayfarers_rest_01 }
+				if = { limit = { var:special_building = flag:agot_wayfarers_rest_01 } }
+			}
+			agot_fairmarket_01 = {
+				set_variable = { name = special_building value = flag:agot_fairmarket_01 }
+				if = { limit = { var:special_building = flag:agot_fairmarket_01 } }
+			}
+			agot_fairmarket_02 = {
+				set_variable = { name = special_building value = flag:agot_fairmarket_02 }
+				if = { limit = { var:special_building = flag:agot_fairmarket_02 } }
+			}
+			agot_mudgrave_01 = {
+				set_variable = { name = special_building value = flag:agot_mudgrave_01 }
+				if = { limit = { var:special_building = flag:agot_mudgrave_01 } }
+			}
+			agot_atranta_01 = {
+				set_variable = { name = special_building value = flag:agot_atranta_01 }
+				if = { limit = { var:special_building = flag:agot_atranta_01 } }
+			}
+			agot_ruins_of_oldforge_01 = {
+				set_variable = { name = special_building value = flag:agot_ruins_of_oldforge_01 }
+				if = { limit = { var:special_building = flag:agot_ruins_of_oldforge_01 } }
+			}
+			agot_ruins_of_oldforge_02 = {
+				set_variable = { name = special_building value = flag:agot_ruins_of_oldforge_02 }
+				if = { limit = { var:special_building = flag:agot_ruins_of_oldforge_02 } }
+			}
+			agot_ruins_of_oldforge_03 = {
+				set_variable = { name = special_building value = flag:agot_ruins_of_oldforge_03 }
+				if = { limit = { var:special_building = flag:agot_ruins_of_oldforge_03 } }
+			}
+			agot_bechester_motherhouse_01 = {
+				set_variable = { name = special_building value = flag:agot_bechester_motherhouse_01 }
+				if = { limit = { var:special_building = flag:agot_bechester_motherhouse_01 } }
+			}
+			agot_bechester_motherhouse_ruins_01 = {
+				set_variable = { name = special_building value = flag:agot_bechester_motherhouse_ruins_01 }
+				if = { limit = { var:special_building = flag:agot_bechester_motherhouse_ruins_01 } }
+			}
+			agot_bechester_motherhouse_ruins_02 = {
+				set_variable = { name = special_building value = flag:agot_bechester_motherhouse_ruins_02 }
+				if = { limit = { var:special_building = flag:agot_bechester_motherhouse_ruins_02 } }
+			}
+			agot_stone_hedge_01 = {
+				set_variable = { name = special_building value = flag:agot_stone_hedge_01 }
+				if = { limit = { var:special_building = flag:agot_stone_hedge_01 } }
+			}
+			agot_pennytree_01 = {
+				set_variable = { name = special_building value = flag:agot_pennytree_01 }
+				if = { limit = { var:special_building = flag:agot_pennytree_01 } }
 			}
 			agot_banefort_01 = {
 				set_variable = { name = special_building value = flag:agot_banefort_01 }
@@ -166,6 +1306,46 @@ special_buildings_switch = {
 			agot_lions_dock_01 = {
 				set_variable = { name = special_building value = flag:agot_lions_dock_01 }
 				if = { limit = { var:special_building = flag:agot_lions_dock_01 } }
+			}
+			agot_crakehall_01 = {
+				set_variable = { name = special_building value = flag:agot_crakehall_01 }
+				if = { limit = { var:special_building = flag:agot_crakehall_01 } }
+			}
+			agot_midges_inn_01 = {
+				set_variable = { name = special_building value = flag:agot_midges_inn_01 }
+				if = { limit = { var:special_building = flag:agot_midges_inn_01 } }
+			}
+			agot_deep_den_01 = {
+				set_variable = { name = special_building value = flag:agot_deep_den_01 }
+				if = { limit = { var:special_building = flag:agot_deep_den_01 } }
+			}
+			agot_cornfield_01 = {
+				set_variable = { name = special_building value = flag:agot_cornfield_01 }
+				if = { limit = { var:special_building = flag:agot_cornfield_01 } }
+			}
+			agot_fair_isle_01 = {
+				set_variable = { name = special_building value = flag:agot_fair_isle_01 }
+				if = { limit = { var:special_building = flag:agot_fair_isle_01 } }
+			}
+			agot_feastfires_01 = {
+				set_variable = { name = special_building value = flag:agot_feastfires_01 }
+				if = { limit = { var:special_building = flag:agot_feastfires_01 } }
+			}
+			agot_golden_tooth_01 = {
+				set_variable = { name = special_building value = flag:agot_golden_tooth_01 }
+				if = { limit = { var:special_building = flag:agot_golden_tooth_01 } }
+			}
+			agot_ashemark_01 = {
+				set_variable = { name = special_building value = flag:agot_ashemark_01 }
+				if = { limit = { var:special_building = flag:agot_ashemark_01 } }
+			}
+			agot_silverhill_01 = {
+				set_variable = { name = special_building value = flag:agot_silverhill_01 }
+				if = { limit = { var:special_building = flag:agot_silverhill_01 } }
+			}
+			agot_the_bower_01 = {
+				set_variable = { name = special_building value = flag:agot_the_bower_01 }
+				if = { limit = { var:special_building = flag:agot_the_bower_01 } }
 			}
 			agot_griffins_roost_01 = {
 				set_variable = { name = special_building value = flag:agot_griffins_roost_01 }
@@ -210,6 +1390,42 @@ special_buildings_switch = {
 			agot_summerhall_ruins_02 = {
 				set_variable = { name = special_building value = flag:agot_summerhall_ruins_02 }
 				if = { limit = { var:special_building = flag:agot_summerhall_ruins_02 } }
+			}
+			agot_paintwood_01 = {
+				set_variable = { name = special_building value = flag:agot_paintwood_01 }
+				if = { limit = { var:special_building = flag:agot_paintwood_01 } }
+			}
+			agot_bronzegate_01 = {
+				set_variable = { name = special_building value = flag:agot_bronzegate_01 }
+				if = { limit = { var:special_building = flag:agot_bronzegate_01 } }
+			}
+			agot_weeping_tower_01 = {
+				set_variable = { name = special_building value = flag:agot_weeping_tower_01 }
+				if = { limit = { var:special_building = flag:agot_weeping_tower_01 } }
+			}
+			agot_weeping_tower_02 = {
+				set_variable = { name = special_building value = flag:agot_weeping_tower_02 }
+				if = { limit = { var:special_building = flag:agot_weeping_tower_02 } }
+			}
+			agot_kingswood_brotherhood_01 = {
+				set_variable = { name = special_building value = flag:agot_kingswood_brotherhood_01 }
+				if = { limit = { var:special_building = flag:agot_kingswood_brotherhood_01 } }
+			}
+			agot_ruins_kingswood_brotherhood_01 = {
+				set_variable = { name = special_building value = flag:agot_ruins_kingswood_brotherhood_01 }
+				if = { limit = { var:special_building = flag:agot_ruins_kingswood_brotherhood_01 } }
+			}
+			agot_ruins_kingswood_brotherhood_02 = {
+				set_variable = { name = special_building value = flag:agot_ruins_kingswood_brotherhood_02 }
+				if = { limit = { var:special_building = flag:agot_ruins_kingswood_brotherhood_02 } }
+			}
+			agot_haywater_docks_01 = {
+				set_variable = { name = special_building value = flag:agot_haywater_docks_01 }
+				if = { limit = { var:special_building = flag:agot_haywater_docks_01 } }
+			}
+			agot_broken_shield_inn_01 = {
+				set_variable = { name = special_building value = flag:agot_broken_shield_inn_01 }
+				if = { limit = { var:special_building = flag:agot_broken_shield_inn_01 } }
 			}
 			agot_barrow_keep_01 = {
 				set_variable = { name = special_building value = flag:agot_barrow_keep_01 }
@@ -259,6 +1475,114 @@ special_buildings_switch = {
 				set_variable = { name = special_building value = flag:agot_greywater_watch_01 }
 				if = { limit = { var:special_building = flag:agot_greywater_watch_01 } }
 			}
+			agot_rills_stables_01 = {
+				set_variable = { name = special_building value = flag:agot_rills_stables_01 }
+				if = { limit = { var:special_building = flag:agot_rills_stables_01 } }
+			}
+			agot_widows_watch_01 = {
+				set_variable = { name = special_building value = flag:agot_widows_watch_01 }
+				if = { limit = { var:special_building = flag:agot_widows_watch_01 } }
+			}
+			agot_widows_watch_02 = {
+				set_variable = { name = special_building value = flag:agot_widows_watch_02 }
+				if = { limit = { var:special_building = flag:agot_widows_watch_02 } }
+			}
+			agot_widows_watch_03 = {
+				set_variable = { name = special_building value = flag:agot_widows_watch_03 }
+				if = { limit = { var:special_building = flag:agot_widows_watch_03 } }
+			}
+			agot_flints_cliffs_01 = {
+				set_variable = { name = special_building value = flag:agot_flints_cliffs_01 }
+				if = { limit = { var:special_building = flag:agot_flints_cliffs_01 } }
+			}
+			agot_grey_cliffs_01 = {
+				set_variable = { name = special_building value = flag:agot_grey_cliffs_01 }
+				if = { limit = { var:special_building = flag:agot_grey_cliffs_01 } }
+			}
+			agot_unicorn_glen_01 = {
+				set_variable = { name = special_building value = flag:agot_unicorn_glen_01 }
+				if = { limit = { var:special_building = flag:agot_unicorn_glen_01 } }
+			}
+			agot_rodriks_gift_01 = {
+				set_variable = { name = special_building value = flag:agot_rodriks_gift_01 }
+				if = { limit = { var:special_building = flag:agot_rodriks_gift_01 } }
+			}
+			agot_ravos_base_01 = {
+				set_variable = { name = special_building value = flag:agot_ravos_base_01 }
+				if = { limit = { var:special_building = flag:agot_ravos_base_01 } }
+			}
+			agot_last_hearth_01 = {
+				set_variable = { name = special_building value = flag:agot_last_hearth_01 }
+				if = { limit = { var:special_building = flag:agot_last_hearth_01 } }
+			}
+			agot_ironrath_01 = {
+				set_variable = { name = special_building value = flag:agot_ironrath_01 }
+				if = { limit = { var:special_building = flag:agot_ironrath_01 } }
+			}
+			agot_highpoint_01 = {
+				set_variable = { name = special_building value = flag:agot_highpoint_01 }
+				if = { limit = { var:special_building = flag:agot_highpoint_01 } }
+			}
+			agot_blackpool_01 = {
+				set_variable = { name = special_building value = flag:agot_blackpool_01 }
+				if = { limit = { var:special_building = flag:agot_blackpool_01 } }
+			}
+			agot_torrhens_square_01 = {
+				set_variable = { name = special_building value = flag:agot_torrhens_square_01 }
+				if = { limit = { var:special_building = flag:agot_torrhens_square_01 } }
+			}
+			agot_deepwood_motte_01 = {
+				set_variable = { name = special_building value = flag:agot_deepwood_motte_01 }
+				if = { limit = { var:special_building = flag:agot_deepwood_motte_01 } }
+			}
+			agot_hornwood_01 = {
+				set_variable = { name = special_building value = flag:agot_hornwood_01 }
+				if = { limit = { var:special_building = flag:agot_hornwood_01 } }
+			}
+			agot_ramsgate_01 = {
+				set_variable = { name = special_building value = flag:agot_ramsgate_01 }
+				if = { limit = { var:special_building = flag:agot_ramsgate_01 } }
+			}
+			agot_oldcastle_01 = {
+				set_variable = { name = special_building value = flag:agot_oldcastle_01 }
+				if = { limit = { var:special_building = flag:agot_oldcastle_01 } }
+			}
+			agot_dead_goose_tree_01 = {
+				set_variable = { name = special_building value = flag:agot_dead_goose_tree_01 }
+				if = { limit = { var:special_building = flag:agot_dead_goose_tree_01 } }
+			}
+			agot_ruin_agot_dead_goose_tree_01 = {
+				set_variable = { name = special_building value = flag:agot_ruin_agot_dead_goose_tree_01 }
+				if = { limit = { var:special_building = flag:agot_ruin_agot_dead_goose_tree_01 } }
+			}
+			agot_ruin_agot_dead_goose_tree_02 = {
+				set_variable = { name = special_building value = flag:agot_ruin_agot_dead_goose_tree_02 }
+				if = { limit = { var:special_building = flag:agot_ruin_agot_dead_goose_tree_02 } }
+			}
+			agot_ruin_agot_dead_goose_tree_03 = {
+				set_variable = { name = special_building value = flag:agot_ruin_agot_dead_goose_tree_03 }
+				if = { limit = { var:special_building = flag:agot_ruin_agot_dead_goose_tree_03 } }
+			}
+			agot_burned_port_01 = {
+				set_variable = { name = special_building value = flag:agot_burned_port_01 }
+				if = { limit = { var:special_building = flag:agot_burned_port_01 } }
+			}
+			agot_burned_port_02 = {
+				set_variable = { name = special_building value = flag:agot_burned_port_02 }
+				if = { limit = { var:special_building = flag:agot_burned_port_02 } }
+			}
+			agot_port_of_oldtown_01 = {
+				set_variable = { name = special_building value = flag:agot_port_of_oldtown_01 }
+				if = { limit = { var:special_building = flag:agot_port_of_oldtown_01 } }
+			}
+			agot_chequered_square_01 = {
+				set_variable = { name = special_building value = flag:agot_chequered_square_01 }
+				if = { limit = { var:special_building = flag:agot_chequered_square_01 } }
+			}
+			agot_seven_shrines_01 = {
+				set_variable = { name = special_building value = flag:agot_seven_shrines_01 }
+				if = { limit = { var:special_building = flag:agot_seven_shrines_01 } }
+			}
 			agot_goldengrove_01 = {
 				set_variable = { name = special_building value = flag:agot_goldengrove_01 }
 				if = { limit = { var:special_building = flag:agot_goldengrove_01 } }
@@ -271,21 +1595,117 @@ special_buildings_switch = {
 				set_variable = { name = special_building value = flag:agot_bitterbridge_02 }
 				if = { limit = { var:special_building = flag:agot_bitterbridge_02 } }
 			}
+			agot_bitterbridge_original_01 = {
+				set_variable = { name = special_building value = flag:agot_bitterbridge_original_01 }
+				if = { limit = { var:special_building = flag:agot_bitterbridge_original_01 } }
+			}
 			agot_red_lake_01 = {
 				set_variable = { name = special_building value = flag:agot_red_lake_01 }
 				if = { limit = { var:special_building = flag:agot_red_lake_01 } }
+			}
+			agot_red_lake_02 = {
+				set_variable = { name = special_building value = flag:agot_red_lake_02 }
+				if = { limit = { var:special_building = flag:agot_red_lake_02 } }
 			}
 			agot_tumbleton_01 = {
 				set_variable = { name = special_building value = flag:agot_tumbleton_01 }
 				if = { limit = { var:special_building = flag:agot_tumbleton_01 } }
 			}
+			agot_cider_hall_01 = {
+				set_variable = { name = special_building value = flag:agot_cider_hall_01 }
+				if = { limit = { var:special_building = flag:agot_cider_hall_01 } }
+			}
+			agot_starpike_01 = {
+				set_variable = { name = special_building value = flag:agot_starpike_01 }
+				if = { limit = { var:special_building = flag:agot_starpike_01 } }
+			}
+			agot_redwyne_port_01 = {
+				set_variable = { name = special_building value = flag:agot_redwyne_port_01 }
+				if = { limit = { var:special_building = flag:agot_redwyne_port_01 } }
+			}
+			agot_witchs_wood_01 = {
+				set_variable = { name = special_building value = flag:agot_witchs_wood_01 }
+				if = { limit = { var:special_building = flag:agot_witchs_wood_01 } }
+			}
+			agot_ashford_tourney_grounds_01 = {
+				set_variable = { name = special_building value = flag:agot_ashford_tourney_grounds_01 }
+				if = { limit = { var:special_building = flag:agot_ashford_tourney_grounds_01 } }
+			}
+			agot_brightwater_moat_01 = {
+				set_variable = { name = special_building value = flag:agot_brightwater_moat_01 }
+				if = { limit = { var:special_building = flag:agot_brightwater_moat_01 } }
+			}
+			agot_mermaids_palace_01 = {
+				set_variable = { name = special_building value = flag:agot_mermaids_palace_01 }
+				if = { limit = { var:special_building = flag:agot_mermaids_palace_01 } }
+			}
+			agot_merryweather_vaults_01 = {
+				set_variable = { name = special_building value = flag:agot_merryweather_vaults_01 }
+				if = { limit = { var:special_building = flag:agot_merryweather_vaults_01 } }
+			}
+			agot_grassfield_florestries_01 = {
+				set_variable = { name = special_building value = flag:agot_grassfield_florestries_01 }
+				if = { limit = { var:special_building = flag:agot_grassfield_florestries_01 } }
+			}
+			agot_honeyholt_apiaries_01 = {
+				set_variable = { name = special_building value = flag:agot_honeyholt_apiaries_01 }
+				if = { limit = { var:special_building = flag:agot_honeyholt_apiaries_01 } }
+			}
+			agot_sept_at_holyhall_01 = {
+				set_variable = { name = special_building value = flag:agot_sept_at_holyhall_01 }
+				if = { limit = { var:special_building = flag:agot_sept_at_holyhall_01 } }
+			}
+			agot_oakenshield_bastion_01 = {
+				set_variable = { name = special_building value = flag:agot_oakenshield_bastion_01 }
+				if = { limit = { var:special_building = flag:agot_oakenshield_bastion_01 } }
+			}
+			agot_old_oak_01 = {
+				set_variable = { name = special_building value = flag:agot_old_oak_01 }
+				if = { limit = { var:special_building = flag:agot_old_oak_01 } }
+			}
+			agot_the_ring_01 = {
+				set_variable = { name = special_building value = flag:agot_the_ring_01 }
+				if = { limit = { var:special_building = flag:agot_the_ring_01 } }
+			}
+			agot_dunnsbridge_01 = {
+				set_variable = { name = special_building value = flag:agot_dunnsbridge_01 }
+				if = { limit = { var:special_building = flag:agot_dunnsbridge_01 } }
+			}
+			agot_cuy_01 = {
+				set_variable = { name = special_building value = flag:agot_cuy_01 }
+				if = { limit = { var:special_building = flag:agot_cuy_01 } }
+			}
+			agot_three_towers_01 = {
+				set_variable = { name = special_building value = flag:agot_three_towers_01 }
+				if = { limit = { var:special_building = flag:agot_three_towers_01 } }
+			}
+			agot_blackcrown_01 = {
+				set_variable = { name = special_building value = flag:agot_blackcrown_01 }
+				if = { limit = { var:special_building = flag:agot_blackcrown_01 } }
+			}
+			agot_dunstonbury_01 = {
+				set_variable = { name = special_building value = flag:agot_dunstonbury_01 }
+				if = { limit = { var:special_building = flag:agot_dunstonbury_01 } }
+			}
 			agot_grafton_keep_01 = {
 				set_variable = { name = special_building value = flag:agot_grafton_keep_01 }
 				if = { limit = { var:special_building = flag:agot_grafton_keep_01 } }
 			}
-			agot_gulltown_01 = {
-				set_variable = { name = special_building value = flag:agot_gulltown_01 }
-				if = { limit = { var:special_building = flag:agot_gulltown_01 } }
+			agot_gull_harbor_01 = {
+				set_variable = { name = special_building value = flag:agot_gull_harbor_01 }
+				if = { limit = { var:special_building = flag:agot_gull_harbor_01 } }
+			}
+			agot_maris_motherhouse_01 = {
+				set_variable = { name = special_building value = flag:agot_maris_motherhouse_01 }
+				if = { limit = { var:special_building = flag:agot_maris_motherhouse_01 } }
+			}
+			agot_gold_feather_house_01 = {
+				set_variable = { name = special_building value = flag:agot_gold_feather_house_01 }
+				if = { limit = { var:special_building = flag:agot_gold_feather_house_01 } }
+			}
+			agot_osgood_square_01 = {
+				set_variable = { name = special_building value = flag:agot_osgood_square_01 }
+				if = { limit = { var:special_building = flag:agot_osgood_square_01 } }
 			}
 			agot_runestone_01 = {
 				set_variable = { name = special_building value = flag:agot_runestone_01 }
@@ -303,324 +1723,267 @@ special_buildings_switch = {
 				set_variable = { name = special_building value = flag:agot_sisterton_01 }
 				if = { limit = { var:special_building = flag:agot_sisterton_01 } }
 			}
+			agot_redfort_01 = {
+				set_variable = { name = special_building value = flag:agot_redfort_01 }
+				if = { limit = { var:special_building = flag:agot_redfort_01 } }
+			}
+			agot_waxley_candlery_01 = {
+				set_variable = { name = special_building value = flag:agot_waxley_candlery_01 }
+				if = { limit = { var:special_building = flag:agot_waxley_candlery_01 } }
+			}
+			agot_ironoaks_01 = {
+				set_variable = { name = special_building value = flag:agot_ironoaks_01 }
+				if = { limit = { var:special_building = flag:agot_ironoaks_01 } }
+			}
+			agot_strongsong_01 = {
+				set_variable = { name = special_building value = flag:agot_strongsong_01 }
+				if = { limit = { var:special_building = flag:agot_strongsong_01 } }
+			}
+			agot_ruthermont_01 = {
+				set_variable = { name = special_building value = flag:agot_ruthermont_01 }
+				if = { limit = { var:special_building = flag:agot_ruthermont_01 } }
+			}
+			agot_upcliffs_haven_01 = {
+				set_variable = { name = special_building value = flag:agot_upcliffs_haven_01 }
+				if = { limit = { var:special_building = flag:agot_upcliffs_haven_01 } }
+			}
+			agot_upcliffs_haven_02 = {
+				set_variable = { name = special_building value = flag:agot_upcliffs_haven_02 }
+				if = { limit = { var:special_building = flag:agot_upcliffs_haven_02 } }
+			}
+			agot_sunrise_keep_01 = {
+				set_variable = { name = special_building value = flag:agot_sunrise_keep_01 }
+				if = { limit = { var:special_building = flag:agot_sunrise_keep_01 } }
+			}
+			agot_olafs_tomato_farm_01 = {
+				set_variable = { name = special_building value = flag:agot_olafs_tomato_farm_01 }
+				if = { limit = { var:special_building = flag:agot_olafs_tomato_farm_01 } }
+			}
+			agot_ten_towers_01 = {
+				set_variable = { name = special_building value = flag:agot_ten_towers_01 }
+				if = { limit = { var:special_building = flag:agot_ten_towers_01 } }
+			}
 			agot_hoare_castle_01 = {
 				set_variable = { name = special_building value = flag:agot_hoare_castle_01 }
 				if = { limit = { var:special_building = flag:agot_hoare_castle_01 } }
+			}
+			agot_hoare_castle_02 = {
+				set_variable = { name = special_building value = flag:agot_hoare_castle_02 }
+				if = { limit = { var:special_building = flag:agot_hoare_castle_02 } }
 			}
 			agot_lonely_light_01 = {
 				set_variable = { name = special_building value = flag:agot_lonely_light_01 }
 				if = { limit = { var:special_building = flag:agot_lonely_light_01 } }
 			}
+			agot_hammerhorn_01 = {
+				set_variable = { name = special_building value = flag:agot_hammerhorn_01 }
+				if = { limit = { var:special_building = flag:agot_hammerhorn_01 } }
+			}
+			agot_lordsport_01 = {
+				set_variable = { name = special_building value = flag:agot_lordsport_01 }
+				if = { limit = { var:special_building = flag:agot_lordsport_01 } }
+			}
+			agot_grey_garden_01 = {
+				set_variable = { name = special_building value = flag:agot_grey_garden_01 }
+				if = { limit = { var:special_building = flag:agot_grey_garden_01 } }
+			}
+			agot_volmark_01 = {
+				set_variable = { name = special_building value = flag:agot_volmark_01 }
+				if = { limit = { var:special_building = flag:agot_volmark_01 } }
+			}
+			agot_flea_bottom_01 = {
+				set_variable = { name = special_building value = flag:agot_flea_bottom_01 }
+				if = { limit = { var:special_building = flag:agot_flea_bottom_01 } }
+			}
+			agot_spicetown_generic_01 = {
+				set_variable = { name = special_building value = flag:agot_spicetown_generic_01 }
+				if = { limit = { var:special_building = flag:agot_spicetown_generic_01 } }
+			}
 			agot_spicetown_01 = {
 				set_variable = { name = special_building value = flag:agot_spicetown_01 }
 				if = { limit = { var:special_building = flag:agot_spicetown_01 } }
 			}
-			agot_spicetown_02 = {
-				set_variable = { name = special_building value = flag:agot_spicetown_02 }
-				if = { limit = { var:special_building = flag:agot_spicetown_02 } }
+			agot_ruins_spicetown_01 = {
+				set_variable = { name = special_building value = flag:agot_ruins_spicetown_01 }
+				if = { limit = { var:special_building = flag:agot_ruins_spicetown_01 } }
 			}
-			agot_spicetown_03 = {
-				set_variable = { name = special_building value = flag:agot_spicetown_03 }
-				if = { limit = { var:special_building = flag:agot_spicetown_03 } }
+			agot_ruins_spicetown_02 = {
+				set_variable = { name = special_building value = flag:agot_ruins_spicetown_02 }
+				if = { limit = { var:special_building = flag:agot_ruins_spicetown_02 } }
+			}
+			agot_claw_isle_01 = {
+				set_variable = { name = special_building value = flag:agot_claw_isle_01 }
+				if = { limit = { var:special_building = flag:agot_claw_isle_01 } }
 			}
 			agot_whispers_01 = {
 				set_variable = { name = special_building value = flag:agot_whispers_01 }
 				if = { limit = { var:special_building = flag:agot_whispers_01 } }
 			}
-			agot_hardhome_01 = {
-				set_variable = { name = special_building value = flag:agot_hardhome_01 }
-				if = { limit = { var:special_building = flag:agot_hardhome_01 } }
+			agot_whispers_02 = {
+				set_variable = { name = special_building value = flag:agot_whispers_02 }
+				if = { limit = { var:special_building = flag:agot_whispers_02 } }
 			}
-			agot_hardhome_02 = {
-				set_variable = { name = special_building value = flag:agot_hardhome_02 }
-				if = { limit = { var:special_building = flag:agot_hardhome_02 } }
+			agot_stonedance_01 = {
+				set_variable = { name = special_building value = flag:agot_stonedance_01 }
+				if = { limit = { var:special_building = flag:agot_stonedance_01 } }
 			}
-			agot_hardhome_03 = {
-				set_variable = { name = special_building value = flag:agot_hardhome_03 }
-				if = { limit = { var:special_building = flag:agot_hardhome_03 } }
+			agot_duskendale_01 = {
+				set_variable = { name = special_building value = flag:agot_duskendale_01 }
+				if = { limit = { var:special_building = flag:agot_duskendale_01 } }
+			}
+			agot_hightide_01 = {
+				set_variable = { name = special_building value = flag:agot_hightide_01 }
+				if = { limit = { var:special_building = flag:agot_hightide_01 } }
+			}
+			agot_ruins_hightide_01 = {
+				set_variable = { name = special_building value = flag:agot_ruins_hightide_01 }
+				if = { limit = { var:special_building = flag:agot_ruins_hightide_01 } }
+			}
+			agot_ruins_hightide_02 = {
+				set_variable = { name = special_building value = flag:agot_ruins_hightide_02 }
+				if = { limit = { var:special_building = flag:agot_ruins_hightide_02 } }
+			}
+			agot_driftmark_01 = {
+				set_variable = { name = special_building value = flag:agot_driftmark_01 }
+				if = { limit = { var:special_building = flag:agot_driftmark_01 } }
+			}
+			agot_rooks_rest_01 = {
+				set_variable = { name = special_building value = flag:agot_rooks_rest_01 }
+				if = { limit = { var:special_building = flag:agot_rooks_rest_01 } }
+			}
+			agot_sharp_point_beacon_01 = {
+				set_variable = { name = special_building value = flag:agot_sharp_point_beacon_01 }
+				if = { limit = { var:special_building = flag:agot_sharp_point_beacon_01 } }
+			}
+			agot_old_stone_bridge_01 = {
+				set_variable = { name = special_building value = flag:agot_old_stone_bridge_01 }
+				if = { limit = { var:special_building = flag:agot_old_stone_bridge_01 } }
 			}
 
-			### special
+			### 00_legendary_buildings.txt
+			legendary_shrine = {
+				set_variable = { name = special_building value = flag:legendary_shrine }
+				if = { limit = { var:special_building = flag:legendary_shrine } }
+			}
+			legendary_palace = {
+				set_variable = { name = special_building value = flag:legendary_palace }
+				if = { limit = { var:special_building = flag:legendary_palace } }
+			}
+			legendary_statue = {
+				set_variable = { name = special_building value = flag:legendary_statue }
+				if = { limit = { var:special_building = flag:legendary_statue } }
+			}
+			legendary_watchtower = {
+				set_variable = { name = special_building value = flag:legendary_watchtower }
+				if = { limit = { var:special_building = flag:legendary_watchtower } }
+			}
+			legendary_hunting_lodge = {
+				set_variable = { name = special_building value = flag:legendary_hunting_lodge }
+				if = { limit = { var:special_building = flag:legendary_hunting_lodge } }
+			}
 
-			the_red_keep_01 = {
-				set_variable = { name = special_building value = flag:the_red_keep_01 }
-				if = { limit = { var:special_building = flag:the_red_keep_01 } }
-			}
-			the_red_keep_02 = {
-				set_variable = { name = special_building value = flag:the_red_keep_02 }
-				if = { limit = { var:special_building = flag:the_red_keep_02 } }
-			}
-			the_red_keep_03 = {
-				set_variable = { name = special_building value = flag:the_red_keep_03 }
-				if = { limit = { var:special_building = flag:the_red_keep_03 } }
-			}
-			holy_site_great_sept_01 = {
-				set_variable = { name = special_building value = flag:holy_site_great_sept_01 }
-				if = { limit = { var:special_building = flag:holy_site_great_sept_01 } }
-			}
-			dragonpit_01 = {
-				set_variable = { name = special_building value = flag:dragonpit_01 }
-				if = { limit = { var:special_building = flag:dragonpit_01 } }
-			}
-			dragonpit_02 = {
-				set_variable = { name = special_building value = flag:dragonpit_02 }
-				if = { limit = { var:special_building = flag:dragonpit_02 } }
-			}
-			dragonpit_ruins_01 = {
-				set_variable = { name = special_building value = flag:dragonpit_ruins_01 }
-				if = { limit = { var:special_building = flag:dragonpit_ruins_01 } }
-			}
-			dragonpit_ruins_02 = {
-				set_variable = { name = special_building value = flag:dragonpit_ruins_02 }
-				if = { limit = { var:special_building = flag:dragonpit_ruins_02 } }
-			}
-			dragonpit_ruins_03 = {
-				set_variable = { name = special_building value = flag:dragonpit_ruins_03 }
-				if = { limit = { var:special_building = flag:dragonpit_ruins_03 } }
-			}
-			winterfell_01 = {
-				set_variable = { name = special_building value = flag:winterfell_01 }
-				if = { limit = { var:special_building = flag:winterfell_01 } }
-			}
-			winterfell_02 = {
-				set_variable = { name = special_building value = flag:winterfell_02 }
-				if = { limit = { var:special_building = flag:winterfell_02 } }
-			}
-			winterfell_03 = {
-				set_variable = { name = special_building value = flag:winterfell_03 }
-				if = { limit = { var:special_building = flag:winterfell_03 } }
-			}
-			the_eyrie_01 = {
-				set_variable = { name = special_building value = flag:the_eyrie_01 }
-				if = { limit = { var:special_building = flag:the_eyrie_01 } }
-			}
-			casterly_rock_01 = {
-				set_variable = { name = special_building value = flag:casterly_rock_01 }
-				if = { limit = { var:special_building = flag:casterly_rock_01 } }
-			}
-			highgarden_01 = {
-				set_variable = { name = special_building value = flag:highgarden_01 }
-				if = { limit = { var:special_building = flag:highgarden_01 } }
-			}
-			pyke_01 = {
-				set_variable = { name = special_building value = flag:pyke_01 }
-				if = { limit = { var:special_building = flag:pyke_01 } }
-			}
-			sunspear_01 = {
-				set_variable = { name = special_building value = flag:sunspear_01 }
-				if = { limit = { var:special_building = flag:sunspear_01 } }
-			}
-			storms_end_01 = {
-				set_variable = { name = special_building value = flag:storms_end_01 }
-				if = { limit = { var:special_building = flag:storms_end_01 } }
-			}
-			riverrun_01 = {
-				set_variable = { name = special_building value = flag:riverrun_01 }
-				if = { limit = { var:special_building = flag:riverrun_01 } }
-			}
-			moat_cailin_01 = {
-				set_variable = { name = special_building value = flag:moat_cailin_01 }
-				if = { limit = { var:special_building = flag:moat_cailin_01 } }
-			}
-			moat_cailin_02 = {
-				set_variable = { name = special_building value = flag:moat_cailin_02 }
-				if = { limit = { var:special_building = flag:moat_cailin_02 } }
-			}
-			the_bloody_gate_01 = {
-				set_variable = { name = special_building value = flag:the_bloody_gate_01 }
-				if = { limit = { var:special_building = flag:the_bloody_gate_01 } }
-			}
-			dragonstone_01 = {
-				set_variable = { name = special_building value = flag:dragonstone_01 }
-				if = { limit = { var:special_building = flag:dragonstone_01 } }
-			}
-			the_hightower_01 = {
-				set_variable = { name = special_building value = flag:the_hightower_01 }
-				if = { limit = { var:special_building = flag:the_hightower_01 } }
-			}
-			holy_site_starry_sept_01 = {
-				set_variable = { name = special_building value = flag:holy_site_starry_sept_01 }
-				if = { limit = { var:special_building = flag:holy_site_starry_sept_01 } }
-			}
-			the_citadel_01 = {
-				set_variable = { name = special_building value = flag:the_citadel_01 }
-				if = { limit = { var:special_building = flag:the_citadel_01 } }
-			}
-			the_citadel_02 = {
-				set_variable = { name = special_building value = flag:the_citadel_02 }
-				if = { limit = { var:special_building = flag:the_citadel_02 } }
-			}
-			holy_site_naggas_hill_01 = {
-				set_variable = { name = special_building value = flag:holy_site_naggas_hill_01 }
-				if = { limit = { var:special_building = flag:holy_site_naggas_hill_01 } }
-			}
-			the_twins_01 = {
-				set_variable = { name = special_building value = flag:the_twins_01 }
-				if = { limit = { var:special_building = flag:the_twins_01 } }
-			}
-			harrenhal_01 = {
-				set_variable = { name = special_building value = flag:harrenhal_01 }
-				if = { limit = { var:special_building = flag:harrenhal_01 } }
-			}
-			harrenhal_02 = {
-				set_variable = { name = special_building value = flag:harrenhal_02 }
-				if = { limit = { var:special_building = flag:harrenhal_02 } }
-			}
-			harrenhal_03 = {
-				set_variable = { name = special_building value = flag:harrenhal_03 }
-				if = { limit = { var:special_building = flag:harrenhal_03 } }
-			}
-			harrenhal_04 = {
-				set_variable = { name = special_building value = flag:harrenhal_04 }
-				if = { limit = { var:special_building = flag:harrenhal_04 } }
-			}
-			harrenhal_05 = {
-				set_variable = { name = special_building value = flag:harrenhal_05 }
-				if = { limit = { var:special_building = flag:harrenhal_05 } }
-			}
-			harrenhal_06 = {
-				set_variable = { name = special_building value = flag:harrenhal_06 }
-				if = { limit = { var:special_building = flag:harrenhal_06 } }
-			}
-			harrenhal_07 = {
-				set_variable = { name = special_building value = flag:harrenhal_07 }
-				if = { limit = { var:special_building = flag:harrenhal_07 } }
-			}
-			ironwood_01 = {
-				set_variable = { name = special_building value = flag:ironwood_01 }
-				if = { limit = { var:special_building = flag:ironwood_01 } }
-			}
-			depleted_ironwood_01 = {
-				set_variable = { name = special_building value = flag:depleted_ironwood_01 }
-				if = { limit = { var:special_building = flag:depleted_ironwood_01 } }
-			}
-			mines_of_the_tooth_01 = {
-				set_variable = { name = special_building value = flag:mines_of_the_tooth_01 }
-				if = { limit = { var:special_building = flag:mines_of_the_tooth_01 } }
-			}
-			mines_of_the_tooth_02 = {
-				set_variable = { name = special_building value = flag:mines_of_the_tooth_02 }
-				if = { limit = { var:special_building = flag:mines_of_the_tooth_02 } }
-			}
-			mines_of_the_tooth_03 = {
-				set_variable = { name = special_building value = flag:mines_of_the_tooth_03 }
-				if = { limit = { var:special_building = flag:mines_of_the_tooth_03 } }
-			}
-			mines_of_the_tooth_04 = {
-				set_variable = { name = special_building value = flag:mines_of_the_tooth_04 }
-				if = { limit = { var:special_building = flag:mines_of_the_tooth_04 } }
-			}
-			pendric_hills_mines_01 = {
-				set_variable = { name = special_building value = flag:pendric_hills_mines_01 }
-				if = { limit = { var:special_building = flag:pendric_hills_mines_01 } }
-			}
-			pendric_hills_mines_02 = {
-				set_variable = { name = special_building value = flag:pendric_hills_mines_02 }
-				if = { limit = { var:special_building = flag:pendric_hills_mines_02 } }
-			}
-			pendric_hills_mines_03 = {
-				set_variable = { name = special_building value = flag:pendric_hills_mines_03 }
-				if = { limit = { var:special_building = flag:pendric_hills_mines_03 } }
-			}
-			pendric_hills_mines_04 = {
-				set_variable = { name = special_building value = flag:pendric_hills_mines_04 }
-				if = { limit = { var:special_building = flag:pendric_hills_mines_04 } }
-			}
-			nunns_deep_mines_01 = {
-				set_variable = { name = special_building value = flag:nunns_deep_mines_01 }
-				if = { limit = { var:special_building = flag:nunns_deep_mines_01 } }
-			}
-			nunns_deep_mines_02 = {
-				set_variable = { name = special_building value = flag:nunns_deep_mines_02 }
-				if = { limit = { var:special_building = flag:nunns_deep_mines_02 } }
-			}
-			nunns_deep_mines_03 = {
-				set_variable = { name = special_building value = flag:nunns_deep_mines_03 }
-				if = { limit = { var:special_building = flag:nunns_deep_mines_03 } }
-			}
-			nunns_deep_mines_04 = {
-				set_variable = { name = special_building value = flag:nunns_deep_mines_04 }
-				if = { limit = { var:special_building = flag:nunns_deep_mines_04 } }
-			}
-			silverhill_mines_01 = {
-				set_variable = { name = special_building value = flag:silverhill_mines_01 }
-				if = { limit = { var:special_building = flag:silverhill_mines_01 } }
-			}
-			silverhill_mines_02 = {
-				set_variable = { name = special_building value = flag:silverhill_mines_02 }
-				if = { limit = { var:special_building = flag:silverhill_mines_02 } }
-			}
-			silverhill_mines_03 = {
-				set_variable = { name = special_building value = flag:silverhill_mines_03 }
-				if = { limit = { var:special_building = flag:silverhill_mines_03 } }
-			}
-			silverhill_mines_04 = {
-				set_variable = { name = special_building value = flag:silverhill_mines_04 }
-				if = { limit = { var:special_building = flag:silverhill_mines_04 } }
-			}
-			yronwood_mines_01 = {
-				set_variable = { name = special_building value = flag:yronwood_mines_01 }
-				if = { limit = { var:special_building = flag:yronwood_mines_01 } }
-			}
-			yronwood_mines_02 = {
-				set_variable = { name = special_building value = flag:yronwood_mines_02 }
-				if = { limit = { var:special_building = flag:yronwood_mines_02 } }
-			}
-			yronwood_mines_03 = {
-				set_variable = { name = special_building value = flag:yronwood_mines_03 }
-				if = { limit = { var:special_building = flag:yronwood_mines_03 } }
-			}
-			yronwood_mines_04 = {
-				set_variable = { name = special_building value = flag:yronwood_mines_04 }
-				if = { limit = { var:special_building = flag:yronwood_mines_04 } }
-			}
-			harlaw_mines_01 = {
-				set_variable = { name = special_building value = flag:harlaw_mines_01 }
-				if = { limit = { var:special_building = flag:harlaw_mines_01 } }
-			}
-			harlaw_mines_02 = {
-				set_variable = { name = special_building value = flag:harlaw_mines_02 }
-				if = { limit = { var:special_building = flag:harlaw_mines_02 } }
-			}
-			harlaw_mines_03 = {
-				set_variable = { name = special_building value = flag:harlaw_mines_03 }
-				if = { limit = { var:special_building = flag:harlaw_mines_03 } }
-			}
-			harlaw_mines_04 = {
-				set_variable = { name = special_building value = flag:harlaw_mines_04 }
-				if = { limit = { var:special_building = flag:harlaw_mines_04 } }
-			}
-			orkmont_mines_01 = {
-				set_variable = { name = special_building value = flag:orkmont_mines_01 }
-				if = { limit = { var:special_building = flag:orkmont_mines_01 } }
-			}
-			orkmont_mines_02 = {
-				set_variable = { name = special_building value = flag:orkmont_mines_02 }
-				if = { limit = { var:special_building = flag:orkmont_mines_02 } }
-			}
-			orkmont_mines_03 = {
-				set_variable = { name = special_building value = flag:orkmont_mines_03 }
-				if = { limit = { var:special_building = flag:orkmont_mines_03 } }
-			}
-			orkmont_mines_04 = {
-				set_variable = { name = special_building value = flag:orkmont_mines_04 }
-				if = { limit = { var:special_building = flag:orkmont_mines_04 } }
-			}
-			hardstone_hills_mines_01 = {
-				set_variable = { name = special_building value = flag:hardstone_hills_mines_01 }
-				if = { limit = { var:special_building = flag:hardstone_hills_mines_01 } }
-			}
-			hardstone_hills_mines_02 = {
-				set_variable = { name = special_building value = flag:hardstone_hills_mines_02 }
-				if = { limit = { var:special_building = flag:hardstone_hills_mines_02 } }
-			}
-			hardstone_hills_mines_03 = {
-				set_variable = { name = special_building value = flag:hardstone_hills_mines_03 }
-				if = { limit = { var:special_building = flag:hardstone_hills_mines_03 } }
-			}
-			hardstone_hills_mines_04 = {
-				set_variable = { name = special_building value = flag:hardstone_hills_mines_04 }
-				if = { limit = { var:special_building = flag:hardstone_hills_mines_04 } }
+			### 00_special_buildings.txt
+			holy_site_cathedral_01 = {
+				set_variable = { name = special_building value = flag:holy_site_cathedral_01 }
+				if = { limit = { var:special_building = flag:holy_site_cathedral_01 } }
+			}
+			holy_site_mosque_01 = {
+				set_variable = { name = special_building value = flag:holy_site_mosque_01 }
+				if = { limit = { var:special_building = flag:holy_site_mosque_01 } }
+			}
+			holy_site_fire_temple_01 = {
+				set_variable = { name = special_building value = flag:holy_site_fire_temple_01 }
+				if = { limit = { var:special_building = flag:holy_site_fire_temple_01 } }
+			}
+			holy_site_pagan_grand_temple_01 = {
+				set_variable = { name = special_building value = flag:holy_site_pagan_grand_temple_01 }
+				if = { limit = { var:special_building = flag:holy_site_pagan_grand_temple_01 } }
+			}
+			holy_site_indian_grand_temple_01 = {
+				set_variable = { name = special_building value = flag:holy_site_indian_grand_temple_01 }
+				if = { limit = { var:special_building = flag:holy_site_indian_grand_temple_01 } }
+			}
+			holy_site_buddhist_grand_temple_01 = {
+				set_variable = { name = special_building value = flag:holy_site_buddhist_grand_temple_01 }
+				if = { limit = { var:special_building = flag:holy_site_buddhist_grand_temple_01 } }
+			}
+			holy_site_japanese_temple_01 = {
+				set_variable = { name = special_building value = flag:holy_site_japanese_temple_01 }
+				if = { limit = { var:special_building = flag:holy_site_japanese_temple_01 } }
+			}
+			holy_site_chinese_temple_01 = {
+				set_variable = { name = special_building value = flag:holy_site_chinese_temple_01 }
+				if = { limit = { var:special_building = flag:holy_site_chinese_temple_01 } }
+			}
+			holy_site_se_asia_pagan_temple_01 = {
+				set_variable = { name = special_building value = flag:holy_site_se_asia_pagan_temple_01 }
+				if = { limit = { var:special_building = flag:holy_site_se_asia_pagan_temple_01 } }
+			}
+			holy_site_other_grand_temple_01 = {
+				set_variable = { name = special_building value = flag:holy_site_other_grand_temple_01 }
+				if = { limit = { var:special_building = flag:holy_site_other_grand_temple_01 } }
+			}
+			event_tower_of_silence_01 = {
+				set_variable = { name = special_building value = flag:event_tower_of_silence_01 }
+				if = { limit = { var:special_building = flag:event_tower_of_silence_01 } }
+			}
+			fairy_chimneys = {
+				set_variable = { name = special_building value = flag:fairy_chimneys }
+				if = { limit = { var:special_building = flag:fairy_chimneys } }
+			}
+			pleasure_dome = {
+				set_variable = { name = special_building value = flag:pleasure_dome }
+				if = { limit = { var:special_building = flag:pleasure_dome } }
+			}
+
+			### 00_special_mines.txt
+			generic_copper_mines_01 = {
+				set_variable = { name = special_building value = flag:generic_copper_mines_01 }
+				if = { limit = { var:special_building = flag:generic_copper_mines_01 } }
+			}
+			generic_copper_mines_02 = {
+				set_variable = { name = special_building value = flag:generic_copper_mines_02 }
+				if = { limit = { var:special_building = flag:generic_copper_mines_02 } }
+			}
+			generic_copper_mines_03 = {
+				set_variable = { name = special_building value = flag:generic_copper_mines_03 }
+				if = { limit = { var:special_building = flag:generic_copper_mines_03 } }
+			}
+			generic_copper_mines_04 = {
+				set_variable = { name = special_building value = flag:generic_copper_mines_04 }
+				if = { limit = { var:special_building = flag:generic_copper_mines_04 } }
+			}
+			generic_silver_mines_01 = {
+				set_variable = { name = special_building value = flag:generic_silver_mines_01 }
+				if = { limit = { var:special_building = flag:generic_silver_mines_01 } }
+			}
+			generic_silver_mines_02 = {
+				set_variable = { name = special_building value = flag:generic_silver_mines_02 }
+				if = { limit = { var:special_building = flag:generic_silver_mines_02 } }
+			}
+			generic_silver_mines_03 = {
+				set_variable = { name = special_building value = flag:generic_silver_mines_03 }
+				if = { limit = { var:special_building = flag:generic_silver_mines_03 } }
+			}
+			generic_silver_mines_04 = {
+				set_variable = { name = special_building value = flag:generic_silver_mines_04 }
+				if = { limit = { var:special_building = flag:generic_silver_mines_04 } }
+			}
+			generic_gold_mines_01 = {
+				set_variable = { name = special_building value = flag:generic_gold_mines_01 }
+				if = { limit = { var:special_building = flag:generic_gold_mines_01 } }
+			}
+			generic_gold_mines_02 = {
+				set_variable = { name = special_building value = flag:generic_gold_mines_02 }
+				if = { limit = { var:special_building = flag:generic_gold_mines_02 } }
+			}
+			generic_gold_mines_03 = {
+				set_variable = { name = special_building value = flag:generic_gold_mines_03 }
+				if = { limit = { var:special_building = flag:generic_gold_mines_03 } }
+			}
+			generic_gold_mines_04 = {
+				set_variable = { name = special_building value = flag:generic_gold_mines_04 }
+				if = { limit = { var:special_building = flag:generic_gold_mines_04 } }
 			}
 		}
 	}
@@ -628,18 +1991,20 @@ special_buildings_switch = {
 		limit = { NOT = { has_variable = duchy_building_ledger } }
 		if = {
 			limit = { has_building = agot_oldtown_walls_01 }
-			set_variable = { name = duchy_building_ledger	value = flag:agot_oldtown_walls_01 }
+			set_variable = { name = duchy_building_ledger value = flag:agot_oldtown_walls_01 }
 			if = { limit = { var:duchy_building_ledger = flag:agot_oldtown_walls_01 } }
 		}
 		if = {
 			limit = { has_building = agot_dragonmont_01 }
-			set_variable = { name = duchy_building_ledger	value = flag:agot_dragonmont_01 }
+			set_variable = { name = duchy_building_ledger value = flag:agot_dragonmont_01 }
 			if = { limit = { var:duchy_building_ledger = flag:agot_dragonmont_01 } }
 		}
 		if = {
 			limit = { has_building = seven_gates_01 }
-			set_variable = { name = duchy_building_ledger	value = flag:seven_gates_01 }
+			set_variable = { name = duchy_building_ledger value = flag:seven_gates_01 }
 			if = { limit = { var:duchy_building_ledger = flag:seven_gates_01 } }
 		}
 	}
 }
+
+# Generated by tools/gen_special_buildings.py from AGOT's common/buildings. Do not edit by hand.
