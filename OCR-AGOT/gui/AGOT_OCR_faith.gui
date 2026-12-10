@@ -22,6 +22,10 @@
     state = {
       name = _show
       using = Animation_FadeIn_Quick
+      # choose_patron_generic is only valid when the player's selected_faith variable matches their faith.
+      # AGOT's own faith window sets it through this effect; without it every patron stays disabled.
+      on_start = "[GetVariableSystem.Set('show_patron_select_confirm', 'false')]"
+      on_start = "[GetScriptedGui('faith_switch_effect').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('faith', GetPlayer.GetFaith.MakeScope).End)]"
       on_start = "[GetScriptedGui('get_patron_god_list').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('faith', GetPlayer.GetFaith.MakeScope).End)]"
     }
 
@@ -44,6 +48,8 @@
 
           button = {
             shortcut = close_window
+            # while the confirmation is open, Escape belongs to its cancel button
+            visible = "[Not(And(GetVariableSystem.HasValue('show_patron_select_confirm','true'), Not(EqualTo_string(GetPlayer.MakeScope.Var('patron_god').GetFlagName, GetVariableSystem.Get('selected_patron')))))]"
             onclick = "[GetVariableSystem.Clear('patron_window')]"
           }
 
@@ -71,12 +77,15 @@
       {
         patron_select_confirm = { }
 
+        # the list is hidden while the confirmation is open, so only the confirmation is read
         text_single = {
+          visible = "[Not(And(GetVariableSystem.HasValue('show_patron_select_confirm','true'), Not(EqualTo_string(GetPlayer.MakeScope.Var('patron_god').GetFlagName, GetVariableSystem.Get('selected_patron')))))]"
           layoutpolicy_horizontal = expanding
           raw_text = "[Localize('PATRON_SELECTION_TOOLTIP')]."
         }
 
         button_text = {
+          visible = "[Not(And(GetVariableSystem.HasValue('show_patron_select_confirm','true'), Not(EqualTo_string(GetPlayer.MakeScope.Var('patron_god').GetFlagName, GetVariableSystem.Get('selected_patron')))))]"
           layoutpolicy_horizontal = expanding
           blockoverride "pre" {
             spacing = 3
@@ -92,6 +101,7 @@
         }
 
         vbox = {
+          visible = "[Not(And(GetVariableSystem.HasValue('show_patron_select_confirm','true'), Not(EqualTo_string(GetPlayer.MakeScope.Var('patron_god').GetFlagName, GetVariableSystem.Get('selected_patron')))))]"
           layoutpolicy_horizontal = expanding
 
           ## Faith of the Seven
@@ -154,75 +164,78 @@
   }
 
   type patron_select_confirm = vbox {
-		name = "patron_select_confirm"
+    name = "patron_select_confirm"
+    layoutpolicy_horizontal = expanding
 
-		visible = "[And(GetVariableSystem.HasValue('show_patron_select_confirm','true'), Not(EqualTo_string(GetPlayer.MakeScope.Var('patron_god').GetFlagName,GetVariableSystem.Get('selected_patron'))))]"
+    visible = "[And(GetVariableSystem.HasValue('show_patron_select_confirm','true'), Not(EqualTo_string(GetPlayer.MakeScope.Var('patron_god').GetFlagName, GetVariableSystem.Get('selected_patron'))))]"
 
-		datacontext = "[GetVariableSystem]"
-		datacontext = "[GetScriptedGui('choose_patron_generic')]"
+    datacontext = "[GetVariableSystem]"
+    datacontext = "[GetScriptedGui('choose_patron_generic')]"
 
-		using = Window_Background
-		using = Window_Decoration_Spike
+    state = {
+      name = _show
+      using = Animation_FadeIn_Quick
+      using = Sound_WindowShow_Standard
+    }
+    state = {
+      name = _hide
+      using = Animation_FadeOut_Quick
+      using = Sound_WindowHide_Standard
+    }
 
-		# if need to be a modal can be enable by uncommenting the line below
-		#modal = yes
-		#modality = all
-
-		state = {
-			name = _show
-			using = Animation_FadeIn_Quick
-			using = Sound_WindowShow_Standard
-		}
-		state = {
-			name = _hide
-			using = Animation_FadeOut_Quick
-			using = Sound_WindowHide_Standard
-		}
-
-		vbox = {
+    # "Make the Father your patron aspect?"
+    text_single = {
       layoutpolicy_horizontal = expanding
+      raw_text = "[Concatenate(Concatenate(Localize('select_patron_confirm_text_1'), Localize(Concatenate('patron_god_', GetVariableSystem.Get('selected_patron')))), Localize('select_patron_confirm_text_2'))]"
+    }
 
-      text_single = {
-        layoutpolicy_horizontal = expanding
-        text = "[Localize(Concatenate('patron_god_', GetVariableSystem.Get('selected_patron')))]"
+    # Confirm. button_primary_text carries the Enter hotkey and reads it out.
+    button_primary_text = {
+      name = "patron_confirm_button"
+      layoutpolicy_horizontal = expanding
+      enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+      blockoverride "disabled" {
+        visible = "[Not(ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ))]"
       }
-
-      button_primary_text = {
-        layoutpolicy_horizontal = expanding
-        blockoverride "text" {
-          text = "patron_select_confirm"
-        }
-        onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('patron_name', MakeScopeFlag(GetVariableSystem.Get('selected_patron'))).End )]"
-        onclick = "[GetVariableSystem.Set('show_patron_select_confirm', 'false')]"
-      }
-
-      button_text = {
-        shortcut = close_window
-        layoutpolicy_horizontal = expanding
-        onclick = "[GetVariableSystem.Set('show_patron_select_confirm', 'false')]"
-        blockoverride "text" {
-          raw_text = "Cancel selection, Escape."
+      blockoverride "pre" {
+        text_single = {
+          raw_text = "Confirm,"
         }
       }
-
-      flowcontainer = {
-        ignoreinvisible = yes
-        layoutpolicy_horizontal = expanding
-
-        direction = vertical
-        text_multi_wide = {
-          text = "[Concatenate(Concatenate(Localize('select_patron_confirm_text_1'), Localize(Concatenate('patron_god_', GetVariableSystem.Get('selected_patron')))), Localize('select_patron_confirm_text_2'))]"
-        }
-        text_multi_wide = {
-          text = "[GetModifier(Concatenate('patron_', Concatenate(GetVariableSystem.Get('selected_patron') ,'_modifier'))).GetDescWithEffects]"
-        }
-        text_multi_wide = {
-          text = PATRON_SELECTION_TOOLTIP
-        }
+      blockoverride "text" {
+        text = "patron_select_confirm"
       }
+      tooltip = PATRON_SELECTION_TOOLTIP
+      onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope('patron_name', MakeScopeFlag(GetVariableSystem.Get('selected_patron'))).End )]"
+      onclick = "[GetVariableSystem.Set('show_patron_select_confirm', 'false')]"
+    }
 
-		}
-	}
+    # Cancel. Returns to the list of patrons.
+    button_text = {
+      name = "patron_cancel_button"
+      layoutpolicy_horizontal = expanding
+      shortcut = close_window
+      onclick = "[GetVariableSystem.Set('show_patron_select_confirm', 'false')]"
+      blockoverride "text" {
+        raw_text = "Cancel, back to the list, hotkey Escape."
+      }
+    }
+
+    # cost, or the piety still needed
+    text_single = {
+      layoutpolicy_horizontal = expanding
+      raw_text = "[Localize('PATRON_SELECTION_TOOLTIP')]."
+    }
+
+    text_single = {
+      layoutpolicy_horizontal = expanding
+      raw_text = "[Localize(Concatenate('patron_god_desc_', GetVariableSystem.Get('selected_patron')))]"
+    }
+
+    text_multi_wide = {
+      text = "[GetModifier(Concatenate('patron_', Concatenate(GetVariableSystem.Get('selected_patron') ,'_modifier'))).GetDescWithEffects]"
+    }
+  }
 
   # we don't need to change special grouping, it's basically the same
 
