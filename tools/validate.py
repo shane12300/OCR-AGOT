@@ -67,12 +67,16 @@ class Mod:
         self.root = root
         self.defs, self.uses, self.sgui_calls, self.widget_calls = {}, {}, {}, {}
         self.funcs, self.macros, self.sguis, self.names = set(), set(), set(), set()
-        self.gui_text = {}
+        self.gui_text, self.added_uses = {}, {}
         for f in walk(root, "gui", ".gui"):
             rel = os.path.relpath(f, root).replace("\\", "/")
             raw = read(f)
             if raw.lstrip("\ufeff").startswith("# OCR AGOT shortcut copy"):
-                continue  # OCR Support's own file with 1.19 shortcut names (gen_shortcut_windows.py); checked as fork code
+                # OCR Support's own file with 1.19 shortcut names (gen_shortcut_windows.py); checked as fork code,
+                # apart from the lines that script adds for AGOT
+                for m in re.finditer(r"(?m)^\s*([A-Za-z_][A-Za-z_0-9]*)\s*=\s*\{[^\n]*# OCR AGOT", raw):
+                    self.added_uses.setdefault(m.group(1), rel)
+                continue
             t = strip(raw)
             self.gui_text[rel] = t
             for m in re.finditer(r"\btemplate\s+([A-Za-z_0-9]+)", t):
@@ -132,6 +136,10 @@ def main():
             continue
         n += 1
         print(f"   scripted GUI '{name}' called in {where} does not exist")
+    for name, where in sorted(patch.added_uses.items()):  # lines gen_shortcut_windows.py adds to OCR Support's files
+        if name not in patch.defs:
+            n += 1
+            print(f"   '{name}', added to the copy of {where}, is not defined in the patch")
     print(f"   {n} problem(s)")
     bad += n
 
@@ -143,7 +151,7 @@ def main():
 
     print("4. Patch definitions nothing uses")
     for name, where in sorted(patch.defs.items()):
-        if name not in fork.uses and name not in patch.uses and name not in agot.uses:
+        if name not in fork.uses and name not in patch.uses and name not in agot.uses and name not in patch.added_uses:
             print(f"   {name}  ({where})")
 
     print("5. Data functions that may need a newer game than AGOT supports")

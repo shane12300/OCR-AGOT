@@ -1,0 +1,67 @@
+﻿# OCR version of AGOT's event widget of the same name; the file and widget name must match AGOT's.
+# Lists the founders of the known dragon family trees; the choice is stored by si_set_selected_character.
+vbox = {
+	layoutpolicy_horizontal = expanding
+	layoutpolicy_vertical = growing
+	name = "agot_dragon_tree_selection"
+	using = force_ocr
+
+	text_single = {
+		layoutpolicy_horizontal = expanding
+		raw_text = "Select a dragon family tree. Right-click to open the dragon's view."
+	}
+
+	vbox = {
+		datamodel = "[GetPlayer.MakeScope.GetList('possible_characters')]"
+		margin_left = 5
+		layoutpolicy_horizontal = expanding
+
+		item = {
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 3
+
+				char_name = {
+					datacontext = "[Scope.GetCharacter]"
+					blockoverride "onclick" {
+						onclick = "[GetScriptedGui('si_set_selected_character').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('selected_char', Character.MakeScope).End)]"
+						using = char_rightclick
+					}
+					blockoverride "pre" {
+						spacing = 3
+						text_single = {
+							visible = "[GetScriptedGui('si_set_selected_character').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('selected_char', Character.MakeScope).End)]"
+							raw_text = "Selected,"
+						}
+					}
+					blockoverride "text2" {
+						raw_text = "[Character.GetCharacterViewNameNicknamedNoTooltipRegnal],"
+						max_width = 450
+					}
+				}
+
+				# AGOT's own lines; they read values from the list entry, not from the character
+				text_single = {
+					text = "list_dragon_tree_members"
+				}
+				text_single = {
+					raw_text = ","
+					margin_left = -3
+				}
+				text_single = {
+					text = "list_dragon_tree_alive"
+				}
+				text_single = {
+					raw_text = "."
+					margin_left = -3
+				}
+
+				expand = {}
+			}
+		}
+
+		expand = {}
+	}
+
+	expand = {}
+}

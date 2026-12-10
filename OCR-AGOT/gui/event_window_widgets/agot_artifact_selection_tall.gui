@@ -1,0 +1,46 @@
+﻿# OCR version of AGOT's event widget of the same name (used when choosing a dragon egg in the dragon designer).
+# Same content as agot_artifact_selection.gui; AGOT's tall variant uses its own list and scripted GUI names.
+vbox = {
+	allow_outside = yes
+	name = "agot_artifact_selection_tall"
+	layoutpolicy_horizontal = expanding
+	datacontext = "[GetPlayer.MakeScope]"
+	using = force_ocr
+
+	vbox = {
+		datamodel = "[Scope.GetList('possible_artifacts_tall')]"
+		layoutpolicy_horizontal = expanding
+
+		text_single = {
+			layoutpolicy_horizontal = expanding
+			raw_text = "[GetDataModelSize(Scope.GetList('possible_artifacts_tall'))] options, see tooltips."
+		}
+
+		item = {
+			button_text = {
+				layoutpolicy_horizontal = expanding
+				datacontext = "[Scope.Artifact]"
+				tooltipwidget = {
+					artifact_tooltip = {
+						blockoverride "hide_artifact_creator" {
+							visible = no
+						}
+					}
+				}
+				blockoverride "pre" {
+				}
+				blockoverride "selected" {
+					visible = "[GetScriptedGui( 'agot_artifact_selecting_tall' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'selected_artifact_tall', Artifact.MakeScope ).End )]"
+				}
+
+				onclick = "[GetScriptedGui( 'agot_artifact_selecting_tall' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'selected_artifact_tall', Artifact.MakeScope ).End )]"
+				blockoverride "text" {
+					raw_text = "[Scope.Artifact.GetNameNoTooltip]."
+					alwaystransparent = yes
+				}
+			}
+		}
+	}
+
+	expand = {}
+}

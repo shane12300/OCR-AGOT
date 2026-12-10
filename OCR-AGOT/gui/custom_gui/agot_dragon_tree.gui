@@ -1,0 +1,200 @@
+﻿# OCR AGOT: text version of AGOT's dragon family tree. Replaces AGOT's file of the same name; the window name
+# (registered in AGOT's gui/scripted_widgets/agot_scripted_widgets.txt), the variables and the scripted GUI calls are AGOT's.
+# The tree is a nested list: each dragon is one line and its offspring are the indented lines below it.
+# Each line also names the parents, because a screen reader does not convey the indentation.
+
+types AGOT_OCR_DragonTree
+{
+	# One dragon. Needs the Scope of a list entry whose character is the dragon.
+	type agot_dragon_tree_line_ocr = button_text {
+		datacontext = "[Scope.GetCharacter]"
+		onclick = "[GetVariableSystem.Clear('dragon_tree_visible')]"
+		onclick = "[DefaultOnCharacterClick(Character.GetID)]"
+		onrightclick = "[DefaultOnCharacterRightClick(Character.GetID)]"
+
+		blockoverride "pre" {
+			text_single = {
+				visible = "[Character.IsDeadAndValid]"
+				raw_text = "[Localize('ocr_gui_2085')]"
+			}
+		}
+		blockoverride "text" {
+			text = "AGOT_NAME_DRAGON_TREE"
+			max_width = 400
+		}
+		blockoverride "extra" {
+			spacing = 3
+			text_single = {
+				raw_text = ", [Localize('agot_dragon_birth_date')] - [Select_CString(Scope.GetCharacter.IsAlive, '?', Localize('agot_dragon_death_date') )],"
+				margin_left = -3
+			}
+			text_single = {
+				visible = "[Character.GetMother.IsValid]"
+				raw_text = "[Localize('agot_ocr_dr_tree_mother')] [Character.GetMother.GetFirstNameNoTooltip],"
+			}
+			text_single = {
+				visible = "[Character.GetFather.IsValid]"
+				raw_text = "[Localize('agot_ocr_dr_tree_father')] [Character.GetFather.GetFirstNameNoTooltip],"
+			}
+		}
+	}
+
+	# The founder of the tree and, below it, the founder's offspring
+	type agot_dragon_tree_top = flowcontainer {
+		name = "agot_dragon_tree_top"
+		direction = vertical
+		ignoreinvisible = yes
+
+		agot_dragon_tree_line_ocr = {}
+
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			margin_left = 25
+			datacontext = "[Scope.GetCharacter]"
+			visible = "[GetScriptedGui('agot_dragon_tree_top').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End)]"
+
+			dynamicgridbox = {
+				datamodel = "[GetPlayer.MakeScope.Var('dragon_tree_stump').GetList('child_container')]"
+
+				item = {
+					recursive = yes
+					agot_dragon_tree_item = {}
+				}
+			}
+		}
+	}
+
+	# Any other dragon and, below it, its offspring
+	type agot_dragon_tree_item = flowcontainer {
+		name = "dragon_tree_item"
+		direction = vertical
+		ignoreinvisible = yes
+
+		agot_dragon_tree_line_ocr = {}
+
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			margin_left = 25
+			datacontext = "[Scope.GetCharacter]"
+			visible = "[GetScriptedGui('agot_dragon_tree_child').IsShown(GuiScope.SetRoot(Character.MakeScope).AddScope('tree_story', GetPlayer.MakeScope.Var('dragon_tree_being_shown').Story.MakeScope).End)]"
+
+			dynamicgridbox = {
+				datamodel = "[GetPlayer.MakeScope.Var('dragon_tree_being_shown').GetList('parent_story_container')]"
+
+				item = {
+					dynamicgridbox = {
+						visible = "[ObjectsEqual(Scope.Var('this_parent').Char, Character.Self)]"
+						datamodel = "[Scope.GetList('child_container')]"
+
+						item = {
+							recursive = yes
+							agot_dragon_tree_item = {}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+window = {
+	name = "agot_dragon_tree"
+	parentanchor = center
+	size = { 102% 102% }
+	movable = no
+	layer = middle
+	alwaystransparent = no
+	datacontext = "[GetPlayer]"
+	datacontext = "[GetVariableSystem]"
+	visible = "[And(And(GetVariableSystem.Exists('dragon_tree_visible'), IsInGame), GetPlayer.MakeScope.Var('dragon_tree_being_shown').IsSet)]"
+
+	background = {
+		using = Background_Area_Border_Solid
+	}
+
+	state = {
+		name = _show
+		alpha = 1
+	}
+
+	state = {
+		name = _hide
+		on_finish = "[GetVariableSystem.Clear('dragon_tree_visible')]"
+	}
+
+	state = {
+		name = dismiss
+		next = _hide
+		trigger_when = "[Not(GetVariableSystem.Exists('dragon_tree_visible'))]"
+		on_finish = "[GetScriptedGui('agot_close_dragon_tree').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End)]"
+	}
+
+	vbox = {
+		margin = { 30 30 }
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			spacing = 3
+			datacontext = "[GetPlayer.MakeScope.Var('dragon_tree_being_shown').Var('dragon_tree_founder').Char]"
+
+			text_single = {
+				raw_text = "[Localize('agot_ocr_dr_tree_title')] [Character.GetFirstNameNoTooltip]."
+			}
+			text_single = {
+				text = "dragon_tree_members"
+			}
+			text_single = {
+				raw_text = ","
+				margin_left = -3
+			}
+			text_single = {
+				text = "dragon_tree_living"
+			}
+			text_single = {
+				raw_text = "."
+				margin_left = -3
+			}
+
+			expand = {}
+		}
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+
+			button_text = {
+				name = "button_close"
+				shortcut = "close_window"
+				onclick = "[GetVariableSystem.Clear('dragon_tree_visible')]"
+				blockoverride "text" {
+					text = "agot_ocr_dr_tree_close"
+				}
+			}
+
+			expand = {}
+		}
+
+		text_single = {
+			layoutpolicy_horizontal = expanding
+			text = "agot_ocr_dr_tree_help"
+		}
+
+		scrollbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+
+			blockoverride "scrollbox_content" {
+				dynamicgridbox = {
+					name = "dragon_tree"
+					datamodel = "[GetPlayer.MakeScope.Var('dragon_tree_being_shown').GetList('dragon_tree_gui')]"
+
+					item = {
+						recursive = yes
+						agot_dragon_tree_top = {}
+					}
+				}
+			}
+		}
+	}
+}

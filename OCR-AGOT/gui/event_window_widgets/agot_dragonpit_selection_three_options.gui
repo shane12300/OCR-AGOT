@@ -1,0 +1,47 @@
+﻿# OCR version of AGOT's event widget of the same name; the file and widget name must match AGOT's.
+# Lists the titles in the player's possible_titles list; the choice is stored by agot_choose_dragonpit_set_selected_title.
+vbox = {
+	allow_outside = yes
+	name = "agot_dragonpit_selection_three_options"
+	layoutpolicy_horizontal = expanding
+	using = force_ocr
+
+	text_single = {
+		layoutpolicy_horizontal = expanding
+		raw_text = "[GetDataModelSize(GetPlayer.MakeScope.GetList('possible_titles'))] dragonpits to choose from."
+	}
+
+	vbox = {
+		datamodel = "[GetPlayer.MakeScope.GetList('possible_titles')]"
+		margin_left = 5
+		layoutpolicy_horizontal = expanding
+
+		item = {
+			button_text = {
+				layoutpolicy_horizontal = expanding
+				datacontext = "[Scope.Title]"
+				onclick = "[GetScriptedGui('agot_choose_dragonpit_set_selected_title').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('selected_title', Title.MakeScope).End)]"
+				tooltipwidget = {
+					using = LandedTitleTooltip
+				}
+				blockoverride "selected" {
+					visible = "[GetScriptedGui('agot_choose_dragonpit_set_selected_title').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('selected_title', Title.MakeScope).End)]"
+				}
+				blockoverride "text" {
+					raw_text = "[Title.GetNameNoTierNoTooltip],"
+					alwaystransparent = yes
+				}
+				blockoverride "extra" {
+					text_single = {
+						raw_text = "held by [Title.GetHolder.GetNameOrMeNoTooltip]."
+						alwaystransparent = yes
+					}
+				}
+			}
+		}
+
+		expand = {}
+	}
+
+	expand = {}
+}

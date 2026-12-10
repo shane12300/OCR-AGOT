@@ -1,0 +1,832 @@
+﻿# OCR AGOT: text versions of AGOT's dragon interface.
+# Scripted GUI calls and scopes are copied from AGOT's own widgets (gui/custom_gui/agot_dragon_character_window.gui,
+# agot_character_window.gui, agot_interaction_menu_window.gui, agot_dragon_siege.gui, agot_county_view_window.gui,
+# agot_court_amenities.gui, agot_war_overview.gui and gui/shared/agot_lists.gui). Recheck them after an AGOT update.
+
+types AGOT_OCR_Types {
+
+	########################################
+	# Shared lines. Need a Character datacontext that is a dragon.
+
+	# Which of AGOT's six states the dragon is in
+	type agot_dragon_status_ocr = flowcontainer {
+		ignoreinvisible = yes
+		spacing = 3
+
+		text_single = {
+			visible = "[GetScriptedGui('agot_relation_check_rider').IsShown(GuiScope.SetRoot(Character.MakeScope).End)]"
+			text = "DRAGON_RELATION_HAS_RIDER"
+		}
+		text_single = {
+			visible = "[GetScriptedGui('agot_relation_check_bonded_human').IsShown(GuiScope.SetRoot(Character.MakeScope).End)]"
+			text = "DRAGON_RELATION_HAS_BONDED"
+		}
+		text_single = {
+			visible = "[GetScriptedGui('agot_relation_check_owned').IsShown(GuiScope.SetRoot(Character.MakeScope).End)]"
+			text = "DRAGON_RELATION_HAS_BONDED"
+		}
+		text_single = {
+			visible = "[GetScriptedGui('agot_relation_check_host').IsShown(GuiScope.SetRoot(Character.MakeScope).End)]"
+			text = "DRAGON_RELATION_IS_PITTED"
+		}
+		text_single = {
+			visible = "[GetScriptedGui('agot_relation_check_free').IsShown(GuiScope.SetRoot(Character.MakeScope).End)]"
+			text = "agot_ocr_dr_riderless"
+		}
+		text_single = {
+			visible = "[GetScriptedGui('agot_relation_check_free').IsShown(GuiScope.SetRoot(Character.MakeScope).End)]"
+			text = "DRAGON_RELATION_IS_WANDERING"
+		}
+		text_single = {
+			visible = "[GetScriptedGui('agot_relation_check_wild').IsShown(GuiScope.SetRoot(Character.MakeScope).End)]"
+			text = "agot_ocr_dr_wild"
+		}
+		text_single = {
+			visible = "[GetScriptedGui('agot_relation_check_wild').IsShown(GuiScope.SetRoot(Character.MakeScope).End)]"
+			text = "DRAGON_RELATION_IS_WANDERING"
+		}
+		text_single = {
+			visible = "[Character.IsAlive]" # every state above needs a living dragon
+			raw_text = "."
+			margin_left = -3
+		}
+	}
+
+	# Size, combat effectiveness, dread and temperament in words
+	type agot_dragon_stats_ocr = flowcontainer {
+		ignoreinvisible = yes
+		spacing = 3
+
+		text_single = {
+			raw_text = "[Localize('agot_ocr_dr_size')] [Character.MakeScope.ScriptValue('dragon_size')|0],"
+			tooltip = "game_concept_dragon_size_desc"
+		}
+		text_single = {
+			raw_text = "[Localize('agot_ocr_dr_combat')] [Character.MakeScope.ScriptValue('dragon_combat_effectiveness')|0],"
+			tooltip = "game_concept_dragon_combat_effectiveness_desc"
+		}
+		text_single = {
+			raw_text = "[Localize('agot_ocr_dr_dread')] [Character.MakeScope.ScriptValue('draconic_dread')|0],"
+			tooltip = "game_concept_draconic_dread_desc"
+		}
+		text_single = {
+			raw_text = "[Localize('agot_ocr_dr_temperament')] [Character.MakeScope.ScriptValue('temperament')|0]."
+			tooltip = "game_concept_temperament_desc"
+		}
+	}
+
+	# Male, female or unknown
+	type agot_dragon_gender_ocr = flowcontainer {
+		ignoreinvisible = yes
+
+		text_single = {
+			visible = "[GetScriptedGui('agot_male_gender_dragon_shown').IsShown( GuiScope.SetRoot( Character.MakeScope ).End )]"
+			text = "agot_ocr_dr_male"
+			tooltip = "MALE_DRAGON_TOOLTIP"
+		}
+		text_single = {
+			visible = "[GetScriptedGui('agot_female_gender_dragon_shown').IsShown( GuiScope.SetRoot( Character.MakeScope ).End )]"
+			text = "agot_ocr_dr_female"
+			tooltip = "FEMALE_DRAGON_TOOLTIP"
+		}
+		text_single = {
+			visible = "[GetScriptedGui('agot_unknown_gender_dragon_shown').IsShown( GuiScope.SetRoot( Character.MakeScope ).End )]"
+			text = "agot_ocr_dr_unknown_sex"
+			tooltip = "UNKNOWN_DRAGON_TOOLTIP"
+		}
+	}
+
+	# One row of a dragon in somebody's list: status and the two stats that matter most
+	type agot_dragon_row_extra_ocr = flowcontainer {
+		ignoreinvisible = yes
+		spacing = 3
+		visible = "[IsCharacterDragon]"
+
+		text_single = {
+			raw_text = "[Localize('agot_ocr_dr_size')] [Character.MakeScope.ScriptValue('dragon_size')|0],"
+		}
+		text_single = {
+			raw_text = "[Localize('agot_ocr_dr_combat')] [Character.MakeScope.ScriptValue('dragon_combat_effectiveness')|0],"
+		}
+		agot_dragon_status_ocr = {}
+	}
+
+	########################################
+	# A dragon's own character window (slot in OCR Support's window_character.gui)
+
+	type agot_dragon_character_ocr = vbox {
+		name = "main_content_dragon_ocr"
+		visible = "[IsCharacterDragon]"
+		layoutpolicy_horizontal = expanding
+		layoutpolicy_vertical = expanding
+		margin_left = 10
+
+		error_button = {
+			layoutpolicy_horizontal = expanding
+		}
+
+		button = {
+			shortcut = close_window
+			onclick = "[CharacterWindow.Close]"
+		}
+
+		scrollbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+
+			blockoverride "scrollbox_content" {
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					spacing = 3
+
+					# name line; clicking opens the interaction menu
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						spacing = 3
+
+						button_text = {
+							blockoverride "pre" {
+								text_single = {
+									visible = "[Character.IsDeadAndValid]"
+									raw_text = "[Localize('ocr_gui_2181')]"
+								}
+							}
+							blockoverride "text" {
+								raw_text = "[Character.GetFirstNameNicknamedNoTooltip],"
+								max_width = 400
+							}
+							enabled = "[Character.IsAlive]"
+							onclick = "[DefaultOnCharacterRightClick(Character.GetID)]"
+							onrightclick = "[DefaultOnCharacterRightClick(Character.GetID)]"
+						}
+
+						text_single = {
+							visible = "[Character.IsAlive]"
+							raw_text = "[Character.Custom('GetDragonTypeGuiTooltip')],"
+						}
+						text_single = {
+							visible = "[Not(Character.IsAlive)]"
+							raw_text = "[Localize('agot_ocr_dr_dragon')],"
+						}
+
+						agot_dragon_gender_ocr = {}
+
+						text_single = {
+							raw_text = "[Character.GetAge] [Localize('ocr_gui_0423')]"
+							tooltip = "[SelectLocalization( Character.MakeScope.Var('agot_birthplace').IsSet, 'AGOT_BIRTHPLACE', Character.GetDeathOrBirthDateInfo )]"
+						}
+
+						text_single = {
+							visible = "[Not(Character.IsDeadAndValid)]"
+							raw_text = "[Character.Custom('character_health')] [Localize('ocr_gui_0085')]"
+							tooltip = "[Character.GetHealthInfo]"
+						}
+
+						expand = {}
+					}
+
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						visible = "[Character.IsAlive]"
+						agot_dragon_status_ocr = {}
+						expand = {}
+					}
+
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						agot_dragon_stats_ocr = {}
+						expand = {}
+					}
+
+					########
+					# people tied to the dragon
+
+					char_name = {
+						layoutpolicy_horizontal = expanding
+						datacontext = "[CharacterWindow.GetCharacter.MakeScope.Var('current_rider').Char]"
+						visible = "[Or(GetScriptedGui('agot_check_rider').IsShown(GuiScope.SetRoot(CharacterWindow.GetCharacter.MakeScope).End), GetScriptedGui('agot_check_landed_rider').IsShown(GuiScope.SetRoot(CharacterWindow.GetCharacter.MakeScope).End))]"
+						blockoverride "pre" {
+							text_single = {
+								raw_text = "[Localize('CURRENT_RIDER_LABEL')]:"
+							}
+						}
+					}
+
+					char_name = {
+						layoutpolicy_horizontal = expanding
+						datacontext = "[CharacterWindow.GetCharacter.GetRelationOfType( GetRelation( 'agot_dragon' ) ).MakeScope.GetCharacter]"
+						visible = "[GetScriptedGui('agot_check_bonded_human').IsShown(GuiScope.SetRoot(CharacterWindow.GetCharacter.MakeScope).End)]"
+						blockoverride "pre" {
+							text_single = {
+								raw_text = "[Localize('CURRENT_BONDED_HUMAN_LABEL')]:"
+							}
+						}
+					}
+
+					char_name = {
+						layoutpolicy_horizontal = expanding
+						datacontext = "[CharacterWindow.GetCharacter.GetLiegeEvenWhenDead]"
+						visible = "[GetScriptedGui('agot_check_host').IsShown(GuiScope.SetRoot(CharacterWindow.GetCharacter.MakeScope).End)]"
+						blockoverride "pre" {
+							text_single = {
+								raw_text = "[Localize('CURRENT_HOST_LABEL')]:"
+							}
+						}
+					}
+
+					########
+					# actions
+
+					text_single = {
+						layoutpolicy_horizontal = expanding
+						margin_top = 8
+						text = "agot_ocr_dr_actions"
+					}
+
+					button_text = {
+						layoutpolicy_horizontal = expanding
+						visible = "[Character.IsAlive]"
+						blockoverride "text" {
+							text = "agot_ocr_dr_interactions"
+						}
+						onclick = "[DefaultOnCharacterRightClick(Character.GetID)]"
+					}
+
+					button_text = {
+						name = "CAPTURE_WILD_DRAGON"
+						layoutpolicy_horizontal = expanding
+						datacontext = "[GetScriptedGui('capture_wild_dragon')]"
+						visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( CharacterWindow.GetCharacter.MakeScope ).AddScope('owner', GetPlayer.MakeScope ).End)]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( CharacterWindow.GetCharacter.MakeScope ).AddScope('owner', GetPlayer.MakeScope ).End)]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( CharacterWindow.GetCharacter.MakeScope ).AddScope('owner', GetPlayer.MakeScope ).End)]"
+						tooltip = "[SelectLocalization( GetPlayer.MakeScope.Var('capture_cd').IsSet, 'CANNOT_CAPTURE_WILD_DRAGON_TT', 'CAPTURE_WILD_DRAGON_TT' )]"
+						blockoverride "disabled" {
+							visible = "[Not(ScriptedGui.IsValid( GuiScope.SetRoot( CharacterWindow.GetCharacter.MakeScope ).AddScope('owner', GetPlayer.MakeScope ).End))]"
+						}
+						blockoverride "text" {
+							text = "agot_ocr_dr_capture"
+						}
+						blockoverride "extra" {
+							text_single = {
+								visible = "[GetPlayer.MakeScope.Var('capture_cd').IsSet]"
+								text = "CANNOT_CAPTURE_WILD_DRAGON_TT"
+							}
+						}
+					}
+
+					button_text = {
+						name = "SEND_TO_DRAGONPIT"
+						layoutpolicy_horizontal = expanding
+						datacontext = "[GetScriptedGui('send_to_dragonpit')]"
+						visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( CharacterWindow.GetCharacter.MakeScope ).AddScope( 'owner', GetPlayer.MakeScope ).End)]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( CharacterWindow.GetCharacter.MakeScope ).AddScope( 'owner', GetPlayer.MakeScope ).End)]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( CharacterWindow.GetCharacter.MakeScope ).AddScope('owner', GetPlayer.MakeScope ).End)]"
+						tooltip = "SEND_TO_DRAGONPIT_TT"
+						tooltip_when_disabled = "DRAGONPIT_DISABLED_TT"
+						blockoverride "disabled" {
+							visible = "[Not(ScriptedGui.IsValid( GuiScope.SetRoot( CharacterWindow.GetCharacter.MakeScope ).AddScope( 'owner', GetPlayer.MakeScope ).End))]"
+						}
+						blockoverride "text" {
+							text = "agot_ocr_dr_send_to_pit"
+						}
+						blockoverride "extra" {
+							text_single = {
+								visible = "[Not(ScriptedGui.IsValid( GuiScope.SetRoot( CharacterWindow.GetCharacter.MakeScope ).AddScope( 'owner', GetPlayer.MakeScope ).End))]"
+								raw_text = "[CharacterWindow.GetCharacter.Custom('dragonpit_disabled_tt')]"
+								max_width = 500
+							}
+						}
+					}
+
+					button_text = {
+						name = "MOVE_OR_REMOVE_FROM_DRAGONPIT"
+						layoutpolicy_horizontal = expanding
+						datacontext = "[GetScriptedGui('move_or_remove_from_dragonpit')]"
+						visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( CharacterWindow.GetCharacter.MakeScope ).AddScope('owner', GetPlayer.MakeScope ).End)]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( CharacterWindow.GetCharacter.MakeScope ).AddScope('owner', GetPlayer.MakeScope ).End)]"
+						tooltip = "MOVE_OR_REMOVE_FROM_DRAGONPIT_TT"
+						blockoverride "text" {
+							text = "agot_ocr_dr_move_or_remove"
+						}
+					}
+
+					button_text = {
+						name = "REMOVE_FROM_DRAGONPIT"
+						layoutpolicy_horizontal = expanding
+						datacontext = "[GetScriptedGui('remove_from_dragonpit')]"
+						visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( CharacterWindow.GetCharacter.MakeScope ).AddScope('owner', GetPlayer.MakeScope ).End)]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( CharacterWindow.GetCharacter.MakeScope ).AddScope('owner', GetPlayer.MakeScope ).End)]"
+						tooltip = "REMOVE_FROM_DRAGONPIT_TT"
+						blockoverride "text" {
+							text = "agot_ocr_dr_remove_from_pit"
+						}
+					}
+
+					button_text = {
+						name = "dragon_tree_button"
+						layoutpolicy_horizontal = expanding
+						visible = "[And(GetPlayer.IsValid, GetScriptedGui('agot_dragon_tree_check').IsShown(GuiScope.SetRoot(Character.MakeScope).End))]"
+						onclick = "[GetVariableSystem.Toggle('dragon_tree_visible')]"
+						onclick = "[GetScriptedGui('agot_open_dragon_tree').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('opened_character', Character.MakeScope).End)]"
+						blockoverride "text" {
+							text = "agot_ocr_dr_tree"
+						}
+					}
+
+					button_text = {
+						name = "dragon_edit"
+						layoutpolicy_horizontal = expanding
+						visible = "[GetScriptedGui('agot_dragon_skin_color_menu').IsShown(GuiScope.SetRoot(CharacterWindow.GetCharacter.MakeScope).AddScope('player', GetPlayer.MakeScope).End)]"
+						enabled = "[GetScriptedGui('agot_dragon_skin_color_menu').IsValid(GuiScope.SetRoot(CharacterWindow.GetCharacter.MakeScope).AddScope('player', GetPlayer.MakeScope).End)]"
+						onclick = "[GetScriptedGui('agot_dragon_skin_color_menu').Execute(GuiScope.SetRoot(CharacterWindow.GetCharacter.MakeScope).AddScope('player', GetPlayer.MakeScope).End)]"
+						blockoverride "disabled" {
+							visible = "[Not(GetScriptedGui('agot_dragon_skin_color_menu').IsValid(GuiScope.SetRoot(CharacterWindow.GetCharacter.MakeScope).AddScope('player', GetPlayer.MakeScope).End))]"
+						}
+						blockoverride "text" {
+							text = "agot_ocr_dr_customize"
+						}
+					}
+
+					button_text = {
+						name = "open_past_riders"
+						layoutpolicy_horizontal = expanding
+						visible = "[Not(Character.IsAlive)]"
+						onclick = "[GetScriptedGui('agot_show_dragon_past_rider_when_dead').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('dragon', CharacterWindow.GetCharacter.MakeScope).End)]"
+						blockoverride "text" {
+							text = "agot_ocr_dr_past_riders_event"
+						}
+					}
+
+					button_text = {
+						name = "open_kill_list"
+						layoutpolicy_horizontal = expanding
+						visible = "[Character.HasKillsKnownTo( GetPlayer )]"
+						onclick = "[ToggleGameViewData( 'kill_list', Character.GetID  )]"
+						blockoverride "text" {
+							raw_text = "[Localize('agot_ocr_dr_kills')] [GetDataModelSize(Character.GetKills)]."
+						}
+					}
+
+					button_text = {
+						name = "open_memories"
+						layoutpolicy_horizontal = expanding
+						onclick = "[ToggleGameViewData( 'memories', Character.GetID  )]"
+						blockoverride "text" {
+							text = "agot_ocr_dr_memories"
+						}
+					}
+
+					button_text = {
+						name = "button_pin"
+						layoutpolicy_horizontal = expanding
+						onclick = "[Character.ToggleCharacterPinned]"
+						blockoverride "text" {
+							raw_text = "[Select_CString(Character.IsPinned, Localize('agot_ocr_dr_unpin'), Localize('agot_ocr_dr_pin'))]"
+						}
+					}
+
+					########
+					# traits and modifiers
+
+					vbox = {
+						layoutpolicy_horizontal = expanding
+						margin_top = 8
+						datacontext = "[CharacterWindow.GetTraitArrays]"
+
+						text_single = {
+							layoutpolicy_horizontal = expanding
+							raw_text = "[Add_int32(GetDataModelSize(TraitArrays.GetPersonalityTraits), GetDataModelSize(TraitArrays.GetTraits))] [Localize('ocr_gui_0865')]"
+						}
+
+						vbox = {
+							layoutpolicy_horizontal = expanding
+							datamodel = "[TraitArrays.GetPersonalityTraits]"
+
+							item = {
+								text_single = {
+									layoutpolicy_horizontal = expanding
+									raw_text = "[Trait.GetName(Character.Self)]."
+									using = tooltip_se
+								}
+							}
+						}
+
+						vbox = {
+							layoutpolicy_horizontal = expanding
+							datamodel = "[TraitArrays.GetTraits]"
+
+							item = {
+								text_single = {
+									layoutpolicy_horizontal = expanding
+									raw_text = "[Trait.GetName(Character.Self)]."
+									using = tooltip_se
+								}
+							}
+						}
+					}
+
+					vbox = {
+						layoutpolicy_horizontal = expanding
+						margin_top = 8
+						visible = "[Not(IsDataModelEmpty(CharacterWindow.GetTimedModifiers))]"
+
+						text_single = {
+							layoutpolicy_horizontal = expanding
+							raw_text = "[GetDataModelSize(CharacterWindow.GetTimedModifiers)][Localize('ocr_gui_2359')]"
+						}
+
+						vbox = {
+							layoutpolicy_horizontal = expanding
+							datamodel = "[CharacterWindow.GetTimedModifiers]"
+
+							item = {
+								hbox = {
+									layoutpolicy_horizontal = expanding
+									modifier_item_ocr = {}
+									expand = {}
+								}
+							}
+						}
+					}
+
+					########
+					# family and riders
+
+					vbox_character_row_item_ocr = {
+						name = "dragon_parents"
+						layoutpolicy_horizontal = expanding
+						visible = "[DataModelHasItems(CharacterWindow.GetParents)]"
+						blockoverride "portrait_datamodel" {
+							datamodel = "[CharacterWindow.GetParents]"
+						}
+						blockoverride "header_text" {
+							raw_text = "[Localize('PARENTS')], [GetDataModelSize(CharacterWindow.GetParents)]."
+						}
+						blockoverride "extra2" {
+							agot_dragon_row_extra_ocr = {}
+						}
+					}
+
+					vbox_character_row_item_ocr = {
+						name = "dragon_mates"
+						layoutpolicy_horizontal = expanding
+						visible = "[DataModelHasItems(CharacterWindow.GetRelationsOfType( GetRelation( 'lover' ) ))]"
+						blockoverride "portrait_datamodel" {
+							datamodel = "[CharacterWindow.GetRelationsOfType( GetRelation( 'lover' ) )]"
+						}
+						blockoverride "header_text" {
+							raw_text = "[Localize('agot_ocr_dr_mates')], [GetDataModelSize(CharacterWindow.GetRelationsOfType( GetRelation( 'lover' ) ))]."
+						}
+						blockoverride "extra2" {
+							agot_dragon_row_extra_ocr = {}
+						}
+					}
+
+					vbox_character_row_item_ocr = {
+						name = "dragon_children"
+						layoutpolicy_horizontal = expanding
+						visible = "[DataModelHasItems(CharacterWindow.GetChildren)]"
+						blockoverride "portrait_datamodel" {
+							datamodel = "[CharacterWindow.GetChildren]"
+						}
+						blockoverride "header_text" {
+							raw_text = "[Localize('CV_CHILDREN_HEADING')], [GetDataModelSize(CharacterWindow.GetChildren)]."
+						}
+						blockoverride "extra2" {
+							agot_dragon_row_extra_ocr = {}
+						}
+					}
+
+					vbox_character_row_item_ocr = {
+						name = "dragon_siblings"
+						layoutpolicy_horizontal = expanding
+						visible = "[DataModelHasItems(CharacterWindow.GetSiblings)]"
+						blockoverride "portrait_datamodel" {
+							datamodel = "[CharacterWindow.GetSiblings]"
+						}
+						blockoverride "header_text" {
+							raw_text = "[Localize('CV_SIBLINGS_HEADING')], [GetDataModelSize(CharacterWindow.GetSiblings)]."
+						}
+						blockoverride "extra2" {
+							agot_dragon_row_extra_ocr = {}
+						}
+					}
+
+					vbox_character_row_item_ocr = {
+						name = "dragon_past_riders"
+						layoutpolicy_horizontal = expanding
+						visible = "[DataModelHasItems(CharacterWindow.GetCharacter.MakeScope.GetList('past_riders'))]"
+						blockoverride "header_text" {
+							raw_text = "[Localize('agot_ocr_dr_past_riders')], [GetDataModelSize(CharacterWindow.GetCharacter.MakeScope.GetList('past_riders'))]."
+						}
+						blockoverride "gridbox" {
+							vbox = {
+								layoutpolicy_horizontal = expanding
+								datamodel = "[CharacterWindow.GetCharacter.MakeScope.GetList('past_riders')]"
+
+								item = {
+									char_name = {
+										datacontext = "[Scope.GetCharacter]"
+										layoutpolicy_horizontal = expanding
+										blockoverride "pre" {
+											text_single = {
+												raw_text = "[Localize('ocr_gui_2085')]"
+												visible = "[Character.IsDeadAndValid]"
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+
+					expand = {}
+				}
+			}
+		}
+	}
+
+	########################################
+	# The dragons of the character whose window is open (slots in OCR Support's character window)
+
+	type vbox_agot_dragons = vbox_character_row_item_ocr {
+		name = "dragons"
+		layoutpolicy_horizontal = expanding
+		visible = "[GetScriptedGui('agot_can_have_dragon').IsShown(GuiScope.SetRoot(CharacterWindow.GetCharacter.MakeScope).End)]"
+
+		blockoverride "portrait_datamodel" {
+			datamodel = "[CharacterWindow.GetRelationsOfType( GetRelation( 'agot_dragon' ) )]"
+		}
+		blockoverride "header_text" {
+			raw_text = "[Localize('agot_ocr_dr_dragons')], [GetDataModelSize(CharacterWindow.GetRelationsOfType( GetRelation( 'agot_dragon' ) ))]."
+		}
+		blockoverride "extra2" {
+			agot_dragon_row_extra_ocr = {}
+		}
+	}
+
+	type agot_dragon_close_relation = vbox {
+		layoutpolicy_horizontal = expanding
+
+		vbox_agot_dragons = {
+			visible = "[And(GetScriptedGui('agot_can_have_dragon').IsShown(GuiScope.SetRoot(CharacterWindow.GetCharacter.MakeScope).End), DataModelHasItems(CharacterWindow.GetRelationsOfType( GetRelation( 'agot_dragon' ) )))]"
+		}
+
+		# AGOT's "realm dragons" breakdown from the military strength tooltip
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			spacing = 3
+			visible = "[GetScriptedGui('agot_can_see_dragon_military_view').IsShown( GuiScope.SetRoot( CharacterWindow.GetCharacter.MakeScope ).End )]"
+
+			text_single = {
+				text = "agot_ocr_dr_realm_dragons"
+			}
+			text_single = {
+				visible = "[GetScriptedGui('agot_can_see_owned_dragons_military').IsShown( GuiScope.SetRoot( CharacterWindow.GetCharacter.MakeScope ).End )]"
+				raw_text = "[Localize('agot_ocr_dr_owned')] [CharacterWindow.GetCharacter.MakeScope.ScriptValue('owned_dragons_in_realm')|0],"
+			}
+			text_single = {
+				visible = "[GetScriptedGui('agot_can_see_tamed_dragons_military').IsShown( GuiScope.SetRoot( CharacterWindow.GetCharacter.MakeScope ).End )]"
+				raw_text = "[Localize('agot_ocr_dr_tamed')] [CharacterWindow.GetCharacter.MakeScope.ScriptValue('tamed_dragons_in_realm')|0],"
+			}
+			text_single = {
+				visible = "[GetScriptedGui('agot_can_see_wild_dragons_military').IsShown( GuiScope.SetRoot( CharacterWindow.GetCharacter.MakeScope ).End )]"
+				raw_text = "[Localize('agot_ocr_dr_wild_count')] [CharacterWindow.GetCharacter.MakeScope.ScriptValue('wild_dragons_in_realm')|0]."
+			}
+
+			expand = {}
+		}
+	}
+
+	########################################
+	# Interaction menu: dragon tree and customizer (slot in OCR Support's interaction_menu_window.gui)
+
+	type flow_agot_dragon_actions = flowcontainer {
+		ignoreinvisible = yes
+		direction = vertical
+
+		button_text = {
+			name = "dragon_tree_button"
+			visible = "[And(GetPlayer.IsValid, GetScriptedGui('agot_dragon_tree_check').IsShown(GuiScope.SetRoot(Character.MakeScope).End))]"
+			onclick = "[GetVariableSystem.Toggle('dragon_tree_visible')]"
+			onclick = "[GetScriptedGui('agot_open_dragon_tree').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('opened_character', Character.MakeScope).End)]"
+			onclick = "[CharacterInteractionMenuWindow.Close]"
+			blockoverride "text" {
+				text = "agot_ocr_dr_tree"
+			}
+		}
+
+		button_text = {
+			name = "dragon_edit"
+			visible = "[GetScriptedGui('agot_dragon_skin_color_menu').IsShown(GuiScope.SetRoot(CharacterInteractionMenuWindow.GetCharacter.MakeScope).AddScope('player', GetPlayer.MakeScope).End)]"
+			enabled = "[GetScriptedGui('agot_dragon_skin_color_menu').IsValid(GuiScope.SetRoot(CharacterInteractionMenuWindow.GetCharacter.MakeScope).AddScope('player', GetPlayer.MakeScope).End)]"
+			onclick = "[GetScriptedGui('agot_dragon_skin_color_menu').Execute(GuiScope.SetRoot(CharacterInteractionMenuWindow.GetCharacter.MakeScope).AddScope('player', GetPlayer.MakeScope).End)]"
+			onclick = "[CharacterInteractionMenuWindow.Close]"
+			blockoverride "disabled" {
+				visible = "[Not(GetScriptedGui('agot_dragon_skin_color_menu').IsValid(GuiScope.SetRoot(CharacterInteractionMenuWindow.GetCharacter.MakeScope).AddScope('player', GetPlayer.MakeScope).End))]"
+			}
+			blockoverride "text" {
+				text = "agot_ocr_dr_customize"
+			}
+		}
+	}
+
+	########################################
+	# Siege window: use a dragon (slot in OCR Support's window_siege.gui)
+
+	type agot_dragons_siege_button_ocr = button_text {
+		name = "siege_dragon"
+		datacontext = "[GetScriptedGui('siege_dragon')]"
+		visible = "[And(SiegeWindow.GetSiege.IsPlayerInAttackerSide, ScriptedGui.IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'sieging_location', SiegeWindow.GetSiege.GetProvince.MakeScope ).End))]"
+		enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'sieging_location', SiegeWindow.GetSiege.GetProvince.MakeScope ).End)]"
+		tooltip = "[ScriptedGui.BuildTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'sieging_location', SiegeWindow.GetSiege.GetProvince.MakeScope ).End)]"
+		onclick = "[GetScriptedGui('siege_dragon').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'sieging_location', SiegeWindow.GetSiege.GetProvince.MakeScope ).End)]"
+
+		blockoverride "disabled" {
+			visible = "[Not(ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'sieging_location', SiegeWindow.GetSiege.GetProvince.MakeScope ).End))]"
+		}
+		blockoverride "text" {
+			text = "DRAGON_IN_SIEGE"
+		}
+		blockoverride "dot" {
+			visible = yes
+		}
+	}
+
+	########################################
+	# County view: open the dragonpit (slot in OCR Support's window_county_view.gui)
+
+	type agot_county_view_dragonpit_button_ocr = button_text {
+		name = "VIEW_DRAGONPIT_DRAGONS"
+		datacontext = "[GetScriptedGui( 'agot_view_dragons_in_dragonpit' )]"
+		visible = "[GetScriptedGui('agot_view_dragons_in_dragonpit').IsShown( GuiScope.SetRoot( HoldingView.GetProvince.MakeScope ).End)]"
+		onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'dp_county', HoldingView.GetProvince.MakeScope ).End)]"
+		tooltip = "VIEW_DRAGONPIT_DRAGONS_TT"
+
+		blockoverride "text" {
+			text = "agot_ocr_dr_view_pit"
+		}
+		blockoverride "dot" {
+			visible = yes
+		}
+	}
+
+	########################################
+	# Royal court: dragonpit amenity (slot in OCR Support's window_court_amenities_ocr.gui,
+	# and a line added to window_royal_court.gui by tools/gen_shortcut_windows.py)
+
+	type agot_pit_amenity = widget_court_amenity_ocr {
+		visible = "[GetScriptedGui('agot_dragonpit_amenities_gui').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		shortcut = speed_5
+		shortcut = _kp_5
+		blockoverride "pre" {
+			text_single = {
+				raw_text = "5,"
+			}
+		}
+		onclick = "[Set('amenity', 'agot_dragonpit_amenities')]"
+		datacontext = "[CourtAmenitiesWindow.GetCategory( 'agot_dragonpit_amenities' )]"
+	}
+
+	type agot_pit_amenity_open_ocr = widget_court_amenity_open_ocr {
+		visible = "[Has('amenity', 'agot_dragonpit_amenities')]"
+		datacontext = "[CourtAmenitiesWindow.GetCategory( 'agot_dragonpit_amenities' )]"
+	}
+
+	########################################
+	# War overview: tamed dragons on each side (slots in OCR Support's window_war_overview.gui).
+	# The left side is the player's side, or the attackers when the player is not in the war.
+
+	type agot_war_my_dragons = flowcontainer {
+		ignoreinvisible = yes
+		spacing = 3
+
+		text_single = {
+			visible = "[And(WarOverviewWindow.IsLeftSideAttacker, GetScriptedGui('agot_dragons_versus_war_overview_attacker').IsShown(GuiScope.SetRoot(WarOverviewWindow.GetWar.MakeScope).End))]"
+			raw_text = "[WarOverviewWindow.GetWar.MakeScope.ScriptValue('tamed_dragons_in_army_attacker')|0] [Localize('agot_ocr_dr_dragons_and')]"
+		}
+		text_single = {
+			visible = "[And(Not(WarOverviewWindow.IsLeftSideAttacker), GetScriptedGui('agot_dragons_versus_war_overview_defender').IsShown(GuiScope.SetRoot(WarOverviewWindow.GetWar.MakeScope).End))]"
+			raw_text = "[WarOverviewWindow.GetWar.MakeScope.ScriptValue('tamed_dragons_in_army_defender')|0] [Localize('agot_ocr_dr_dragons_and')]"
+		}
+	}
+
+	type agot_war_their_dragons = flowcontainer {
+		ignoreinvisible = yes
+		spacing = 3
+
+		text_single = {
+			visible = "[And(Not(WarOverviewWindow.IsLeftSideAttacker), GetScriptedGui('agot_dragons_versus_war_overview_attacker').IsShown(GuiScope.SetRoot(WarOverviewWindow.GetWar.MakeScope).End))]"
+			raw_text = "[WarOverviewWindow.GetWar.MakeScope.ScriptValue('tamed_dragons_in_army_attacker')|0] [Localize('agot_ocr_dr_dragons_and')]"
+		}
+		text_single = {
+			visible = "[And(WarOverviewWindow.IsLeftSideAttacker, GetScriptedGui('agot_dragons_versus_war_overview_defender').IsShown(GuiScope.SetRoot(WarOverviewWindow.GetWar.MakeScope).End))]"
+			raw_text = "[WarOverviewWindow.GetWar.MakeScope.ScriptValue('tamed_dragons_in_army_defender')|0] [Localize('agot_ocr_dr_dragons_and')]"
+		}
+	}
+
+	########################################
+	# Commander selection: mark dragonriders (slot in OCR Support's window_army_select_commander.gui)
+
+	type agot_dragon_in_list_ocr = flowcontainer {
+		ignoreinvisible = yes
+		spacing = 3
+		datacontext = "[CharacterListItem.GetCharacter]"
+		visible = "[GetScriptedGui('agot_commander_list_check_rider').IsShown(GuiScope.SetRoot(CharacterListItem.GetCharacter.MakeScope).End)]"
+
+		button_text = {
+			onclick = "[DefaultOnCharacterClick(CharacterListItem.GetCharacter.MakeScope.Var('current_dragon').Char.GetID)]"
+			onrightclick = "[DefaultOnCharacterRightClick(CharacterListItem.GetCharacter.MakeScope.Var('current_dragon').Char.GetID)]"
+			blockoverride "text" {
+				raw_text = "[Localize('agot_ocr_dr_rider_of')] [CharacterListItem.GetCharacter.MakeScope.Var('current_dragon').Char.GetFirstNameNoTooltip], [Localize('agot_ocr_dr_combat')] [CharacterListItem.GetCharacter.MakeScope.Var('current_dragon').Char.MakeScope.ScriptValue('dragon_combat_effectiveness')|0]."
+			}
+		}
+	}
+
+	########################################
+	# Added to OCR Support's files by tools/gen_shortcut_windows.py (no slot exists for these)
+
+	# Character lists: the four dragon values and the status, in place of skills. Needs a Character datacontext.
+	type agot_dragon_list_stats_ocr = flowcontainer {
+		ignoreinvisible = yes
+		spacing = 3
+		visible = "[And(IsCharacterDragon, Not(GetVariableSystem.Exists('ocr')))]"
+
+		text_single = {
+			raw_text = "[Localize('agot_ocr_dr_dragon')]."
+		}
+		agot_dragon_stats_ocr = {}
+		agot_dragon_status_ocr = {
+			visible = "[Character.IsAlive]"
+		}
+	}
+
+	# Character tooltip
+	type agot_dragon_tooltip_lines_ocr = vbox {
+		layoutpolicy_horizontal = expanding
+		visible = "[IsCharacterDragon]"
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			spacing = 3
+			text_single = {
+				visible = "[Character.IsAlive]"
+				raw_text = "[Character.Custom('GetDragonTypeGuiTooltip')],"
+			}
+			text_single = {
+				visible = "[Not(Character.IsAlive)]"
+				raw_text = "[Localize('agot_ocr_dr_dragon')],"
+			}
+			agot_dragon_gender_ocr = {}
+			expand = {}
+		}
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			visible = "[Character.IsAlive]"
+			agot_dragon_status_ocr = {}
+			expand = {}
+		}
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			agot_dragon_stats_ocr = {}
+			expand = {}
+		}
+	}
+
+	# Pinned characters in the outliner
+	type agot_dragon_pin_ocr = flowcontainer {
+		ignoreinvisible = yes
+		spacing = 3
+		visible = "[IsCharacterDragon]"
+
+		text_single = {
+			raw_text = "[Localize('agot_ocr_dr_dragon')]."
+		}
+		agot_dragon_status_ocr = {
+			visible = "[Character.IsAlive]"
+		}
+	}
+
+	# Top bar: dragons in the player's realm, beside the soldier count
+	type agot_hud_dragons_ocr = flowcontainer {
+		ignoreinvisible = yes
+		spacing = 3
+		visible = "[GetScriptedGui('agot_can_see_dragon_military_view').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+
+		text_single = {
+			text = "agot_ocr_dr_realm_dragons"
+		}
+		text_single = {
+			visible = "[GetScriptedGui('agot_can_see_owned_dragons_military').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			raw_text = "[Localize('agot_ocr_dr_owned')] [GetPlayer.MakeScope.ScriptValue('owned_dragons_in_realm')|0],"
+		}
+		text_single = {
+			visible = "[GetScriptedGui('agot_can_see_tamed_dragons_military').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			raw_text = "[Localize('agot_ocr_dr_tamed')] [GetPlayer.MakeScope.ScriptValue('tamed_dragons_in_realm')|0],"
+		}
+		text_single = {
+			visible = "[GetScriptedGui('agot_can_see_wild_dragons_military').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			raw_text = "[Localize('agot_ocr_dr_wild_count')] [GetPlayer.MakeScope.ScriptValue('wild_dragons_in_realm')|0]."
+		}
+	}
+}

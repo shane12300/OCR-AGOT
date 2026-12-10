@@ -216,10 +216,11 @@
 	}
 }
 
-# Ruins are held by placeholder characters; show the ruin panel for them and the normal view for everyone else
+# Ruins are held by placeholder characters and dragons are characters too; each has its own panel
+# (agot_ruin_character here, agot_dragon_character_ocr in AGOT_OCR_dragons.gui). Everyone else gets the normal view.
 template agot_character_is_ruin {
 	visible = "[IsCharacterRuin]"
 }
 template agot_character_standard {
-	visible = "[Not(IsCharacterRuin)]"
+	visible = "[Not(Or(IsCharacterRuin, IsCharacterDragon))]"
 }

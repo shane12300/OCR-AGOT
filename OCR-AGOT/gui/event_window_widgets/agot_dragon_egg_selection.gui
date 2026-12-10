@@ -1,0 +1,54 @@
+﻿# OCR version of AGOT's event widget of the same name; the file and widget name must match AGOT's.
+# Lists the dragon eggs in the player's possible_dragon_eggs list; the choice is stored by agot_artifact_selecting.
+vbox = {
+	allow_outside = yes
+	name = "agot_dragon_egg_selection"
+	layoutpolicy_horizontal = expanding
+	datacontext = "[GetPlayer.MakeScope]"
+	using = force_ocr
+
+	text_single = {
+		layoutpolicy_horizontal = expanding
+		raw_text = "[GetDataModelSize(Scope.GetList('possible_dragon_eggs'))] dragon eggs to choose from, see tooltips."
+	}
+
+	vbox = {
+		datamodel = "[Scope.GetList('possible_dragon_eggs')]"
+		layoutpolicy_horizontal = expanding
+
+		item = {
+			button_text = {
+				layoutpolicy_horizontal = expanding
+				datacontext = "[Scope.Artifact]"
+				tooltipwidget = {
+					artifact_tooltip = {
+						blockoverride "hide_artifact_creator" {
+							visible = no
+						}
+					}
+				}
+				blockoverride "selected" {
+					visible = "[GetScriptedGui( 'agot_artifact_selecting' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'selected_artifact', Artifact.MakeScope ).End )]"
+				}
+
+				onclick = "[GetScriptedGui( 'agot_artifact_selecting' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'selected_artifact', Artifact.MakeScope ).End )]"
+				blockoverride "text" {
+					raw_text = "[Artifact.GetNameNoTooltip],"
+					alwaystransparent = yes
+				}
+				blockoverride "extra" {
+					text_single = {
+						raw_text = "[Artifact.GetRarityAndSlotType],"
+						alwaystransparent = yes
+					}
+					text_single = {
+						raw_text = "owner [AGOTGetName(Artifact.GetOwner)]."
+						alwaystransparent = yes
+					}
+				}
+			}
+		}
+	}
+
+	expand = {}
+}

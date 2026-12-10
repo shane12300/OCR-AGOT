@@ -51,13 +51,22 @@ Then copy OCR-AGOT Git version.mod to the \mod folder. It links to OCR-AGOT/OCR-
 - Mega war punishments, shown as a normal event instead of a court event
 - Event choices: artifact, character, strong seed and Valyrian steel selection, artifact naming
 - AGOT's own event windows (dragon events, feasts, duels, White Book, customizer), shown in the standard OCR event layout
+- Dragons:
+  - A dragon's own character view: type, sex, age, health, status (ridden, bonded, in a dragonpit, riderless or wild), size, combat effectiveness, dread, temperament, traits, modifiers, rider, bonded human, host, family and past riders
+  - Actions on that view: interactions, capture a wild dragon, send to or remove from a dragonpit, family tree, customizer, kill list, memories, pin
+  - A rider's or owner's character view lists their dragons and the dragons in their realm
+  - Dragons show their own values instead of skills in character lists, tooltips, pinned characters and character choices in events
+  - "Use Dragon" in the siege window, "Visit the dragonpit" in the county view, the dragonpit court amenity (key 5), ridden dragons per side in the war overview, dragonriders in commander selection, dragons in the realm on the top bar
+  - Dragon family tree as a nested text list
+  - Dragon egg, dragonpit and dragon family tree choices in events
+  - Dragon customizer: every colour, body and head setting as a text row with decrease, increase, reset and "set to" buttons; colours and shades can be picked by name
 - Squires, knights and paramours in the character window, bastard cadet houses, revenge and rescue wars, spies
 
 # Not adapted yet
 
-- Dragons: character view, dragonpit, sieges, war window, interactions
 - Bodyguards
-- Knight tree, ledger, spy network window, banking, house feuds, dragon customizer, dragon egg selection
+- Knight tree, ledger, spy network window, banking, house feuds
+- Dragons: the number of dragons each single war participant brings (the totals per side are shown)
 - The "vanilla view" toggle shows nothing for the character, council, county, culture, house, faith, intrigue, realm, declare war and modify vassal windows
 - A few lines in OCR Support's HUD, decisions and government windows use 1.21 features and will be blank on 1.19
 
@@ -75,6 +84,7 @@ python tools/gen_map_modes.py
 python tools/gen_special_buildings.py
 python tools/gen_mega_wars.py
 python tools/gen_event_widgets.py
+python tools/gen_dragon_customizer.py
 python tools/gen_event_windows.py
 python tools/gen_shortcut_windows.py
 python tools/validate.py
@@ -82,6 +92,9 @@ python tools/validate.py
 
 - validate.py checks brace balance, that every template, widget type, scripted GUI and event the patch uses exists, and that no patch file calls a game function newer than AGOT's game version.
 - gen_shortcut_windows.py copies every OCR Support interface file that uses a 1.21 map mode shortcut name into the patch with the 1.19 name, because a mod cannot change the game's shortcut list. Rerun it after every OCR Support update.
+- gen_shortcut_windows.py also adds a few AGOT lines to its copies where OCR Support has no slot for a patch (dragons in lists, tooltips, pinned characters and the top bar, and the dragonpit amenity). They are listed in EDITS at the top of the script; if OCR Support changes one of those places the script stops and says which.
+- gen_dragon_customizer.py rebuilds the text version of AGOT's dragon customizer from AGOT's own widget and palette image, and stops if their shape has changed.
+- The other dragon screens are written by hand in gui/AGOT_OCR_dragons.gui and gui/custom_gui/agot_dragon_tree.gui, with scripted GUI calls copied from the AGOT files named at the top of each. Recheck them when AGOT changes its dragon interface.
 - sync-test-copy.ps1 copies the mod into your CK3 mod folder as "OCR AGOT LOCAL TEST".
 
-When AGOT moves to CK3 1.21, run `python tools/gen_shortcut_windows.py --remove` and delete these from the patch so OCR Support's own files are used again: gui/window_county_view.gui, gui/window_faith.gui, gui/window_ruler_designer.gui, gui/event_windows/fullscreen_event.gui. Then change supported_version in the three .mod files.
+When AGOT moves to CK3 1.21, first move the EDITS lines of gen_shortcut_windows.py somewhere that survives (slots in OCR Support, or hand-kept copies), then run `python tools/gen_shortcut_windows.py --remove` and delete these from the patch so OCR Support's own files are used again: gui/window_county_view.gui, gui/window_faith.gui, gui/window_ruler_designer.gui, gui/event_windows/fullscreen_event.gui. Then change supported_version in the three .mod files.

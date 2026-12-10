@@ -32,14 +32,12 @@ vbox = {
 					}
 				}
 				blockoverride "extra" {
-					text_single = {
-						raw_text = "Skills:"
-					}
+					# dragons have no skills; show their own values
+					agot_dragon_row_extra_ocr = {}
 
-					hbox = {
-						hbox_skills_grid_character = {
-						}
-						expand = {}
+					# a flow container: an hbox is not allowed inside a text button and crashed the game
+					flow_skills_grid_character_short = {
+						visible = "[Not(IsCharacterDragon)]"
 					}
 
 				}
