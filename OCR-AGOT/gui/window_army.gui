@@ -5385,7 +5385,7 @@ types ArmyWindow
 
 
 			text_single = {
-				raw_text = "[Select_CString(Holding.IsEmpty, Province.GetTerrain.GetName, Holding.GetPrimaryBuildingType.GetTypeName)] [Localize('ocr_gui_0199')] [Holding.GetNameNoTooltip],"
+				raw_text = "[Select_CString(Holding.IsEmpty, Province.GetTerrain.GetName, Holding.GetType.GetName)] [Localize('ocr_gui_0199')] [Holding.GetNameNoTooltip],"
 			}
 			text_single = {
 				visible = "[Not(Holding.IsEmpty)]"
@@ -5460,7 +5460,7 @@ types ArmyWindow
 				spacing = 3
 
 				text_single = {
-					raw_text = "[Select_CString(Holding.IsEmpty, Province.GetTerrain.GetNameNoTooltip, Holding.GetPrimaryBuildingType.GetTypeName)] [Localize('ocr_gui_0199')] [Holding.GetNameNoTooltip],"
+					raw_text = "[Select_CString(Holding.IsEmpty, Province.GetTerrain.GetNameNoTooltip, Holding.GetType.GetName)] [Localize('ocr_gui_0199')] [Holding.GetNameNoTooltip],"
 				}
 				text_single = {
 					visible = "[Not(Holding.IsEmpty)]"

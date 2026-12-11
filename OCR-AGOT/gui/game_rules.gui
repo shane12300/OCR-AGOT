@@ -585,7 +585,7 @@ types GameRuleTypes
 			}
 
 			text_single = {
-				raw_text = "[SelectLocalization( CanGetAchievements, 'on', 'off' )]."
+				raw_text = "[SelectLocalization( CanGetAchievements, 'ocr_gui_on', 'ocr_gui_off' )]."
 			}
 
 			expand = { }

@@ -3744,7 +3744,7 @@ types OCR {
       }
       button = {
         onclick = "[ToggleGameView('activity_list_window')]"
-        shortcut = "activity_list_window"
+        shortcut = "_shift_f9"
       }
       container = {
         visible = "[GetPlayer.IsValid]"

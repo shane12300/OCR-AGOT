@@ -180,82 +180,94 @@ widget = {
 	}
 
 	# tick sounds
-	widget = {
+	# The engine triggers the daily_tick and monthly_tick states. In CK3 1.21 the sound only plays
+	# if the widget has a size and the state has a duration and a property, so every sound gets
+	# its own small widget, laid out flat. They have no content, so nothing is drawn.
+	flowcontainer = {
 		visible = "[GetPlayer.IsValid]"
+		parentanchor = bottom|left
+		ignoreinvisible = yes
 
-		# daily sound
+		# daily, quiet
 		widget = {
-			visible = "[GetScriptedGui('daily_sound').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-
-			widget = {
-				visible = "[And(Not(GetPlayer.MakeScope.Var('daily_sound_loud').IsSet), Not(GetPlayer.MakeScope.Var('daily_sound_medium').IsSet))]"
-				state = {
-					name = daily_tick
-					start_sound = {
-						# soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_pointer_over"
-						soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_pointer_over"
-					}
-				}
-			}
-
-			widget = {
-				visible = "[GetPlayer.MakeScope.Var('daily_sound_medium').IsSet]"
-				state = {
-					name = daily_tick
-					start_sound = {
-						soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_pointer_over"
-						# soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_pointer_over"
-					}
-				}
-			}
-
-			widget = {
-				visible = "[GetPlayer.MakeScope.Var('daily_sound_loud').IsSet]"
-				state = {
-					name = daily_tick
-					start_sound = {
-						soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_decrement"
-					}
+			size = { 6 6 }
+			visible = "[And(GetScriptedGui('daily_sound').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And(Not(GetPlayer.MakeScope.Var('daily_sound_loud').IsSet), Not(GetPlayer.MakeScope.Var('daily_sound_medium').IsSet)))]"
+			state = {
+				name = daily_tick
+				duration = 0.1
+				alpha = 1
+				start_sound = {
+					soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_pointer_over"
 				}
 			}
 		}
 
-		# monthly sound
+		# daily, medium
 		widget = {
-			visible = "[GetScriptedGui('monthly_sound').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-
-			widget = {
-				visible = "[Not(GetPlayer.MakeScope.Var('monthly_sound_confirm').IsSet)]"
-				widget = {
-					visible = "[GreaterThan_CFixedPoint(GetPlayer.GetBalance, '(CFixedPoint)0')]"
-					state = {
-						name = monthly_tick
-						start_sound = {
-							# soundeffect = "event:/SFX/UI/Character/Lifestyle/sfx_ui_character_lifestyle_stewardship_lifestyle"
-							# soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_confirm"
-							soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_select"
-						}
-					}
-				}
-				widget = {
-					visible = "[Not(GreaterThan_CFixedPoint(GetPlayer.GetBalance, '(CFixedPoint)0'))]"
-					state = {
-						name = monthly_tick
-						start_sound = {
-							soundeffect = "event:/SFX/UI/Notifications/Toasts/sfx_ui_notifications_toast_negative"
-						}
-					}
+			size = { 6 6 }
+			visible = "[And(GetScriptedGui('daily_sound').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetPlayer.MakeScope.Var('daily_sound_medium').IsSet)]"
+			state = {
+				name = daily_tick
+				duration = 0.1
+				alpha = 1
+				start_sound = {
+					soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_pointer_over"
 				}
 			}
+		}
 
-			widget = {
-				visible = "[GetPlayer.MakeScope.Var('monthly_sound_confirm').IsSet]"
-				state = {
-					name = monthly_tick
-					start_sound = {
-						# soundeffect = "event:/SFX/UI/Character/Lifestyle/sfx_ui_character_lifestyle_stewardship_lifestyle"
-						soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_confirm"
-					}
+		# daily, loud
+		widget = {
+			size = { 6 6 }
+			visible = "[And(GetScriptedGui('daily_sound').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetPlayer.MakeScope.Var('daily_sound_loud').IsSet)]"
+			state = {
+				name = daily_tick
+				duration = 0.1
+				alpha = 1
+				start_sound = {
+					soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_decrement"
+				}
+			}
+		}
+
+		# monthly, gold, positive balance
+		widget = {
+			size = { 6 6 }
+			visible = "[And(GetScriptedGui('monthly_sound').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And(Not(GetPlayer.MakeScope.Var('monthly_sound_confirm').IsSet), GreaterThan_CFixedPoint(GetPlayer.GetBalance, '(CFixedPoint)0')))]"
+			state = {
+				name = monthly_tick
+				duration = 0.1
+				alpha = 1
+				start_sound = {
+					soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_select"
+				}
+			}
+		}
+
+		# monthly, gold, zero or negative balance
+		widget = {
+			size = { 6 6 }
+			visible = "[And(GetScriptedGui('monthly_sound').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), And(Not(GetPlayer.MakeScope.Var('monthly_sound_confirm').IsSet), Not(GreaterThan_CFixedPoint(GetPlayer.GetBalance, '(CFixedPoint)0'))))]"
+			state = {
+				name = monthly_tick
+				duration = 0.1
+				alpha = 1
+				start_sound = {
+					soundeffect = "event:/SFX/UI/Notifications/Toasts/sfx_ui_notifications_toast_negative"
+				}
+			}
+		}
+
+		# monthly, confirm
+		widget = {
+			size = { 6 6 }
+			visible = "[And(GetScriptedGui('monthly_sound').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetPlayer.MakeScope.Var('monthly_sound_confirm').IsSet)]"
+			state = {
+				name = monthly_tick
+				duration = 0.1
+				alpha = 1
+				start_sound = {
+					soundeffect = "event:/SFX/UI/Generic/sfx_ui_generic_confirm"
 				}
 			}
 		}
@@ -599,6 +611,20 @@ widget = {
 						down = "[IsGameViewOpen('council_window')]"
 					}
 				}
+
+				widget_hud_main_tab = {
+					name = "tab_trade"
+					visible = no
+
+					blockoverride "maintab_button"
+					{
+						texture = "gfx/interface/icons/hud_maintab/maintab_trade.dds"
+						onclick = "[ToggleGameView('trade_window')]"
+						# the trade window hotkey does not exist on CK3 1.19
+						tooltip = "TRADE_BUTTON"
+						down = "[IsGameViewOpen('trade_window')]"
+					}
+				}
 			}
 
 			widget = {
@@ -714,7 +740,6 @@ widget = {
 						texture = "gfx/interface/skinned/hud_maintab/maintab_activities.dds"
 
 						onclick = "[ToggleGameView('activity_list_window')]"
-						shortcut = "activity_list_window"
 						shortcut = "_shift_f9"
 						tooltip = "ACTIVITY_LIST_BUTTON"
 						down = "[IsGameViewOpen('activity_list_window')]"
@@ -1168,6 +1193,20 @@ widget = {
 						down = "[IsGameViewOpen('council_window')]"
 					}
 				}
+
+				widget_hud_main_tab = {
+					name = "tab_trade"
+					visible = no
+
+					blockoverride "maintab_button"
+					{
+						texture = "gfx/interface/icons/hud_maintab/maintab_trade.dds"
+						onclick = "[ToggleGameView('trade_window')]"
+						# the trade window hotkey does not exist on CK3 1.19
+						tooltip = "TRADE_BUTTON"
+						down = "[IsGameViewOpen('trade_window')]"
+					}
+				}
 			}
 
 			widget = {
@@ -1283,7 +1322,6 @@ widget = {
 						texture = "gfx/interface/skinned/hud_maintab/maintab_activities.dds"
 
 						onclick = "[ToggleGameView('activity_list_window')]"
-						shortcut = "activity_list_window"
 						shortcut = "_shift_f9"
 						tooltip = "ACTIVITY_LIST_BUTTON"
 						down = "[IsGameViewOpen('activity_list_window')]"
@@ -1694,6 +1732,33 @@ widget = {
 
 					text_single = {
 						raw_text = "[merit|E]: [GetPlayer.GetTotalMerit|0], [GetPlayer.GetMeritBalance|1=] [Localize('ocr_gui_per_month')], [merit_level|E]: [GetMeritLevelShortNameNoTooltip( GetPlayer.GetMeritLevel )] ([GetPlayer.GetMeritProgressTowardNextLevel|0]%)."
+					}
+					expand = {}
+				}
+
+				hbox = {
+					name = "mandala_radiance"
+					layoutpolicy_horizontal = expanding
+					spacing = 6
+					datacontext = "[GetPlayer.GetRadianceBreakdown]"
+					visible = "[GetPlayer.ShouldShowRadiance]"
+					tooltip = "[GetPlayer.GetRadianceValueTooltip]"
+
+					text_single = {
+						raw_text = "[mandala_radiance|E]: [GetPlayer.GetRadianceValueNoTooltip|0]/[GetDefine( 'NMandala', 'MAX_RADIANCE' )|0]."
+					}
+					expand = {}
+				}
+
+				hbox = {
+					name = "mandala_radiance_locked"
+					layoutpolicy_horizontal = expanding
+					spacing = 6
+					visible = "[And( GetPlayer.GetGovernment.IsType( 'mandala_government' ), Not( GetPlayer.ShouldShowRadiance ) )]"
+					tooltip = "RADIANCE_TOOLTIP_DISABLED"
+
+					text_single = {
+						raw_text = "[mandala_radiance|E]: [Localize('ocr_gui_radiance_locked')]."
 					}
 					expand = {}
 				}
@@ -3415,6 +3480,16 @@ widget = {
 							shortcut = "council_window"
 							onclick = "[Clear('extra_window')]"
 							visible = "[Not( IsLandlessAdventurer( GetPlayer ) )]"
+						}
+
+						button_text = {
+							blockoverride "text" {
+								raw_text = "[Localize('TRADE')], F5."
+							}
+							onclick = "[ToggleGameView('trade_window')]"
+							# the trade window hotkey does not exist on CK3 1.19
+							onclick = "[Clear('extra_window')]"
+							visible = no
 						}
 
 						button_text = {
@@ -6919,6 +6994,7 @@ types OCR {
 
 	type button_situation_banner_ocr = button_text {
 		visible = "[Not( Situation.UsesMigration )]"
+		shortcut = "_shift_c"
 		onclick = "[ToggleGameViewData(Situation.GetWindowName, Situation.GetID)]"
 
 		#onmousehierarchyenter = "[HighlightSituation( Situation.Self )]"
@@ -6933,7 +7009,7 @@ types OCR {
 				raw_text = "[Situation.GetType][Localize('ocr_gui_2081')]"
 			}
 			text_single = {
-				raw_text = "[SituationPhase.GetName][Localize('ocr_gui_2082')]"
+				raw_text = "[SituationPhase.GetName][Localize('ocr_gui_2082')][Localize('ocr_gui_shift_c')]"
 			}
 		}
 	}

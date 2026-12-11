@@ -46,12 +46,12 @@ window = {
 					shortcut = map_mode_11
 					blockoverride "text" {
 						alwaystransparent = yes
-						raw_text = "TITLE_APPOINTMENT_HEADER"
+						text = "TITLE_APPOINTMENT_HEADER"
 					}
 					blockoverride "extra" {
 						comma = {}
 						text_single = {
-							raw_text = "TITLE_APPOINTMENT_LAW"
+							text = "TITLE_APPOINTMENT_LAW"
 						}
 						comma = {}
 						# text_single = {
@@ -67,7 +67,8 @@ window = {
 					datacontext = "[Title.GetHolder]"
 					blockoverride "pre" {
 						text_single = {
-							datacontext = "[SuccessionAppointmentWindow.GetCandidates]"
+							datacontext = "[SuccessionAppointmentWindow.GetCandidateWindow]"
+							datacontext = "[SuccessionAppointmentWindow.GetCandidateCharacterList]"
 							raw_text = "[GetDataModelSize(CharacterSelectionList.GetList)][Localize('ocr_gui_2883')]"
 						}
 						text_single = {
@@ -82,90 +83,17 @@ window = {
 				layoutpolicy_horizontal = expanding
 				layoutpolicy_vertical = expanding
 
-				button_text = {
+				text_multi = {
 					layoutpolicy_horizontal = expanding
-					datacontext = "[CharacterListItem.GetCharacter]"
-					datacontext = "[SuccessionAppointmentWindow.GetTopCandidate]"
-					visible = "[SuccessionAppointmentWindow.HasTopCandidate]"
-					using = char_click
-					blockoverride "pre" {
-						flowcontainer = {
-							ignoreinvisible = yes
-							direction = vertical
-
-							flowcontainer = {
-								ignoreinvisible = yes
-								spacing = 3
-
-								text_single = {
-									text = "TITLE_APPOINTMENT_SUCCESSION_TOP_CANDIDATE"
-								}
-
-								text_single = {
-									text = "TITLE_APPOINTMENT_RANK"
-									tooltip = "TITLE_APPOINTMENT_RANK_TOOLTIP"
-								}
-
-								text_single = {
-									raw_text = "[Character.GetShortUINameNoTooltip],"
-								}
-								text_single = {
-									raw_text = "[Character.GetAge]."
-								}
-							}
-
-							flowcontainer = {
-								ignoreinvisible = yes
-								spacing = 3
-
-								text_single = {
-									text = "TITLE_APPOINTMENT_GOVERNOR_EFFICIENCY"
-									tooltip = "ADMIN_WINDOW_THEME_GOVERNOR_EFFICIENCY_VALID_TT"
-								}
-
-								text_single = {
-									raw_text = "[Localize('ocr_gui_0059')]"
-								}
-
-
-								text_single = {
-									raw_text = "[Character.GetRelationToString(GetPlayer)]"
-								}
-
-								opinion_text = {
-									margin_left = -3
-								}
-
-								dot_l = {}
-							}
-
-							button_text = {
-								shortcut = mapmode_kingdoms_secondary
-								onclick = "[Character.OpenPlayerInteractionWithTargetTitle( 'influence_candidacy_interaction', Title.Self )]"
-								enabled = "[Character.IsPlayerInteractionValid( 'influence_candidacy_interaction' )]"
-
-								blockoverride "disabled" {
-									visible = "[Not(Character.IsPlayerInteractionValid( 'influence_candidacy_interaction' ))]"
-								}
-								tooltip = "[Character.GetPlayerInteractionTooltip( 'influence_candidacy_interaction' )]"
-
-								blockoverride "text" {
-									raw_text = "[Character.GetPlayerInteractionName('influence_candidacy_interaction')], i."
-								}
-								blockoverride "extra" {
-									text_single = {
-										raw_text = "[Localize('ocr_gui_1710')]"
-									}
-								}
-							}
-						}
-					}
+					autoresize = yes
+					max_width = 650
+					visible = "[SuccessionAppointmentWindow.HasMeritPoolData]"
+					text = "[SuccessionAppointmentWindow.GetMeritPoolDescription]"
 				}
 
-
-
 				fixed_character_list_paged_ocr = {
-					datacontext = "[SuccessionAppointmentWindow.GetCandidates]"
+					datacontext = "[SuccessionAppointmentWindow.GetCandidateWindow]"
+					datacontext = "[SuccessionAppointmentWindow.GetCandidateCharacterList]"
 					layoutpolicy_horizontal = expanding
 					layoutpolicy_vertical = expanding
 					blockoverride "list_datamodel" {
@@ -348,7 +276,8 @@ window = {
 	window_title_appointment_old = {}
 
 	window_character_filter = {
-		datacontext = "[SuccessionAppointmentWindow.GetCandidates]"
+		datacontext = "[SuccessionAppointmentWindow.GetCandidateWindow]"
+		datacontext = "[SuccessionAppointmentWindow.GetCandidateCharacterList]"
 
 		blockoverride "addition_filter" {
 			filter_item = {

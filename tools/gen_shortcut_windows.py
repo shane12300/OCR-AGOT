@@ -32,7 +32,27 @@ PATTERN = re.compile(r'(shortcut\s*=\s*"?)map_mode_(%s)\b' % "|".join(sorted(OLD
 
 
 # Game functions that CK3 1.21 renamed: 1.21 name -> 1.19 name. Longest first.
-FUNCTIONS = [("GetRaidLootTooltip", "GetLootTooltip"), ("GetRaidLoot", "GetLoot")]
+FUNCTIONS = [("GetRaidLootTooltip", "GetLootTooltip"), ("GetRaidLoot", "GetLoot"),
+             ("IsHoldingConstructionInProgress", "IsConstructionInProgress")]
+
+# Other places where OCR Support follows CK3 1.21: (file, pattern, 1.19 text, what it restores).
+# Each line must match in its file, or the script stops: OCR Support changed, so recheck the line.
+# The 1.19 forms are the ones AGOT's own interface files use.
+RENAMES = [
+    # 1.19 asks for a trait's description with a faith; the character's rite came later.
+    ("gui/shared/00_cooltip.gui", r"(Trait\.GetFullDescription\(\s*Character\.Self,\s*)Character\.GetRite\.Self", r"\1Faith.Self",
+     "trait tooltip description"),
+    ("gui/window_combat.gui", r"(Trait\.GetFullDescription\([^)\n]*Commander)\.GetRite\.Self", r"\1.GetFaith.Self",
+     "commander trait tooltips in battle"),
+    ("gui/window_title.gui", r"\[Title\.GetSuccessionDescription\]", "[TitleViewWindow.GetSuccessionDescription]",
+     "succession text in the title window"),
+    # CK3 1.19 has no trade window (it came with 1.21), so the F5 lines OCR Support added to the HUD would be
+    # dead buttons under a hotkey the game does not know. Hide them.
+    ("gui/hud.gui", r"visible = \"\[Or\( GetPlayer\.GetGovernment\.HasRule\( 'profit_trade_routes' \), GetPlayer\.IsLandedRuler \)\]\"",
+     "visible = no", "hiding the trade window buttons"),
+    ("gui/hud.gui", r"shortcut = \"trade_window\"", "# the trade window hotkey does not exist on CK3 1.19", "trade window hotkey"),
+]
+USED = set()
 
 
 # AGOT lines added to OCR Support's files: (file, what for, anchor, action, new lines).
@@ -93,11 +113,17 @@ def apply_edits(rel, text):
     return "\n".join(lines), len(mine)
 
 
-def convert(text):
+def convert(rel, text):
     text, n = PATTERN.subn(lambda m: f"{m.group(1)}map_mode_{OLD[m.group(2)]}", text)
     for new_name, old_name in FUNCTIONS:
         text, k = re.subn(r"\b%s\b" % new_name, old_name, text)
         n += k
+    for i, (where, pattern, new_text, _) in enumerate(RENAMES):
+        if where == rel:
+            text, k = re.subn(pattern, new_text, text)
+            if k:
+                USED.add(i)
+            n += k
     return text, n
 
 
@@ -134,7 +160,7 @@ def main():
     for rel, p in gui_files(FORK):
         if rel in ours and rel not in copies:
             continue  # the patch carries its own version of this file; fixed below
-        text, n = convert(read(p))
+        text, n = convert(rel, read(p))
         text, k = apply_edits(rel, text)
         if k:
             edited.add(rel)
@@ -150,11 +176,14 @@ def main():
     for rel, p in ours.items():
         if rel in copies:
             continue
-        text, n = convert(read(p))
+        text, n = convert(rel, read(p))
         if n:
             write(p, text)
             fixed += 1
             total += n
+    unused = [f"{r[0]}: {r[1]} ({r[3]})" for i, r in enumerate(RENAMES) if i not in USED]
+    if unused:
+        raise SystemExit("These RENAMES lines matched nothing; OCR Support changed, recheck them:\n  " + "\n  ".join(unused))
     print(f"{made} OCR Support files copied with 1.19 shortcut names, {fixed} patch files fixed in place, "
           f"{total} names changed, {added} AGOT additions made")
 

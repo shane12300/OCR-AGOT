@@ -4199,7 +4199,7 @@ types GovernmentAdministration
 	type button_family_group_item = widget
 	{
 		size = { 525 110 }
-		datacontext = "[AdminHouseItem.GetHouse]"
+		datacontext = "[AdminFamilyItem.GetHouse]"
 		datacontext = "[DynastyHouse.GetHeadOfHouse]"
 
 		background = {

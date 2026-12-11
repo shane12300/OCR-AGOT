@@ -1425,11 +1425,11 @@ types OCR
 						datacontext = "[IntrigueWindowCountermeasureItem.GetType]"
 						tooltip = "[IntrigueWindowCountermeasureItem.GetTooltip()]"
 						enabled = "[IntrigueWindowCountermeasureItem.IsSelectable()]"
-						onclick = "[CreateCommandPopup( IntrigueWindowCountermeasureItem.SetCountermeasure( IntrigueWindow.GetCharacter.Self ) )]"
+						onclick = "[IntrigueWindowCountermeasureItem.SetCounterMeasure( IntrigueWindow.GetCharacter.Self )]"
 						alwaystransparent = "[And( IntrigueWindowCountermeasureItem.IsSelectable(), IntrigueWindowCountermeasureItem.IsActive )]"
 						shortcuts_list = {
 							blockoverride "click" {
-								onclick = "[CreateCommandPopup( IntrigueWindowCountermeasureItem.SetCountermeasure( IntrigueWindow.GetCharacter.Self ) )]"
+								onclick = "[IntrigueWindowCountermeasureItem.SetCounterMeasure( IntrigueWindow.GetCharacter.Self )]"
 							}
 						}
 						blockoverride "extra" {
@@ -2351,7 +2351,7 @@ types IntrigueWindowTypes
 								parentanchor = center
 								size = { 48 48 }
 
-								onclick = "[CreateCommandPopup( IntrigueWindowCountermeasureItem.SetCountermeasure( IntrigueWindow.GetCharacter.Self ) )]"
+								onclick = "[IntrigueWindowCountermeasureItem.SetCounterMeasure( IntrigueWindow.GetCharacter.Self )]"
 								alwaystransparent = "[And( IntrigueWindowCountermeasureItem.IsSelectable(), IntrigueWindowCountermeasureItem.IsActive )]"
 								#enabled = "[And( IntrigueWindowCountermeasureItem.IsSelectable(), Not( IntrigueWindowCountermeasureItem.IsActive ) )]"
 

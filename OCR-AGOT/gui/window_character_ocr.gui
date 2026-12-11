@@ -1328,8 +1328,17 @@ types OCR {
 
 							text_single = {
 								layoutpolicy_horizontal = expanding
+								datacontext = "[Character.GetRadianceBreakdown]"
 								visible = "[Character.ShouldShowRadiance]"
+								tooltip = "[Character.GetRadianceValueTooltip]"
 								raw_text = "[mandala_radiance|E]: [Character.GetRadianceValueNoTooltip|0]/[GetDefine( 'NMandala', 'MAX_RADIANCE' )|0]."
+							}
+
+							text_single = {
+								layoutpolicy_horizontal = expanding
+								visible = "[And( Character.GetGovernment.IsType( 'mandala_government' ), Not( Character.ShouldShowRadiance ) )]"
+								tooltip = "RADIANCE_TOOLTIP_DISABLED"
+								raw_text = "[mandala_radiance|E]: [Localize('ocr_gui_radiance_locked')]."
 							}
 
 							text_single = {
@@ -2430,6 +2439,50 @@ types OCR {
 
 							text_single = {
 								raw_text = "[Localize('ocr_gui_0237')] [Character.GetInfluenceTooltipWithBalance]"
+							}
+						}
+
+						flowcontainer = {
+							ignoreinvisible = yes
+							spacing = 3
+							visible = "[Character.HasTreasury]"
+
+							text_single = {
+								raw_text = "[treasury|E]: [Character.GetTreasury|0]."
+							}
+						}
+
+						flowcontainer = {
+							ignoreinvisible = yes
+							spacing = 3
+							visible = "[Character.ShouldShowMerit]"
+
+							text_single = {
+								tooltip = "[Character.GetMeritTooltipWithBalance]"
+								raw_text = "[merit|E]: [Character.GetTotalMerit|0], [Character.GetMeritBalance|1=] [Localize('ocr_gui_per_month')], [merit_level|E]: [GetMeritLevelShortNameNoTooltip( Character.GetMeritLevel )] ([Character.GetMeritProgressTowardNextLevel|0]%)."
+							}
+						}
+
+						flowcontainer = {
+							ignoreinvisible = yes
+							spacing = 3
+							datacontext = "[Character.GetRadianceBreakdown]"
+							visible = "[Character.ShouldShowRadiance]"
+
+							text_single = {
+								tooltip = "[Character.GetRadianceValueTooltip]"
+								raw_text = "[mandala_radiance|E]: [Character.GetRadianceValueNoTooltip|0]/[GetDefine( 'NMandala', 'MAX_RADIANCE' )|0]."
+							}
+						}
+
+						flowcontainer = {
+							ignoreinvisible = yes
+							spacing = 3
+							visible = "[And( Character.GetGovernment.IsType( 'mandala_government' ), Not( Character.ShouldShowRadiance ) )]"
+
+							text_single = {
+								tooltip = "RADIANCE_TOOLTIP_DISABLED"
+								raw_text = "[mandala_radiance|E]: [Localize('ocr_gui_radiance_locked')]."
 							}
 						}
 

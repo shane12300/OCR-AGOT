@@ -511,7 +511,7 @@ types TutorialWindow {
 				}
 				button = {
 					onclick = "[OpenGameView('activity_list_window')]"
-					shortcut = "activity_list_window"
+					shortcut = "_shift_f9"
 					onclick = "[Set('hide_tutorial', 'yes')]"
 				}
 				button = {
